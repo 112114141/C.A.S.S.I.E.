@@ -21,3 +21,9 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; ba
 .card.err { border-color: #7a2a2a; color: #ff9b9b; }
 
 .bottombar { display: flex; align-items: center; padding: 0 16px; background: #0f1b2e; border-top: 1px solid #1f3350; font-size: 13px; color: #8aa4c8; }
+
+.floors { display: flex; gap: 4px; flex-wrap: wrap; max-width: 58%; max-height: 44px; overflow: auto; }
+.floor-btn { background: #14223a; color: #aab6cc; border: 1px solid #203452; border-radius: 6px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+.floor-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+.btn { width: 100%; background: #1d4ed8; color: #fff; border: 0; border-radius: 8px; padding: 8px 10px; font-size: 13px; cursor: pointer; margin-bottom: 10px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }

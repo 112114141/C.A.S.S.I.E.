@@ -1,0 +1,102 @@
+"""API 路由：场景与算法（Day2）。
+
+契约见规格 5.3；算法端点用于验证 6.1/6.2/6.3/6.4/6.5 落地（输入变化→结果变化）。
+"""
+from __future__ import annotations
+
+from typing import Optional
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+
+from ..core.graph import compute_routes
+from ..core.risk_rules import evaluate_risk
+from ..core.split_flow import build_plans
+from ..core.threat_model import compute_threat
+from ..core.venue import load_venue, summary
+
+router = APIRouter()
+
+
+class HazardIn(BaseModel):
+    floor: int = 1
+    x: float
+    y: float
+    type: str = "fire"
+    severity: float = 0.5
+    development_speed: float = 0.2
+    t: Optional[float] = None
+    r0: Optional[float] = None
+
+
+class RiskIn(BaseModel):
+    severity: float
+    crowd_density_norm: float
+    exposed_ratio: float
+    nearest_exit_dist_norm: float
+    crowd_density: Optional[float] = None
+    nearest_exit_dist_m: Optional[float] = None
+    map_ok: bool = True
+    people_ok: bool = True
+    hazard_ok: bool = True
+
+
+class PlanIn(BaseModel):
+    hazard: Optional[HazardIn] = None
+    crowd_scale: float = 1.0
+
+
+@router.get("/api/demo/venues")
+def venues():
+    v = load_venue()
+    return [summary(v)]
+
+
+@router.get("/api/demo/venue/{venue_id}")
+def venue_detail(venue_id: str):
+    v = load_venue()
+    if venue_id != v.id:
+        raise HTTPException(status_code=404, detail="venue not found")
+    return {"id": v.id, "name": v.name, "size_m": v.size_m, "floors": v.floors}
+
+
+@router.get("/api/demo/examples")
+def examples():
+    return {
+        "low_risk": {"floor": 1, "type": "fire", "location": {"x": 30, "y": 20},
+                     "severity": 0.35, "crowd_scale": 1.0, "development_speed": 0.2},
+        "high_risk": {"floor": 2, "type": "fire", "location": {"x": 15, "y": 10},
+                      "severity": 0.85, "crowd_scale": 1.6, "development_speed": 0.7},
+    }
+
+
+@router.post("/api/algo/threat")
+def algo_threat(h: HazardIn):
+    v = load_venue()
+    return compute_threat(h.model_dump(), v)
+
+
+@router.post("/api/algo/risk")
+def algo_risk(r: RiskIn):
+    kw = {}
+    if r.crowd_density is not None:
+        kw["crowd_density"] = r.crowd_density
+    if r.nearest_exit_dist_m is not None:
+        kw["nearest_exit_dist_m"] = r.nearest_exit_dist_m
+    return evaluate_risk(r.severity, r.crowd_density_norm, r.exposed_ratio,
+                         r.nearest_exit_dist_norm, map_ok=r.map_ok, people_ok=r.people_ok,
+                         hazard_ok=r.hazard_ok, **kw)
+
+
+@router.post("/api/algo/routes")
+def algo_routes(p: PlanIn):
+    v = load_venue()
+    hazard = p.hazard.model_dump() if p.hazard else None
+    return compute_routes(v, hazard, p.crowd_scale)
+
+
+@router.post("/api/algo/plans")
+def algo_plans(p: PlanIn):
+    v = load_venue()
+    hazard = p.hazard.model_dump() if p.hazard else None
+    return build_plans(v, hazard, p.crowd_scale)

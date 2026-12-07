@@ -1,20 +1,50 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import Scene3D from './Scene3D'
-import { getHealth, getVenues, type Health, type Venue } from './api'
+import Building3D from './Building3D'
+import {
+  computeThreat,
+  getHealth,
+  getVenueDetail,
+  type Health,
+  type ThreatRes,
+  type VenueDetail,
+} from './api'
 
 export default function App() {
   const [health, setHealth] = useState<Health | null>(null)
-  const [venues, setVenues] = useState<Venue[]>([])
+  const [venue, setVenue] = useState<VenueDetail | null>(null)
+  const [selectedLevel, setSelectedLevel] = useState<number>(1)
+  const [threat, setThreat] = useState<ThreatRes | null>(null)
   const [error, setError] = useState<string>('')
 
   useEffect(() => {
     getHealth().then(setHealth).catch((e) => setError(String(e)))
-    getVenues().then(setVenues).catch(() => {})
+    getVenueDetail()
+      .then((v) => {
+        setVenue(v)
+        if (v.floors.length) setSelectedLevel(v.floors[0].level)
+      })
+      .catch((e) => setError(String(e)))
   }, [])
 
-  const floorCount = venues[0]?.floors ?? 0
-  const venueName = venues[0]?.name ?? '应急管理大学致远楼'
+  const curFloor = venue?.floors.find((f) => f.level === selectedLevel)
+  const exitCount = curFloor?.nodes.filter((n) => n.type === 'exit').length ?? 0
+
+  async function runThreatDemo() {
+    if (!venue) return
+    try {
+      const res = await computeThreat({
+        floor: selectedLevel,
+        x: (venue.size_m?.w ?? 60) / 2,
+        y: (venue.size_m?.h ?? 40) / 2,
+        severity: 0.5,
+        development_speed: 0.2,
+      })
+      setThreat(res)
+    } catch (e) {
+      setError(String(e))
+    }
+  }
 
   return (
     <div className="app">
@@ -22,23 +52,42 @@ export default function App() {
         <div className="brand">
           C.A.S.S.I.E. <span className="sub">应急疏散中央自主决策</span>
         </div>
+        <div className="floors">
+          {venue?.floors.map((f) => (
+            <button
+              key={f.level}
+              className={'floor-btn' + (f.level === selectedLevel ? ' active' : '')}
+              onClick={() => setSelectedLevel(f.level)}
+            >
+              {f.level}F{f.simplified ? '*' : ''}
+            </button>
+          ))}
+        </div>
         <div className="status"><span className="badge standby">待机 STANDBY</span></div>
-        <button className="trigger" disabled>触发事件（Day4）</button>
       </header>
 
       <main className="main">
         <section className="scene">
-          <Scene3D />
-          <div className="scene-hint">3D 场景占位 · Day1 冒烟（整栋立体建模于 Day4 实现）</div>
+          <Building3D venue={venue} selectedLevel={selectedLevel} />
+          <div className="scene-hint">
+            整栋多层立体 · 当前 {selectedLevel}F（半透明=其他层，* 为简化层）
+          </div>
         </section>
 
         <aside className="panel">
           <h3>决策面板</h3>
-          <div className="card">场景：<b>{venueName}</b></div>
-          <div className="card">楼层数：<b>{floorCount || '—'}</b></div>
+          <div className="card">场景：<b>{venue?.name ?? '—'}</b></div>
+          <div className="card">总楼层：<b>{venue?.floors.length ?? '—'}</b> · 本层教室：<b>{curFloor?.areas.length ?? '—'}</b> · 出口：<b>{exitCount}</b></div>
           <div className="card">openjiuwen：<b>{health?.openjiuwen ?? '—'}</b></div>
           <div className="card">LLM：<b>{health?.llm_ok ? '已配置' : health?.no_llm ? '降级模式' : '未配置'}</b></div>
-          <div className="card muted">Agent 轨迹 / 威胁评估 / 方案 / 分级（Day3–5 补充）</div>
+          <button className="btn" onClick={runThreatDemo} disabled={!venue}>示例威胁评估（本层中心）</button>
+          {threat && (
+            <div className="card">
+              威胁评估：R=<b>{threat.radius.toFixed(2)}m</b> · 暴露≈<b>{threat.exposed_people.toFixed(0)}</b>人 ·
+              等级 <b>{threat.severity_level}</b>
+            </div>
+          )}
+          <div className="card muted">路由 / 分流 / 分级 / Agent 轨迹（Day3–5 补充）</div>
           {error && <div className="card err">后端未连接：{error}</div>}
         </aside>
       </main>
