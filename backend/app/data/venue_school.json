@@ -1,0 +1,1239 @@
+{
+  "id": "venue_school",
+  "name": "应急管理大学致远楼",
+  "note": "简化占位数据（simplified=true），图纸到位后按 5.4.1 管道重新解析替换；场景数据驱动，禁止写死模型。",
+  "size_m": {
+    "w": 60,
+    "h": 40
+  },
+  "floors": [
+    {
+      "level": 1,
+      "name": "1层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "1_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "1_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": null
+        },
+        {
+          "id": "1_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 2
+        },
+        {
+          "id": "1_exit_main",
+          "x": 60,
+          "y": 20,
+          "type": "exit",
+          "capacity_per_min": 120
+        },
+        {
+          "id": "1_exit_side",
+          "x": 2,
+          "y": 20,
+          "type": "exit",
+          "capacity_per_min": 90
+        }
+      ],
+      "edges": [
+        {
+          "from": "1_corridor_c",
+          "to": "1_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "1_corridor_c",
+          "to": "1_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "1_stair_e",
+          "to": "1_exit_main",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 120
+        },
+        {
+          "from": "1_stair_w",
+          "to": "1_exit_side",
+          "length_m": 13,
+          "width_m": 2.0,
+          "capacity": 90
+        },
+        {
+          "from": "1_stair_w",
+          "to": "2_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "1_stair_e",
+          "to": "2_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "1_room_a",
+          "name": "101教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "1_room_b",
+          "name": "102教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "1_corridor_area",
+          "name": "1层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 2,
+      "name": "2层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "2_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "2_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 1
+        },
+        {
+          "id": "2_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 3
+        }
+      ],
+      "edges": [
+        {
+          "from": "2_corridor_c",
+          "to": "2_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "2_corridor_c",
+          "to": "2_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "2_stair_w",
+          "to": "3_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "2_stair_e",
+          "to": "3_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "2_room_a",
+          "name": "201教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "2_room_b",
+          "name": "202教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "2_corridor_area",
+          "name": "2层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 3,
+      "name": "3层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "3_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "3_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 2
+        },
+        {
+          "id": "3_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 4
+        }
+      ],
+      "edges": [
+        {
+          "from": "3_corridor_c",
+          "to": "3_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "3_corridor_c",
+          "to": "3_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "3_stair_w",
+          "to": "4_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "3_stair_e",
+          "to": "4_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "3_room_a",
+          "name": "301教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "3_room_b",
+          "name": "302教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "3_corridor_area",
+          "name": "3层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        },
+        {
+          "id": "3_lab",
+          "name": "303实验室",
+          "type": "lab",
+          "people": 30,
+          "anchor": {
+            "x": 30,
+            "y": 35
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 4,
+      "name": "4层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "4_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "4_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 3
+        },
+        {
+          "id": "4_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 5
+        }
+      ],
+      "edges": [
+        {
+          "from": "4_corridor_c",
+          "to": "4_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "4_corridor_c",
+          "to": "4_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "4_stair_w",
+          "to": "5_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "4_stair_e",
+          "to": "5_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "4_room_a",
+          "name": "401教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "4_room_b",
+          "name": "402教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "4_corridor_area",
+          "name": "4层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 5,
+      "name": "5层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "5_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "5_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 4
+        },
+        {
+          "id": "5_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 6
+        }
+      ],
+      "edges": [
+        {
+          "from": "5_corridor_c",
+          "to": "5_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "5_corridor_c",
+          "to": "5_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "5_stair_w",
+          "to": "6_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "5_stair_e",
+          "to": "6_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "5_room_a",
+          "name": "501教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "5_room_b",
+          "name": "502教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "5_corridor_area",
+          "name": "5层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 6,
+      "name": "6层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "6_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "6_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 5
+        },
+        {
+          "id": "6_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 7
+        }
+      ],
+      "edges": [
+        {
+          "from": "6_corridor_c",
+          "to": "6_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "6_corridor_c",
+          "to": "6_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "6_stair_w",
+          "to": "7_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "6_stair_e",
+          "to": "7_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "6_room_a",
+          "name": "601教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "6_room_b",
+          "name": "602教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "6_corridor_area",
+          "name": "6层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        },
+        {
+          "id": "6_lab",
+          "name": "603实验室",
+          "type": "lab",
+          "people": 30,
+          "anchor": {
+            "x": 30,
+            "y": 35
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 7,
+      "name": "7层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "7_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "7_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 6
+        },
+        {
+          "id": "7_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 8
+        }
+      ],
+      "edges": [
+        {
+          "from": "7_corridor_c",
+          "to": "7_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "7_corridor_c",
+          "to": "7_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "7_stair_w",
+          "to": "8_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "7_stair_e",
+          "to": "8_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "7_room_a",
+          "name": "701教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "7_room_b",
+          "name": "702教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "7_corridor_area",
+          "name": "7层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 8,
+      "name": "8层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "8_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "8_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 7
+        },
+        {
+          "id": "8_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 9
+        }
+      ],
+      "edges": [
+        {
+          "from": "8_corridor_c",
+          "to": "8_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "8_corridor_c",
+          "to": "8_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "8_stair_w",
+          "to": "9_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "8_stair_e",
+          "to": "9_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "8_room_a",
+          "name": "801教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "8_room_b",
+          "name": "802教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "8_corridor_area",
+          "name": "8层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 9,
+      "name": "9层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "9_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "9_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 8
+        },
+        {
+          "id": "9_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 10
+        }
+      ],
+      "edges": [
+        {
+          "from": "9_corridor_c",
+          "to": "9_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "9_corridor_c",
+          "to": "9_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "9_stair_w",
+          "to": "10_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "9_stair_e",
+          "to": "10_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "9_room_a",
+          "name": "901教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "9_room_b",
+          "name": "902教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "9_corridor_area",
+          "name": "9层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        },
+        {
+          "id": "9_lab",
+          "name": "903实验室",
+          "type": "lab",
+          "people": 30,
+          "anchor": {
+            "x": 30,
+            "y": 35
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 10,
+      "name": "10层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "10_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "10_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 9
+        },
+        {
+          "id": "10_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 11
+        }
+      ],
+      "edges": [
+        {
+          "from": "10_corridor_c",
+          "to": "10_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "10_corridor_c",
+          "to": "10_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "10_stair_w",
+          "to": "11_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "10_stair_e",
+          "to": "11_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "10_room_a",
+          "name": "1001教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "10_room_b",
+          "name": "1002教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "10_corridor_area",
+          "name": "10层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 11,
+      "name": "11层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "11_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "11_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 10
+        },
+        {
+          "id": "11_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": 12
+        }
+      ],
+      "edges": [
+        {
+          "from": "11_corridor_c",
+          "to": "11_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "11_corridor_c",
+          "to": "11_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "11_stair_w",
+          "to": "12_stair_w",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        },
+        {
+          "from": "11_stair_e",
+          "to": "12_stair_e",
+          "length_m": 4.2,
+          "width_m": 2.0,
+          "capacity": 120,
+          "cross_floor": true
+        }
+      ],
+      "areas": [
+        {
+          "id": "11_room_a",
+          "name": "1101教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "11_room_b",
+          "name": "1102教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "11_corridor_area",
+          "name": "11层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        }
+      ],
+      "hazards": []
+    },
+    {
+      "level": 12,
+      "name": "12层",
+      "height_m": 4.2,
+      "size_m": {
+        "w": 60,
+        "h": 40
+      },
+      "wall_height_m": 3.0,
+      "simplified": true,
+      "nodes": [
+        {
+          "id": "12_corridor_c",
+          "x": 30,
+          "y": 20,
+          "type": "corridor"
+        },
+        {
+          "id": "12_stair_w",
+          "x": 15,
+          "y": 20,
+          "type": "stair",
+          "to_level": 11
+        },
+        {
+          "id": "12_stair_e",
+          "x": 45,
+          "y": 20,
+          "type": "stair",
+          "to_level": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "12_corridor_c",
+          "to": "12_stair_w",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "12_corridor_c",
+          "to": "12_stair_e",
+          "length_m": 15,
+          "width_m": 2.4,
+          "capacity": 150
+        }
+      ],
+      "areas": [
+        {
+          "id": "12_room_a",
+          "name": "1201教室",
+          "type": "classroom",
+          "people": 45,
+          "anchor": {
+            "x": 15,
+            "y": 10
+          }
+        },
+        {
+          "id": "12_room_b",
+          "name": "1202教室",
+          "type": "classroom",
+          "people": 50,
+          "anchor": {
+            "x": 45,
+            "y": 10
+          }
+        },
+        {
+          "id": "12_corridor_area",
+          "name": "12层走廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 30,
+            "y": 20
+          }
+        },
+        {
+          "id": "12_lab",
+          "name": "1203实验室",
+          "type": "lab",
+          "people": 30,
+          "anchor": {
+            "x": 30,
+            "y": 35
+          }
+        }
+      ],
+      "hazards": []
+    }
+  ]
+}

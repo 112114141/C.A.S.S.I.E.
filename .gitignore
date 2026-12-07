@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
+
+# 真实建筑平面图不入库（隐私）；只提交派生的 venue_school.json
+# floorplans 位于仓库之外，正常不会被提交；如需副本请放 floorplans_local/ 并保持忽略
+floorplans_local/
