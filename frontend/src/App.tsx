@@ -138,7 +138,9 @@ export default function App() {
 
   const curFloor = venue?.floors.find((f) => f.level === selectedLevel)
   const exitCount = curFloor?.nodes.filter((n) => n.type === 'exit').length ?? 0
-  const stairCount = curFloor?.nodes.filter((n) => n.type === 'stair').length ?? 0
+  const stairCount = new Set(
+    (curFloor?.nodes ?? []).filter((n) => n.type === 'stair').map((n) => Math.round(n.x)),
+  ).size   // 同层两条走廊各有一组楼梯节点，按 x 去重 = 实际楼梯部数
   const detailTag =
     curFloor?.detail_level === 'detailed'
       ? '精建（按图纸）'
