@@ -5,8 +5,10 @@ from fastapi.responses import RedirectResponse
 
 from app.config import settings
 from app.api.routes import router
+from app.api.events import router as events_router
+from app.core import memory
 
-APP_VERSION = "0.3.0-day3"
+APP_VERSION = "0.4.0-day4"
 
 # openjiuwen 可用性探测
 try:
@@ -30,6 +32,7 @@ app.add_middleware(
 )
 
 app.include_router(router)
+app.include_router(events_router)
 
 
 @app.get("/")
@@ -51,4 +54,5 @@ def health():
 
 @app.on_event("startup")
 def _startup():
+    memory.init_db()
     print(f"[CASSIE] version={APP_VERSION} openjiuwen={OPENJIUWEN_VERSION}")

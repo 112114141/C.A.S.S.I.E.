@@ -64,8 +64,8 @@ def venue_detail(venue_id: str):
 @router.get("/api/demo/examples")
 def examples():
     return {
-        "low_risk": {"name": "场景A 1F会议室火灾（低风险）", "floor": 1, "type": "fire",
-                     "location": {"x": 53, "y": 9}, "severity": 0.35,
+        "low_risk": {"name": "场景A 1F合教二火灾（低风险·自动下发）", "floor": 1, "type": "fire",
+                     "location": {"x": 34, "y": 14}, "severity": 0.35,
                      "crowd_scale": 1.0, "development_speed": 0.2, "floors": [1, 2]},
         "high_risk": {"name": "场景B 2F现代管理实验中心机房火灾（高风险）", "floor": 2, "type": "fire",
                       "location": {"x": 20, "y": 9}, "severity": 0.85,

@@ -76,36 +76,56 @@ def build_plans(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float 
     initial = _metrics(venue, routes, assignment, people, exits)
     assignment = dict(initial["assignment"])
 
-    # 2) 迭代转移
+    # 2) 迭代转移（≤10 轮，每轮转移“区域组”：把最高利用率出口超载的人成组搬走）
+    # 单区域/轮在 823 人压 80 人·min⁻¹ 南门时 10 轮远远不够（util 仍 2.16）；
+    # 规格原文是“区域组转移”，故按轮批量搬，直到该出口回落到 target 或无可搬区域。
+    assigned: Dict[str, float] = {eid: 0.0 for eid in exits}
+    for aid, eid in assignment.items():
+        assigned[eid] = assigned.get(eid, 0.0) + people[aid]
+
     for _ in range(MAX_ROUNDS):
         m = _metrics(venue, routes, assignment, people, exits)
         if m["max_utilization"] <= MAX_UTIL_TARGET:
             break
         e_hi = max(m["exit_utilization"], key=lambda k: m["exit_utilization"][k])
-        best_aid = None
-        best_target = None
-        best_key = None
+        util_hi = m["exit_utilization"][e_hi]
+        horizon = max(m["est_total_time_min"], 0.5)
+        target_people = MAX_UTIL_TARGET * exits[e_hi] * horizon
+        lower = {k: v for k, v in m["exit_utilization"].items()
+                 if k != e_hi and v < util_hi and exits[k] > 0}
+        if not lower:
+            break
+        cands = []
         for aid, eid in assignment.items():
-            if eid != e_hi:
+            if eid != e_hi or people[aid] <= 0:
                 continue
             cur = next((x for x in routes[aid]["routes"] if x["exit_id"] == e_hi), None)
-            # 在“所有可达且利用率更低”的出口中选(时间增量, 目标利用率)最小者：
-            # 避免最低出口不可达时整轮放弃，也避免等增量时反复搬同一区域、空出口轮不到
-            for cand, cand_util in m["exit_utilization"].items():
-                if cand == e_hi or cand_util >= m["exit_utilization"][e_hi]:
-                    continue
+            for cand in lower:
                 alt = next((x for x in routes[aid]["routes"] if x["exit_id"] == cand), None)
                 if alt is None:
                     continue
                 delta = alt["time_min"] - (cur["time_min"] if cur else 0.0)
-                key = (round(delta, 6), cand_util)
-                if best_key is None or key < best_key:
-                    best_key = key
-                    best_aid = aid
-                    best_target = cand
-        if best_aid is None:
+                cands.append((round(delta, 6), lower[cand], aid, cand))
+        if not cands:
             break
-        assignment[best_aid] = best_target
+        cands.sort()
+        moved_any = False
+        moved_ids: set = set()
+        for _, _, aid, cand in cands:
+            if assigned[e_hi] <= target_people:
+                break
+            if aid in moved_ids:          # 同一区域本轮只搬一次，否则账目与 assignment 不一致
+                continue
+            cand_cap = MAX_UTIL_TARGET * exits[cand] * horizon
+            if assigned.get(cand, 0.0) + people[aid] > cand_cap:
+                continue                  # 目标出口本轮也到上限，留给下一轮换出口
+            assignment[aid] = cand
+            assigned[e_hi] -= people[aid]
+            assigned[cand] = assigned.get(cand, 0.0) + people[aid]
+            moved_ids.add(aid)
+            moved_any = True
+        if not moved_any:
+            break
 
     main = _metrics(venue, routes, assignment, people, exits)
 

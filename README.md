@@ -32,7 +32,15 @@ npm run dev
 
 ## 平面图说明（floorplans）
 3D 场景唯一数据源为 `floorplans/` 下每层平面图（1F.png / 2F.png …，支持 jpg/png/pdf）。
-图纸到位前，`backend/app/data/venue_school.json` 为**简化占位**（`simplified=true`），3D 场景数据驱动读取；图纸到位后按交接书 5.4.1 管道重新解析替换。仓库不提交真实平面图（隐私合规），仅提交派生的 venue JSON。
+当前已按团队提供的《致远楼全楼层信息汇总》与 1F–4F 疏散示意图完成建模：**仅 1–4 层为详细建模，5–10 层沿用 4 层布置，11–12 层为简化占位**（UI 以 `*` 标注简化层）。仓库不提交真实平面图（隐私合规），仅提交派生的 `venue_school.json`。
+
+## 测试
+```bash
+cd backend
+.venv\Scripts\python.exe -m pytest -q      # Windows；Linux/macOS: python -m pytest -q
+```
+前端构建校验：`cd frontend && npm run build`。
+接口联调：启动后访问 `http://127.0.0.1:8000/docs`，事件链路见 `docs/events_pipeline.md`。
 
 ## 状态
-Day1 进行中：骨架 + 场景占位 + 3D 依赖就绪。后续按 Day2–Day8 推进（详见 docs/decisions.md 与每日进度报告）。
+Day4 完成：事件链路（`/api/events` + SSE + 确认 + 广播 + 日志/历史/状态）与 DSM 四层记忆已跑通；下一步前端 AgentTrace/确认弹窗与 3D 路线、分流可视化（详见 docs/decisions.md、docs/events_pipeline.md）。
