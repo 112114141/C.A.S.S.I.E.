@@ -1,11 +1,11 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { Canvas } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { Html, OrbitControls } from '@react-three/drei'
 import type { PlanResult, VFloor, VenueDetail } from './api'
 import { areaColor, buildNodeIndex, planLines, type RouteLine } from './geometry'
 
-type ViewMode = 'focus' | 'stack'
+type ViewMode = 'focus' | 'stack' | '2d'
 
 interface Props {
   venue: VenueDetail | null
@@ -15,26 +15,44 @@ interface Props {
   hazard?: { floor?: number; x: number; y: number } | null
 }
 
+const BG =
+  'radial-gradient(120% 90% at 50% 18%, #17324f 0%, #0e1d33 45%, #080f1b 100%)'
+
 const utilColor = (u?: number) =>
   u === undefined ? '#34d399' : u > 0.9 ? '#fb7185' : u > 0.7 ? '#fbbf24' : '#34d399'
 
-/** 墙体只用线条轮廓，不做大块半透明面，避免上层“糊住”下层 */
-function Walls({ w, h, wallH, color, opacity }: {
-  w: number; h: number; wallH: number; color: string; opacity: number
-}) {
-  const geo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(w, wallH, h)), [w, h, wallH])
+/** 房间填充稍微提亮，避免整屏偏黑 */
+const ROOM_FILL: Record<string, string> = {
+  classroom: '#3f8fe0',
+  lecture: '#4a9bf0',
+  hall: '#9b6ef3',
+  lobby: '#b18ef7',
+  meeting: '#c98df0',
+  lab: '#f0a63c',
+  office: '#28b8a8',
+  restroom: '#9fb0c6',
+  elevator: '#7c8ba3',
+  corridor: '#6f93b8',
+  door_area: '#f472b6',
+}
+const fillOf = (t: string) => ROOM_FILL[t] || areaColor(t)
+
+/** 楼板轮廓线（比实体面更轻，不会糊住下层） */
+function SlabOutline({ w, h, color, opacity }: { w: number; h: number; color: string; opacity: number }) {
+  const geo = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(w, 0.16, h)), [w, h])
   return (
-    <lineSegments geometry={geo} position={[0, wallH / 2, 0]}>
+    <lineSegments geometry={geo}>
       <lineBasicMaterial color={color} transparent opacity={opacity} />
     </lineSegments>
   )
 }
 
-/** 疏散路线用圆柱段绘制：宽度可控，且不依赖 Line2 扩展 */
-function RoutePipes({ points, color, radius }: {
+/** 疏散路径：发光管 + 外层光晕，并按呼吸节奏闪动 */
+function RoutePipes({ points, color, radius, animate = true }: {
   points: [number, number, number][]
   color: string
   radius: number
+  animate?: boolean
 }) {
   const segs = useMemo(() => {
     const up = new THREE.Vector3(0, 1, 0)
@@ -52,104 +70,232 @@ function RoutePipes({ points, color, radius }: {
     return out
   }, [points])
 
+  const mat = useRef<THREE.MeshStandardMaterial>(null)
+  useFrame(({ clock }) => {
+    if (!animate || !mat.current) return
+    mat.current.emissiveIntensity = 0.9 + Math.sin(clock.elapsedTime * 3) * 0.45
+  })
+
   return (
     <group>
       {segs.map((s, i) => (
-        <mesh key={i} position={s.pos} quaternion={s.quat}>
-          <cylinderGeometry args={[radius, radius, s.len, 6]} />
-          <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.55} />
-        </mesh>
+        <group key={i} position={s.pos} quaternion={s.quat}>
+          {/* 光晕：加法混合的半透明外套，让路径在暗底上“亮”起来 */}
+          <mesh>
+            <cylinderGeometry args={[radius * 1.9, radius * 1.9, s.len, 8, 1, true]} />
+            <meshBasicMaterial color={color} transparent opacity={0.12}
+                               blending={THREE.AdditiveBlending} depthWrite={false} />
+          </mesh>
+          <mesh>
+            <cylinderGeometry args={[radius, radius, s.len, 8]} />
+            <meshStandardMaterial ref={i === 0 ? mat : undefined} color={color}
+                                  emissive={color} emissiveIntensity={1.1} toneMapped={false} />
+          </mesh>
+        </group>
       ))}
     </group>
   )
 }
 
+/** 起火点：核心 + 向外扩散的波纹环（对应大屏常见的扩散波特效） */
+function HazardMarker({ x, y, color = '#ff5a5f' }: { x: number; y: number; color?: string }) {
+  const ring1 = useRef<THREE.Mesh>(null)
+  const ring2 = useRef<THREE.Mesh>(null)
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    const wave = (mesh: THREE.Mesh | null, offset: number) => {
+      if (!mesh) return
+      const p = ((t * 0.55 + offset) % 1)
+      const s = 1 + p * 4.2
+      mesh.scale.set(s, 1, s)
+      const m = mesh.material as THREE.MeshBasicMaterial
+      m.opacity = 0.55 * (1 - p)
+    }
+    wave(ring1.current, 0)
+    wave(ring2.current, 0.5)
+  })
+
+  return (
+    <group position={[x, 0.9, y]}>
+      <mesh position={[0, -0.55, 0]}>
+        <sphereGeometry args={[0.75, 20, 20]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={2.2} toneMapped={false} />
+      </mesh>
+      {[ring1, ring2].map((r, i) => (
+        <mesh key={i} ref={r} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[1.1, 1.35, 48]} />
+          <meshBasicMaterial color={color} transparent opacity={0.5}
+                             blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+      <Html center distanceFactor={34} style={{ pointerEvents: 'none' }}>
+        <div className="tag3d tag3d-fire">起火点</div>
+      </Html>
+    </group>
+  )
+}
+
+/** 出口：发光方柱 + 利用率标签 */
+function ExitPylon({ x, y, util, name }: { x: number; y: number; util?: number; name: string }) {
+  const c = utilColor(util)
+  return (
+    <group position={[x, 0, y]}>
+      <mesh position={[0, 0.9, 0]}>
+        <cylinderGeometry args={[0.42, 0.62, 1.8, 10]} />
+        <meshStandardMaterial color={c} emissive={c} emissiveIntensity={1.6} toneMapped={false} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.06, 0]}>
+        <ringGeometry args={[0.9, 1.5, 32]} />
+        <meshBasicMaterial color={c} transparent opacity={0.3}
+                           blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
+      </mesh>
+      <Html center position={[0, 2.4, 0]} distanceFactor={38} style={{ pointerEvents: 'none' }}>
+        <div className="tag3d" style={{ borderColor: c, color: c }}>
+          {name}{util !== undefined ? ` ${Math.round(util * 100)}%` : ''}
+        </div>
+      </Html>
+    </group>
+  )
+}
+
+/** 楼梯：竖向井道 + 梯段示意 */
+function StairShaft({ x, y, h, withLabels }: { x: number; y: number; h: number; withLabels: boolean }) {
+  return (
+    <group position={[x, 0, y]}>
+      <mesh position={[0, h / 2, 0]}>
+        <boxGeometry args={[2.0, h, 2.0]} />
+        <meshStandardMaterial color="#f2b53c" transparent opacity={0.16}
+                              emissive="#f2b53c" emissiveIntensity={0.28} />
+      </mesh>
+      <mesh position={[0, h / 2, 0]}>
+        <boxGeometry args={[2.02, h, 2.02]} />
+        <meshBasicMaterial wireframe color="#f7c948" />
+      </mesh>
+      {withLabels && (
+        <Html center position={[0, 0.6, 0]} distanceFactor={40} style={{ pointerEvents: 'none' }}>
+          <div className="tag3d tag3d-stair">楼梯</div>
+        </Html>
+      )}
+    </group>
+  )
+}
+
+/** 房间块：几何体与轮廓线都做 memo，避免来回切楼层时反复创建 GPU 资源 */
+function RoomBlock({ area, active, cx, cz, showLabel }: {
+  area: VFloor['areas'][number]
+  active: boolean
+  cx: number
+  cz: number
+  showLabel: boolean
+}) {
+  const b = area.box!
+  const bw = Math.max(0.8, b.x1 - b.x0)
+  const bh = Math.max(0.8, b.y1 - b.y0)
+  const isCorridor = area.type === 'corridor'
+  const lift = isCorridor ? 0.05 : 0.5
+  const color = fillOf(area.type)
+  const edge = useMemo(
+    () => new THREE.EdgesGeometry(new THREE.BoxGeometry(bw, 0.02, bh)),
+    [bw, bh],
+  )
+
+  return (
+    <group position={[(b.x0 + b.x1) / 2 - cx, 0, (b.y0 + b.y1) / 2 - cz]}>
+      <mesh position={[0, lift / 2, 0]}>
+        <boxGeometry args={[bw, lift, bh]} />
+        <meshStandardMaterial
+          color={color}
+          emissive={color}
+          emissiveIntensity={active ? (isCorridor ? 0.16 : 0.5) : 0.05}
+          metalness={0.15}
+          roughness={0.45}
+          transparent
+          opacity={active ? 0.96 : 0.28}
+          toneMapped={false}
+        />
+      </mesh>
+      {active && (
+        <lineSegments geometry={edge} position={[0, lift + 0.002, 0]}>
+          <lineBasicMaterial color="#dbeafe" transparent opacity={0.45} />
+        </lineSegments>
+      )}
+      {active && showLabel && bw > 6.5 && bh > 4.2 && (
+        <Html center position={[0, lift + 1.1, 0]} distanceFactor={46} style={{ pointerEvents: 'none' }}>
+          <div className="tag3d tag3d-room">{area.name}</div>
+        </Html>
+      )}
+    </group>
+  )
+}
+
 function FloorModel({
-  floor, y, cx, cz, active, lines, exitUtil, hazard,
+  floor, y, cx, cz, variant, lines, exitUtil, hazard, showLabels,
 }: {
   floor: VFloor
   y: number
   cx: number
   cz: number
-  active: boolean
+  variant: 'active' | 'ghost'
   lines: RouteLine[]
   exitUtil: Record<string, number>
   hazard?: { floor?: number; x: number; y: number } | null
+  showLabels: boolean
 }) {
   const w = floor.size_m?.w ?? 62.5
   const h = floor.size_m?.h ?? 34
-  const wallH = Math.min(floor.wall_height_m ?? 3.75, 4)
+  const active = variant === 'active'
   const rooms = floor.areas.filter((a) => a.type !== 'void' && a.box)
   const onFloor = lines.filter((l) => l.points.some((p) => p.level === floor.level))
   const showHazard = hazard && hazard.floor === floor.level
+  const stairs = floor.nodes.filter((n) => n.type === 'stair')
+  const exits = floor.nodes.filter((n) => n.type === 'exit')
+  // 同层两条走廊各有一组楼梯节点，按 x 去重后画井道
+  const stairXs = [...new Set(stairs.map((n) => Math.round(n.x)))]
+  const stairYs = stairs.length ? stairs[0].y : h / 2
 
   return (
     <group position={[0, y, 0]}>
-      {/* 楼板 */}
-      <mesh position={[0, -0.06, 0]}>
-        <boxGeometry args={[w, 0.12, h]} />
-        <meshStandardMaterial color={active ? '#1b3554' : '#122033'} transparent opacity={active ? 1 : 0.4} />
+      {/* 楼板：深色玻璃 + 亮轮廓 */}
+      <mesh position={[0, -0.09, 0]}>
+        <boxGeometry args={[w, 0.18, h]} />
+        <meshStandardMaterial color={active ? '#16324f' : '#0f1e31'} metalness={0.35} roughness={0.55}
+                              transparent opacity={active ? 1 : 0.5} />
       </mesh>
-      <Walls w={w} h={h} wallH={wallH} color={active ? '#4c7fb8' : '#2b4a70'} opacity={active ? 0.5 : 0.1} />
+      <SlabOutline w={w} h={h} color={active ? '#7fb4ef' : '#39597c'} opacity={active ? 0.95 : 0.35} />
 
-      {/* 房间低矮楼块：俯视即可看清平面布置 */}
-      {active && rooms.map((a) => {
-        const b = a.box!
-        const bw = Math.max(0.8, b.x1 - b.x0)
-        const bh = Math.max(0.8, b.y1 - b.y0)
-        const isCorridor = a.type === 'corridor'
-        const lift = isCorridor ? 0.06 : 0.34
-        return (
-          <mesh key={a.id} position={[(b.x0 + b.x1) / 2 - cx, lift / 2, (b.y0 + b.y1) / 2 - cz]}>
-            <boxGeometry args={[bw, lift, bh]} />
-            <meshStandardMaterial
-              color={areaColor(a.type)}
-              transparent
-              opacity={isCorridor ? 0.22 : 0.9}
-              roughness={0.65}
-            />
-          </mesh>
-        )
-      })}
-
-      {/* 楼梯 / 出口 */}
-      {floor.nodes.filter((n) => n.type === 'stair').map((n) => (
-        <mesh key={n.id} position={[n.x - cx, 0.45, n.y - cz]}>
-          <boxGeometry args={[1.8, 0.9, 1.8]} />
-          <meshStandardMaterial color="#eab308" transparent opacity={0.85} />
-        </mesh>
+      {/* 房间块 */}
+      {rooms.map((a) => (
+        <RoomBlock key={a.id} area={a} active={active} cx={cx} cz={cz} showLabel={showLabels} />
       ))}
-      {floor.nodes.filter((n) => n.type === 'exit').map((n) => {
-        const u = exitUtil[n.id]
-        return (
-          <mesh key={n.id} position={[n.x - cx, 1.0, n.y - cz]}>
-            <cylinderGeometry args={[0.9, 0.9, 2.0, 14]} />
-            <meshStandardMaterial color={utilColor(u)} emissive={utilColor(u)} emissiveIntensity={0.5} />
-          </mesh>
-        )
-      })}
 
-      {/* 路线（本层分段，圆柱半径随人数） */}
+      {/* 楼梯井 */}
+      {stairXs.map((sx) => (
+        <StairShaft key={`${floor.level}-${sx}`} x={sx - cx} y={stairYs - cz}
+                    h={active ? 3.2 : 2.4} withLabels={active} />
+      ))}
+
+      {/* 出口 */}
+      {exits.map((n) => (
+        <ExitPylon key={n.id} x={n.x - cx} y={n.y - cz} util={exitUtil[n.id]}
+                   name={(n.id || '').replace('exit_', '').replace('main_', '')} />
+      ))}
+
+      {/* 疏散路径（本层分段） */}
       {active && onFloor.map((l, i) => {
         const pts = l.points.filter((p) => p.level === floor.level)
         if (pts.length < 2) return null
-        const radius = Math.max(0.14, Math.min(0.5, l.people / 260))
+        const radius = Math.max(0.16, Math.min(0.52, l.people / 250))
         return (
           <RoutePipes
             key={`${l.area_id}-${l.exit_id}-${i}`}
-            points={pts.map((p) => [p.x - cx, 0.62, p.y - cz] as [number, number, number])}
+            points={pts.map((p) => [p.x - cx, 0.78, p.y - cz] as [number, number, number])}
             color={l.color}
             radius={radius}
           />
         )
       })}
 
-      {showHazard && hazard && (
-        <mesh position={[hazard.x - cx, 0.5, hazard.y - cz]}>
-          <cylinderGeometry args={[0.9, 0.9, 1.0, 18, 1, true]} />
-          <meshStandardMaterial color="#ef4444" transparent opacity={0.4} side={THREE.DoubleSide} />
-        </mesh>
-      )}
+      {showHazard && hazard && <HazardMarker x={hazard.x - cx} y={hazard.y - cz} />}
     </group>
   )
 }
@@ -173,9 +319,10 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard }:
 
   if (!venue || !activeFloor) {
     return (
-      <Canvas camera={{ position: [70, 55, 90], fov: 45 }} style={{ background: '#0b1220' }}>
-        <ambientLight intensity={0.7} />
-        <gridHelper args={[120, 40, '#1f3a5f', '#12233c']} />
+      <Canvas camera={{ position: [70, 55, 90], fov: 45 }} style={{ background: BG }}
+              gl={{ alpha: true }}>
+        <ambientLight intensity={1.1} />
+        <gridHelper args={[120, 40, '#2b527e', '#16253c']} />
         <OrbitControls enableDamping />
       </Canvas>
     )
@@ -184,45 +331,50 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard }:
   return (
     <Canvas
       key={`${mode}-${strict ? selectedLevel : 'all'}`}
-      camera={{ position: strict ? [46, 52, 62] : [118, 96, 138], fov: 45 }}
-      style={{ background: '#0b1220' }}
+      camera={{ position: strict ? [44, 46, 58] : [124, 104, 146], fov: 45 }}
+      style={{ background: BG }}
+      gl={{ alpha: true, antialias: true }}
+      dpr={[1, 1.8]}
     >
-      <ambientLight intensity={0.8} />
-      <directionalLight position={[60, 120, 40]} intensity={0.85} />
-      <hemisphereLight args={['#88aaff', '#0b1220', 0.35]} />
+      <ambientLight intensity={1.15} />
+      <directionalLight position={[70, 130, 60]} intensity={1.35} color="#eaf3ff" />
+      <directionalLight position={[-80, 60, -50]} intensity={0.5} color="#7fb4ef" />
+      <hemisphereLight args={['#a9c8ff', '#0a1524', 0.75]} />
 
       {strict ? (
         <>
-          <FloorModel floor={activeFloor} y={0} cx={cx} cz={cz} active
-                      lines={lines} exitUtil={exitUtil} hazard={hazard} />
-          {/* 其余楼层只留极淡轮廓，提供整栋空间感但不遮挡本层 */}
+          <FloorModel floor={activeFloor} y={0} cx={cx} cz={cz} variant="active"
+                      lines={lines} exitUtil={exitUtil} hazard={hazard} showLabels />
+          {/* 上下层只留极淡幽灵轮廓，提供整栋空间感但不遮挡 */}
           {above.map((f, i) => (
-            <FloorModel key={f.level} floor={f} y={6 + i * 5.4} cx={cx} cz={cz}
-                        active={false} lines={lines} exitUtil={exitUtil} />
+            <FloorModel key={f.level} floor={f} y={6 + i * 5.2} cx={cx} cz={cz} variant="ghost"
+                        lines={lines} exitUtil={exitUtil} showLabels={false} />
           ))}
           {below.map((f, i) => (
-            <FloorModel key={f.level} floor={f} y={-6 - i * 5.4} cx={cx} cz={cz}
-                        active={false} lines={lines} exitUtil={exitUtil} />
+            <FloorModel key={f.level} floor={f} y={-6 - i * 5.2} cx={cx} cz={cz} variant="ghost"
+                        lines={lines} exitUtil={exitUtil} showLabels={false} />
           ))}
-          <gridHelper args={[Math.max(cx, cz) * 2 + 30, 30, '#1f3a5f', '#12233c']} position={[0, -0.2, 0]} />
+          <gridHelper args={[Math.max(cx, cz) * 2 + 40, 34, '#2f5d8c', '#142438']} position={[0, -0.25, 0]} />
         </>
       ) : (
         <>
           {floors.map((f, i) => (
-            <FloorModel key={f.level} floor={f} y={i * 5.6} cx={cx} cz={cz}
-                        active={f.level === selectedLevel} lines={lines}
-                        exitUtil={exitUtil} hazard={hazard} />
+            <FloorModel key={f.level} floor={f} y={i * 5.4} cx={cx} cz={cz}
+                        variant={f.level === selectedLevel ? 'active' : 'ghost'}
+                        lines={lines} exitUtil={exitUtil} hazard={hazard}
+                        showLabels={f.level === selectedLevel} />
           ))}
-          <gridHelper args={[Math.max(cx, cz) * 2 + 30, 30, '#1f3a5f', '#12233c']} position={[0, -0.3, 0]} />
+          <gridHelper args={[Math.max(cx, cz) * 2 + 40, 34, '#2f5d8c', '#142438']} position={[0, -0.3, 0]} />
         </>
       )}
 
       <OrbitControls
         enableDamping
-        target={strict ? [0, 0, 0] : [0, (floors.length - 1) * 2.4, 0]}
-        maxPolarAngle={Math.PI / 2.05}
-        minDistance={strict ? 18 : 40}
-        maxDistance={strict ? 150 : 340}
+        dampingFactor={0.08}
+        target={strict ? [0, 0, 0] : [0, (floors.length - 1) * 2.7, 0]}
+        maxPolarAngle={Math.PI / 2.02}
+        minDistance={strict ? 22 : 60}
+        maxDistance={strict ? 160 : 380}
       />
     </Canvas>
   )

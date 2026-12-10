@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import Building3D from './Building3D'
 import FloorPlan2D from './FloorPlan2D'
+import SceneBoundary, { webglAvailable } from './SceneBoundary'
 import AgentTrace from './AgentTrace'
 import ConfirmDialog from './ConfirmDialog'
 import { buildNodeIndex, exitColorMap, planLines } from './geometry'
@@ -136,6 +137,11 @@ export default function App() {
     }
   }, [detail?.state])
 
+  // 无 WebGL（评委机 / 远程桌面常见）时自动降到 2D，避免整块黑屏
+  useEffect(() => {
+    if (!webglAvailable()) setViewMode('2d')
+  }, [])
+
   const curFloor = venue?.floors.find((f) => f.level === selectedLevel)
   const exitCount = curFloor?.nodes.filter((n) => n.type === 'exit').length ?? 0
   const stairCount = new Set(
@@ -206,12 +212,14 @@ export default function App() {
           </div>
 
           <div className="scene">
-            {viewMode === '2d' ? (
-              <FloorPlan2D floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard} />
-            ) : (
-              <Building3D venue={venue} selectedLevel={selectedLevel} mode={viewMode}
-                          plan={activePlan} hazard={hazard} />
-            )}
+            <SceneBoundary onFallback={() => setViewMode('2d')}>
+              {viewMode === '2d' ? (
+                <FloorPlan2D floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard} />
+              ) : (
+                <Building3D venue={venue} selectedLevel={selectedLevel} mode={viewMode}
+                            plan={activePlan} hazard={hazard} />
+              )}
+            </SceneBoundary>
             <div className="scene-hint">
               当前 {selectedLevel}F（{detailTag}，* 为简化层）· 房间 {curFloor?.areas.length ?? '—'} · 楼梯 {stairCount} · 出口 {exitCount}
               {viewMode !== '2d' && ' · 拖拽旋转 / 滚轮缩放'}
