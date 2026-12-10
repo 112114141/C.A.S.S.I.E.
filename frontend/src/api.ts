@@ -38,6 +38,7 @@ export interface VArea {
   type: string
   people: number
   anchor: { x: number; y: number }
+  box?: { x0: number; y0: number; x1: number; y1: number }
 }
 export interface VFloor {
   level: number
@@ -45,6 +46,9 @@ export interface VFloor {
   height_m: number
   size_m: { w: number; h: number }
   wall_height_m: number
+  detail_level?: 'detailed' | 'same_as_4f' | 'simplified' | string
+  detail_note?: string
+  fire_load_kg?: number
   simplified?: boolean
   nodes: VNode[]
   edges: VEdge[]

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import heapq
 import math
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from .threat_model import compute_threat
 from .venue import Edge, Node, Venue, euclidean, nearest_node, node_dist_to_point
@@ -88,7 +88,8 @@ def _reconstruct(prev: Dict[str, Optional[str]], target: str) -> List[str]:
 
 
 def compute_routes(venue: Venue, hazard: Optional[dict] = None,
-                   crowd_scale: float = 1.0) -> Dict[str, dict]:
+                   crowd_scale: float = 1.0,
+                   floors: Optional[Sequence[int]] = None) -> Dict[str, dict]:
     adj = build_adjacency(venue)
     radius: Optional[float] = None
     if hazard is not None:
@@ -101,6 +102,8 @@ def compute_routes(venue: Venue, hazard: Optional[dict] = None,
     exits = venue.exits()
     results: Dict[str, dict] = {}
     for area in venue.areas:
+        if floors is not None and area.floor not in floors:
+            continue
         src = nearest_node(venue, area.floor, area.anchor)
         if src is None:
             continue

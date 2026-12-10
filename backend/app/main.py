@@ -1,4 +1,4 @@
-"""CASSIE DEMO 后端入口（Day2：加入算法 API 路由）。"""
+"""CASSIE DEMO 后端入口（Day3：1–4 层精建场景 + 受影响楼层分流）。"""
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
@@ -6,7 +6,7 @@ from fastapi.responses import RedirectResponse
 from app.config import settings
 from app.api.routes import router
 
-APP_VERSION = "0.2.0-day2"
+APP_VERSION = "0.3.0-day3"
 
 # openjiuwen 可用性探测
 try:

@@ -44,6 +44,7 @@ class RiskIn(BaseModel):
 class PlanIn(BaseModel):
     hazard: Optional[HazardIn] = None
     crowd_scale: float = 1.0
+    floors: Optional[list[int]] = None   # 受影响楼层；None=整栋
 
 
 @router.get("/api/demo/venues")
@@ -63,10 +64,12 @@ def venue_detail(venue_id: str):
 @router.get("/api/demo/examples")
 def examples():
     return {
-        "low_risk": {"floor": 1, "type": "fire", "location": {"x": 30, "y": 20},
-                     "severity": 0.35, "crowd_scale": 1.0, "development_speed": 0.2},
-        "high_risk": {"floor": 2, "type": "fire", "location": {"x": 15, "y": 10},
-                      "severity": 0.85, "crowd_scale": 1.6, "development_speed": 0.7},
+        "low_risk": {"name": "场景A 1F会议室火灾（低风险）", "floor": 1, "type": "fire",
+                     "location": {"x": 53, "y": 9}, "severity": 0.35,
+                     "crowd_scale": 1.0, "development_speed": 0.2, "floors": [1, 2]},
+        "high_risk": {"name": "场景B 2F现代管理实验中心机房火灾（高风险）", "floor": 2, "type": "fire",
+                      "location": {"x": 20, "y": 9}, "severity": 0.85,
+                      "crowd_scale": 1.4, "development_speed": 0.7, "floors": [2, 3]},
     }
 
 
@@ -92,11 +95,11 @@ def algo_risk(r: RiskIn):
 def algo_routes(p: PlanIn):
     v = load_venue()
     hazard = p.hazard.model_dump() if p.hazard else None
-    return compute_routes(v, hazard, p.crowd_scale)
+    return compute_routes(v, hazard, p.crowd_scale, p.floors)
 
 
 @router.post("/api/algo/plans")
 def algo_plans(p: PlanIn):
     v = load_venue()
     hazard = p.hazard.model_dump() if p.hazard else None
-    return build_plans(v, hazard, p.crowd_scale)
+    return build_plans(v, hazard, p.crowd_scale, p.floors)

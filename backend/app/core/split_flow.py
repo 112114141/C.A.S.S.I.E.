@@ -5,7 +5,7 @@
 """
 from __future__ import annotations
 
-from typing import Dict, Optional
+from typing import Dict, Optional, Sequence
 
 from .graph import compute_routes
 from .venue import Venue
@@ -62,8 +62,9 @@ def _slim(p: dict) -> dict:
     }
 
 
-def build_plans(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float = 1.0) -> dict:
-    routes = compute_routes(venue, hazard, crowd_scale)
+def build_plans(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float = 1.0,
+                floors: Optional[Sequence[int]] = None) -> dict:
+    routes = compute_routes(venue, hazard, crowd_scale, floors)
     people = _people_by_area(venue, crowd_scale)
     exits = {n.id: (n.capacity_per_min if n.capacity_per_min else 120.0) for n in venue.exits()}
 
@@ -81,25 +82,30 @@ def build_plans(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float 
         if m["max_utilization"] <= MAX_UTIL_TARGET:
             break
         e_hi = max(m["exit_utilization"], key=lambda k: m["exit_utilization"][k])
-        e_lo = min(m["exit_utilization"], key=lambda k: m["exit_utilization"][k])
-        if e_hi == e_lo:
-            break
         best_aid = None
-        best_delta = float("inf")
+        best_target = None
+        best_key = None
         for aid, eid in assignment.items():
             if eid != e_hi:
                 continue
-            alt = next((x for x in routes[aid]["routes"] if x["exit_id"] == e_lo), None)
-            if alt is None:
-                continue
             cur = next((x for x in routes[aid]["routes"] if x["exit_id"] == e_hi), None)
-            delta = alt["time_min"] - (cur["time_min"] if cur else 0.0)
-            if delta < best_delta:
-                best_delta = delta
-                best_aid = aid
+            # 在“所有可达且利用率更低”的出口中选(时间增量, 目标利用率)最小者：
+            # 避免最低出口不可达时整轮放弃，也避免等增量时反复搬同一区域、空出口轮不到
+            for cand, cand_util in m["exit_utilization"].items():
+                if cand == e_hi or cand_util >= m["exit_utilization"][e_hi]:
+                    continue
+                alt = next((x for x in routes[aid]["routes"] if x["exit_id"] == cand), None)
+                if alt is None:
+                    continue
+                delta = alt["time_min"] - (cur["time_min"] if cur else 0.0)
+                key = (round(delta, 6), cand_util)
+                if best_key is None or key < best_key:
+                    best_key = key
+                    best_aid = aid
+                    best_target = cand
         if best_aid is None:
             break
-        assignment[best_aid] = e_lo
+        assignment[best_aid] = best_target
 
     main = _metrics(venue, routes, assignment, people, exits)
 

@@ -28,7 +28,15 @@ export default function App() {
   }, [])
 
   const curFloor = venue?.floors.find((f) => f.level === selectedLevel)
-  const exitCount = curFloor?.nodes.filter((n) => n.type === 'exit').length ?? 0
+  const totalExits =
+    venue?.floors.reduce((n, f) => n + f.nodes.filter((x) => x.type === 'exit').length, 0) ?? 0
+  const stairCount = curFloor?.nodes.filter((n) => n.type === 'stair').length ?? 0
+  const detailTag =
+    curFloor?.detail_level === 'detailed'
+      ? '精建（按图纸）'
+      : curFloor?.detail_level === 'same_as_4f'
+        ? '与 4 层同构'
+        : '简化层'
 
   async function runThreatDemo() {
     if (!venue) return
@@ -70,14 +78,15 @@ export default function App() {
         <section className="scene">
           <Building3D venue={venue} selectedLevel={selectedLevel} />
           <div className="scene-hint">
-            整栋多层立体 · 当前 {selectedLevel}F（半透明=其他层，* 为简化层）
+            整栋 12 层立体 · 当前 {selectedLevel}F（1–4 精建 / 5–10 同构 / * 简化层）
           </div>
         </section>
 
         <aside className="panel">
           <h3>决策面板</h3>
           <div className="card">场景：<b>{venue?.name ?? '—'}</b></div>
-          <div className="card">总楼层：<b>{venue?.floors.length ?? '—'}</b> · 本层教室：<b>{curFloor?.areas.length ?? '—'}</b> · 出口：<b>{exitCount}</b></div>
+          <div className="card">总楼层：<b>{venue?.floors.length ?? '—'}</b> · 本层：<b>{detailTag}</b> · 房间：<b>{curFloor?.areas.filter((a) => a.type !== 'void').length ?? '—'}</b></div>
+          <div className="card">本层楼梯：<b>{stairCount}</b> · 全楼出口：<b>{totalExits}</b> · 本层可燃物：<b>{curFloor?.fire_load_kg ?? '—'} kg</b></div>
           <div className="card">openjiuwen：<b>{health?.openjiuwen ?? '—'}</b></div>
           <div className="card">LLM：<b>{health?.llm_ok ? '已配置' : health?.no_llm ? '降级模式' : '未配置'}</b></div>
           <button className="btn" onClick={runThreatDemo} disabled={!venue}>示例威胁评估（本层中心）</button>
