@@ -1,7 +1,7 @@
 {
   "id": "venue_school",
   "name": "应急管理大学致远楼",
-  "note": "依据《致远楼全楼层信息汇总》与 1-4 层安全疏散示意图整理：总 12 层，占地约 2125 m²、总高约 45 m（层高 3.75m）；主楼梯居中、电梯东西两侧；1-4 层精建，5-10 层按文档同构，11-12 层为简化层。图纸无尺寸，按标准门宽 0.9m 标定，几何为拓扑近似（±5%）。",
+  "note": "依据《致远楼全楼层信息汇总》与 1–4 层安全疏散示意图整理：总 12 层，占地约 2125 m²、总高约 45 m（层高 3.75m）；主楼梯居中、东西两侧各一部；1–4 层按图精建（1F/2F/3F 三条房间带、4F 两条），5–10 层同构 4F，11–12 层为简化层。图纸无尺寸，按标准门宽 0.9m 标定，几何为拓扑近似。",
   "source": {
     "doc": "致远楼全楼层信息汇总.docx",
     "plans": [
@@ -12,7 +12,8 @@
     ],
     "calibration": "door_width_0.9m",
     "area_m2": 2125,
-    "height_m": 45
+    "height_m": 45,
+    "layout_source": "1–4F 疏散图逐张 OCR + 视觉核读（房间名 / 所在带 / 左右顺序）"
   },
   "size_m": {
     "w": 62.5,
@@ -30,599 +31,845 @@
       "wall_height_m": 3.0,
       "detail_level": "detailed",
       "simplified": false,
-      "detail_note": "按 1-4 层疏散图 + Word 文档精建",
+      "detail_note": "按 1–4 层疏散图逐带核读精建（北排 / 中间排 / 南排）",
       "fire_load_kg": 8810,
       "nodes": [
         {
-          "id": "f1_c0",
+          "id": "f1_r1_c0",
           "x": 3.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f1_c1",
+          "id": "f1_r1_c1",
           "x": 6.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "stair",
           "to_level": 2
         },
         {
-          "id": "f1_c2",
+          "id": "f1_r1_c2",
           "x": 12.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f1_c3",
+          "id": "f1_r1_c3",
           "x": 18.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f1_c4",
+          "id": "f1_r1_c4",
           "x": 23.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f1_c5",
+          "id": "f1_r1_c5",
           "x": 28.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f1_c6",
+          "id": "f1_r1_c6",
           "x": 31.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "stair",
           "to_level": 2
         },
         {
-          "id": "f1_c7",
+          "id": "f1_r1_c7",
           "x": 35.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f1_c8",
+          "id": "f1_r1_c8",
           "x": 40.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f1_c9",
+          "id": "f1_r1_c9",
           "x": 45.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f1_c10",
+          "id": "f1_r1_c10",
           "x": 48.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f1_c11",
+          "id": "f1_r1_c11",
           "x": 55.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "stair",
           "to_level": 2
         },
         {
-          "id": "f1_c12",
+          "id": "f1_r1_c12",
           "x": 59.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f1_d_mgmt",
-          "x": 4.09,
-          "y": 18.5,
-          "type": "door"
+          "id": "f1_r3_c0",
+          "x": 3.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
         },
         {
-          "id": "f1_d_wc_w",
-          "x": 7.57,
-          "y": 18.5,
-          "type": "door"
+          "id": "f1_r3_c1",
+          "x": 6.5,
+          "y": 14.5,
+          "type": "stair",
+          "to_level": 2
+        },
+        {
+          "id": "f1_r3_c2",
+          "x": 12.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f1_r3_c3",
+          "x": 18.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f1_r3_c4",
+          "x": 23.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f1_r3_c5",
+          "x": 28.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f1_r3_c6",
+          "x": 31.5,
+          "y": 14.5,
+          "type": "stair",
+          "to_level": 2
+        },
+        {
+          "id": "f1_r3_c7",
+          "x": 35.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f1_r3_c8",
+          "x": 40.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f1_r3_c9",
+          "x": 45.5,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f1_r3_c10",
+          "x": 48.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f1_r3_c11",
+          "x": 55.0,
+          "y": 14.5,
+          "type": "stair",
+          "to_level": 2
+        },
+        {
+          "id": "f1_r3_c12",
+          "x": 59.5,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
         },
         {
           "id": "f1_d_lt6",
-          "x": 16.62,
-          "y": 18.5,
+          "x": 12.72,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f1_d2_lt6",
-          "x": 13.25,
-          "y": 18.5,
+          "x": 8.01,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f1_d_north_lobby",
           "x": 31.25,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f1_d2_north_lobby",
-          "x": 28.19,
-          "y": 18.5,
+          "x": 27.82,
+          "y": 25.0,
           "type": "door"
         },
         {
-          "id": "f1_d_lt11",
-          "x": 45.88,
-          "y": 18.5,
+          "id": "f1_d_lt7",
+          "x": 49.77,
+          "y": 25.0,
           "type": "door"
         },
         {
-          "id": "f1_d2_lt11",
-          "x": 42.5,
-          "y": 18.5,
-          "type": "door"
-        },
-        {
-          "id": "f1_d_monitor",
-          "x": 55.62,
-          "y": 18.5,
-          "type": "door"
-        },
-        {
-          "id": "f1_d_wc_e",
-          "x": 59.11,
-          "y": 18.5,
+          "id": "f1_d2_lt7",
+          "x": 45.06,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f1_d_hall",
-          "x": 10.36,
-          "y": 15.5,
+          "x": 11.48,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d2_hall",
-          "x": 6.68,
-          "y": 15.5,
+          "x": 7.31,
+          "y": 22.0,
           "type": "door"
         },
         {
-          "id": "f1_d_he1",
-          "x": 22.89,
-          "y": 15.5,
+          "id": "f1_d_elev_w",
+          "x": 22.55,
+          "y": 22.0,
           "type": "door"
         },
         {
-          "id": "f1_d2_he1",
-          "x": 21.05,
-          "y": 15.5,
+          "id": "f1_d_mgmt",
+          "x": 26.51,
+          "y": 22.0,
           "type": "door"
         },
         {
-          "id": "f1_d_he2",
-          "x": 31.25,
-          "y": 15.5,
+          "id": "f1_d_central_lobby",
+          "x": 33.62,
+          "y": 22.0,
           "type": "door"
         },
         {
-          "id": "f1_d2_he2",
-          "x": 29.41,
-          "y": 15.5,
+          "id": "f1_d2_central_lobby",
+          "x": 31.53,
+          "y": 22.0,
           "type": "door"
         },
         {
-          "id": "f1_d_lobby",
-          "x": 42.39,
-          "y": 15.5,
+          "id": "f1_d_wc_w",
+          "x": 39.95,
+          "y": 22.0,
           "type": "door"
         },
         {
-          "id": "f1_d2_lobby",
-          "x": 39.33,
-          "y": 15.5,
+          "id": "f1_d_wc_wn",
+          "x": 43.11,
+          "y": 22.0,
           "type": "door"
         },
         {
-          "id": "f1_d_meeting",
-          "x": 52.84,
-          "y": 15.5,
-          "type": "door"
-        },
-        {
-          "id": "f1_d2_meeting",
-          "x": 51.31,
-          "y": 15.5,
+          "id": "f1_d_monitor",
+          "x": 47.06,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d_guard",
-          "x": 58.41,
-          "y": 15.5,
+          "x": 51.8,
+          "y": 22.0,
           "type": "door"
         },
         {
-          "id": "f1_north_lobby_node",
-          "x": 31.5,
-          "y": 24.0,
-          "type": "corridor"
+          "id": "f1_d_east_lobby",
+          "x": 57.34,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d2_east_lobby",
+          "x": 55.95,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d_he2",
+          "x": 8.75,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d2_he2",
+          "x": 5.78,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d_he1",
+          "x": 22.25,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d2_he1",
+          "x": 19.28,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d_south_lobby",
+          "x": 34.62,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d2_south_lobby",
+          "x": 32.15,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d_glass_door",
+          "x": 44.75,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d2_glass_door",
+          "x": 42.77,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d_meeting",
+          "x": 54.88,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d2_meeting",
+          "x": 52.4,
+          "y": 13.0,
+          "type": "door"
         },
         {
           "id": "exit_north",
           "x": 31.5,
           "y": 34.0,
           "type": "exit",
-          "capacity_per_min": 480
+          "capacity_per_min": 480,
+          "name": "北门"
         },
         {
           "id": "exit_main_south",
           "x": 43.0,
           "y": 0.0,
           "type": "exit",
-          "capacity_per_min": 400
+          "capacity_per_min": 400,
+          "name": "大厅正门"
         },
         {
           "id": "exit_east",
           "x": 62.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "exit",
-          "capacity_per_min": 80
+          "capacity_per_min": 80,
+          "name": "东门"
         },
         {
           "id": "exit_south",
-          "x": 18.0,
+          "x": 26.0,
           "y": 0.0,
           "type": "exit",
-          "capacity_per_min": 80
+          "capacity_per_min": 80,
+          "name": "南门"
         }
       ],
       "edges": [
         {
-          "from": "f1_c0",
-          "to": "f1_c1",
+          "from": "f1_r1_c0",
+          "to": "f1_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c1",
-          "to": "f1_c2",
+          "from": "f1_r1_c1",
+          "to": "f1_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c2",
-          "to": "f1_c3",
+          "from": "f1_r1_c2",
+          "to": "f1_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c3",
-          "to": "f1_c4",
+          "from": "f1_r1_c3",
+          "to": "f1_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c4",
-          "to": "f1_c5",
+          "from": "f1_r1_c4",
+          "to": "f1_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c5",
-          "to": "f1_c6",
+          "from": "f1_r1_c5",
+          "to": "f1_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c6",
-          "to": "f1_c7",
+          "from": "f1_r1_c6",
+          "to": "f1_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c7",
-          "to": "f1_c8",
+          "from": "f1_r1_c7",
+          "to": "f1_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c8",
-          "to": "f1_c9",
+          "from": "f1_r1_c8",
+          "to": "f1_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c9",
-          "to": "f1_c10",
+          "from": "f1_r1_c9",
+          "to": "f1_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c10",
-          "to": "f1_c11",
+          "from": "f1_r1_c10",
+          "to": "f1_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c11",
-          "to": "f1_c12",
+          "from": "f1_r1_c11",
+          "to": "f1_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f1_c1",
-          "to": "f2_c1",
+          "from": "f1_r3_c0",
+          "to": "f1_r3_c1",
+          "length_m": 3.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c1",
+          "to": "f1_r3_c2",
+          "length_m": 5.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c2",
+          "to": "f1_r3_c3",
+          "length_m": 6.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c3",
+          "to": "f1_r3_c4",
+          "length_m": 5.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c4",
+          "to": "f1_r3_c5",
+          "length_m": 5.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c5",
+          "to": "f1_r3_c6",
+          "length_m": 3.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c6",
+          "to": "f1_r3_c7",
+          "length_m": 3.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c7",
+          "to": "f1_r3_c8",
+          "length_m": 5.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c8",
+          "to": "f1_r3_c9",
+          "length_m": 5.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c9",
+          "to": "f1_r3_c10",
+          "length_m": 2.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c10",
+          "to": "f1_r3_c11",
+          "length_m": 7.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r3_c11",
+          "to": "f1_r3_c12",
+          "length_m": 4.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f1_r1_c1",
+          "to": "f1_r3_c1",
+          "length_m": 9.0,
+          "width_m": 1.8,
+          "capacity": 100
+        },
+        {
+          "from": "f1_r1_c6",
+          "to": "f1_r3_c6",
+          "length_m": 9.0,
+          "width_m": 1.8,
+          "capacity": 100
+        },
+        {
+          "from": "f1_r1_c11",
+          "to": "f1_r3_c11",
+          "length_m": 9.0,
+          "width_m": 1.8,
+          "capacity": 100
+        },
+        {
+          "from": "f1_r1_c1",
+          "to": "f2_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f1_c6",
-          "to": "f2_c6",
+          "from": "f1_r1_c6",
+          "to": "f2_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f1_c11",
-          "to": "f2_c11",
+          "from": "f1_r1_c11",
+          "to": "f2_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
-        },
-        {
-          "from": "f1_d_mgmt",
-          "to": "f1_c0",
-          "length_m": 1.85,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f1_d_wc_w",
-          "to": "f1_c1",
-          "length_m": 1.84,
-          "width_m": 0.9,
-          "capacity": 90
         },
         {
           "from": "f1_d_lt6",
-          "to": "f1_c3",
-          "length_m": 2.04,
+          "to": "f1_r1_c2",
+          "length_m": 1.66,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d2_lt6",
-          "to": "f1_c2",
-          "length_m": 1.95,
+          "to": "f1_r1_c1",
+          "length_m": 2.13,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_north_lobby",
-          "to": "f1_c6",
+          "to": "f1_r1_c6",
           "length_m": 1.52,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d2_north_lobby",
-          "to": "f1_c5",
+          "to": "f1_r1_c5",
           "length_m": 1.51,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f1_d_lt11",
-          "to": "f1_c9",
-          "length_m": 1.55,
+          "from": "f1_d_lt7",
+          "to": "f1_r1_c10",
+          "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f1_d2_lt11",
-          "to": "f1_c8",
-          "length_m": 2.92,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f1_d_monitor",
-          "to": "f1_c11",
-          "length_m": 1.62,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f1_d_wc_e",
-          "to": "f1_c12",
-          "length_m": 1.55,
+          "from": "f1_d2_lt7",
+          "to": "f1_r1_c9",
+          "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_hall",
-          "to": "f1_c2",
-          "length_m": 2.22,
+          "to": "f1_r1_c2",
+          "length_m": 1.59,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d2_hall",
-          "to": "f1_c1",
-          "length_m": 1.51,
+          "to": "f1_r1_c1",
+          "length_m": 1.7,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f1_d_he1",
-          "to": "f1_c4",
+          "from": "f1_d_elev_w",
+          "to": "f1_r1_c4",
+          "length_m": 1.57,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_mgmt",
+          "to": "f1_r1_c5",
+          "length_m": 2.11,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_central_lobby",
+          "to": "f1_r1_c7",
+          "length_m": 2.04,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d2_central_lobby",
+          "to": "f1_r1_c6",
           "length_m": 1.5,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f1_d2_he1",
-          "to": "f1_c4",
-          "length_m": 2.46,
+          "from": "f1_d_wc_w",
+          "to": "f1_r1_c8",
+          "length_m": 1.5,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f1_d_he2",
-          "to": "f1_c6",
-          "length_m": 1.52,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f1_d2_he2",
-          "to": "f1_c5",
-          "length_m": 2.06,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f1_d_lobby",
-          "to": "f1_c8",
+          "from": "f1_d_wc_wn",
+          "to": "f1_r1_c9",
           "length_m": 2.82,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f1_d2_lobby",
-          "to": "f1_c8",
-          "length_m": 1.64,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f1_d_meeting",
-          "to": "f1_c11",
-          "length_m": 2.63,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f1_d2_meeting",
-          "to": "f1_c10",
-          "length_m": 3.63,
+          "from": "f1_d_monitor",
+          "to": "f1_r1_c10",
+          "length_m": 1.77,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_guard",
-          "to": "f1_c12",
-          "length_m": 1.85,
+          "to": "f1_r1_c11",
+          "length_m": 3.53,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_east_lobby",
+          "to": "f1_r1_c12",
+          "length_m": 2.63,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d2_east_lobby",
+          "to": "f1_r1_c11",
+          "length_m": 1.78,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_he2",
+          "to": "f1_r1_c1",
+          "length_m": 10.74,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d2_he2",
+          "to": "f1_r1_c1",
+          "length_m": 10.52,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_he1",
+          "to": "f1_r1_c4",
+          "length_m": 10.53,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d2_he1",
+          "to": "f1_r1_c3",
+          "length_m": 10.58,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_south_lobby",
+          "to": "f1_r1_c7",
+          "length_m": 10.51,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d2_south_lobby",
+          "to": "f1_r1_c6",
+          "length_m": 10.52,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_glass_door",
+          "to": "f1_r1_c9",
+          "length_m": 10.53,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d2_glass_door",
+          "to": "f1_r1_c9",
+          "length_m": 10.85,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_meeting",
+          "to": "f1_r1_c11",
+          "length_m": 10.5,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d2_meeting",
+          "to": "f1_r1_c11",
+          "length_m": 10.82,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "exit_north",
-          "to": "f1_north_lobby_node",
-          "length_m": 10.0,
-          "width_m": 4.0,
-          "capacity": 480
-        },
-        {
-          "from": "f1_north_lobby_node",
-          "to": "f1_c6",
-          "length_m": 7.0,
-          "width_m": 4.0,
+          "to": "f1_r1_c6",
+          "length_m": 10.5,
+          "width_m": 2.4,
           "capacity": 480
         },
         {
           "from": "exit_main_south",
-          "to": "f1_c9",
-          "length_m": 17.18,
+          "to": "f1_r3_c9",
+          "length_m": 14.71,
           "width_m": 2.4,
           "capacity": 400
         },
         {
           "from": "exit_east",
-          "to": "f1_c12",
+          "to": "f1_r1_c12",
           "length_m": 3.0,
           "width_m": 2.4,
           "capacity": 80
         },
         {
           "from": "exit_south",
-          "to": "f1_c3",
-          "length_m": 17.0,
+          "to": "f1_r3_c5",
+          "length_m": 14.64,
           "width_m": 2.4,
           "capacity": 80
         }
       ],
       "areas": [
         {
-          "id": "f1_mgmt",
-          "name": "管理室",
-          "type": "office",
-          "people": 10,
-          "anchor": {
-            "x": 4.09,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 2.0,
-            "y0": 18.5,
-            "x1": 6.18,
-            "y1": 31.0
-          }
-        },
-        {
-          "id": "f1_wc_w",
-          "name": "西卫生间",
-          "type": "restroom",
-          "people": 8,
-          "anchor": {
-            "x": 7.57,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 6.18,
-            "y0": 18.5,
-            "x1": 8.96,
-            "y1": 31.0
-          }
-        },
-        {
           "id": "f1_lt6",
           "name": "第六阶梯教室",
           "type": "lecture",
           "people": 120,
           "anchor": {
-            "x": 16.62,
-            "y": 24.75
+            "x": 12.72,
+            "y": 28.0
           },
           "box": {
-            "x0": 8.96,
-            "y0": 18.5,
-            "x1": 24.29,
+            "x0": 2.0,
+            "y0": 25.0,
+            "x1": 23.45,
             "y1": 31.0
           }
         },
@@ -633,59 +880,27 @@
           "people": 30,
           "anchor": {
             "x": 31.25,
-            "y": 24.75
+            "y": 28.0
           },
           "box": {
-            "x0": 24.29,
-            "y0": 18.5,
-            "x1": 38.21,
+            "x0": 23.45,
+            "y0": 25.0,
+            "x1": 39.05,
             "y1": 31.0
           }
         },
         {
-          "id": "f1_lt11",
-          "name": "第十一阶梯教室",
+          "id": "f1_lt7",
+          "name": "第七阶梯教室",
           "type": "lecture",
           "people": 120,
           "anchor": {
-            "x": 45.88,
-            "y": 24.75
+            "x": 49.77,
+            "y": 28.0
           },
           "box": {
-            "x0": 38.21,
-            "y0": 18.5,
-            "x1": 53.54,
-            "y1": 31.0
-          }
-        },
-        {
-          "id": "f1_monitor",
-          "name": "监控室",
-          "type": "office",
-          "people": 6,
-          "anchor": {
-            "x": 55.62,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 53.54,
-            "y0": 18.5,
-            "x1": 57.71,
-            "y1": 31.0
-          }
-        },
-        {
-          "id": "f1_wc_e",
-          "name": "东卫生间",
-          "type": "restroom",
-          "people": 8,
-          "anchor": {
-            "x": 59.11,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 57.71,
-            "y0": 18.5,
+            "x0": 39.05,
+            "y0": 25.0,
             "x1": 60.5,
             "y1": 31.0
           }
@@ -696,30 +911,142 @@
           "type": "hall",
           "people": 240,
           "anchor": {
-            "x": 10.36,
-            "y": 9.25
+            "x": 11.48,
+            "y": 19.0
           },
           "box": {
             "x0": 2.0,
-            "y0": 3.0,
-            "x1": 18.71,
-            "y1": 15.5
+            "y0": 16.0,
+            "x1": 20.97,
+            "y1": 22.0
           }
         },
         {
-          "id": "f1_he1",
-          "name": "合教一",
-          "type": "classroom",
-          "people": 72,
+          "id": "f1_elev_w",
+          "name": "电梯(西)",
+          "type": "elevator",
+          "people": 0,
           "anchor": {
-            "x": 22.89,
-            "y": 9.25
+            "x": 22.55,
+            "y": 19.0
           },
           "box": {
-            "x0": 18.71,
-            "y0": 3.0,
-            "x1": 27.07,
-            "y1": 15.5
+            "x0": 20.97,
+            "y0": 16.0,
+            "x1": 24.14,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f1_mgmt",
+          "name": "管理室",
+          "type": "office",
+          "people": 10,
+          "anchor": {
+            "x": 26.51,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 24.14,
+            "y0": 16.0,
+            "x1": 28.88,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f1_central_lobby",
+          "name": "中央门厅",
+          "type": "corridor",
+          "people": 80,
+          "anchor": {
+            "x": 33.62,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 28.88,
+            "y0": 16.0,
+            "x1": 38.36,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f1_wc_w",
+          "name": "女卫生间(西)",
+          "type": "restroom",
+          "people": 8,
+          "anchor": {
+            "x": 39.95,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 38.36,
+            "y0": 16.0,
+            "x1": 41.53,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f1_wc_wn",
+          "name": "男卫生间(西)",
+          "type": "restroom",
+          "people": 8,
+          "anchor": {
+            "x": 43.11,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 41.53,
+            "y0": 16.0,
+            "x1": 44.69,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f1_monitor",
+          "name": "监控室",
+          "type": "office",
+          "people": 6,
+          "anchor": {
+            "x": 47.06,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 44.69,
+            "y0": 16.0,
+            "x1": 49.43,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f1_guard",
+          "name": "门卫值班室",
+          "type": "office",
+          "people": 10,
+          "anchor": {
+            "x": 51.8,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 49.43,
+            "y0": 16.0,
+            "x1": 54.18,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f1_east_lobby",
+          "name": "东门厅",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 57.34,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 54.18,
+            "y0": 16.0,
+            "x1": 60.5,
+            "y1": 22.0
           }
         },
         {
@@ -728,30 +1055,62 @@
           "type": "classroom",
           "people": 89,
           "anchor": {
-            "x": 31.25,
-            "y": 9.25
+            "x": 8.75,
+            "y": 9.5
           },
           "box": {
-            "x0": 27.07,
-            "y0": 3.0,
-            "x1": 35.43,
-            "y1": 15.5
+            "x0": 2.0,
+            "y0": 6.0,
+            "x1": 15.5,
+            "y1": 13.0
           }
         },
         {
-          "id": "f1_lobby",
-          "name": "大厅",
-          "type": "lobby",
-          "people": 80,
+          "id": "f1_he1",
+          "name": "合教一",
+          "type": "classroom",
+          "people": 72,
           "anchor": {
-            "x": 42.39,
-            "y": 9.25
+            "x": 22.25,
+            "y": 9.5
           },
           "box": {
-            "x0": 35.43,
-            "y0": 3.0,
-            "x1": 49.36,
-            "y1": 15.5
+            "x0": 15.5,
+            "y0": 6.0,
+            "x1": 29.0,
+            "y1": 13.0
+          }
+        },
+        {
+          "id": "f1_south_lobby",
+          "name": "南门厅",
+          "type": "corridor",
+          "people": 40,
+          "anchor": {
+            "x": 34.62,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 29.0,
+            "y0": 6.0,
+            "x1": 40.25,
+            "y1": 13.0
+          }
+        },
+        {
+          "id": "f1_glass_door",
+          "name": "玻璃门(非出口)",
+          "type": "door_area",
+          "people": 10,
+          "anchor": {
+            "x": 44.75,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 40.25,
+            "y0": 6.0,
+            "x1": 49.25,
+            "y1": 13.0
           }
         },
         {
@@ -760,30 +1119,14 @@
           "type": "meeting",
           "people": 30,
           "anchor": {
-            "x": 52.84,
-            "y": 9.25
+            "x": 54.88,
+            "y": 9.5
           },
           "box": {
-            "x0": 49.36,
-            "y0": 3.0,
-            "x1": 56.32,
-            "y1": 15.5
-          }
-        },
-        {
-          "id": "f1_guard",
-          "name": "保卫处值班室",
-          "type": "office",
-          "people": 10,
-          "anchor": {
-            "x": 58.41,
-            "y": 9.25
-          },
-          "box": {
-            "x0": 56.32,
-            "y0": 3.0,
+            "x0": 49.25,
+            "y0": 6.0,
             "x1": 60.5,
-            "y1": 15.5
+            "y1": 13.0
           }
         }
       ],
@@ -800,562 +1143,681 @@
       "wall_height_m": 3.0,
       "detail_level": "detailed",
       "simplified": false,
-      "detail_note": "按 1-4 层疏散图 + Word 文档精建",
+      "detail_note": "按 1–4 层疏散图逐带核读精建（北排 / 中间排 / 南排）",
       "fire_load_kg": 5920,
       "nodes": [
         {
-          "id": "f2_c0",
+          "id": "f2_r1_c0",
           "x": 3.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f2_c1",
+          "id": "f2_r1_c1",
           "x": 6.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "stair",
           "to_level": 3
         },
         {
-          "id": "f2_c2",
+          "id": "f2_r1_c2",
           "x": 12.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f2_c3",
+          "id": "f2_r1_c3",
           "x": 18.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f2_c4",
+          "id": "f2_r1_c4",
           "x": 23.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f2_c5",
+          "id": "f2_r1_c5",
           "x": 28.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f2_c6",
+          "id": "f2_r1_c6",
           "x": 31.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "stair",
           "to_level": 3
         },
         {
-          "id": "f2_c7",
+          "id": "f2_r1_c7",
           "x": 35.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f2_c8",
+          "id": "f2_r1_c8",
           "x": 40.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f2_c9",
+          "id": "f2_r1_c9",
           "x": 45.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f2_c10",
+          "id": "f2_r1_c10",
           "x": 48.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f2_c11",
+          "id": "f2_r1_c11",
           "x": 55.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "stair",
           "to_level": 3
         },
         {
-          "id": "f2_c12",
+          "id": "f2_r1_c12",
           "x": 59.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f2_d_wc_wn",
-          "x": 3.4,
-          "y": 18.5,
-          "type": "door"
+          "id": "f2_r3_c0",
+          "x": 3.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
         },
         {
-          "id": "f2_d_wc_ww",
-          "x": 6.18,
-          "y": 18.5,
-          "type": "door"
+          "id": "f2_r3_c1",
+          "x": 6.5,
+          "y": 14.5,
+          "type": "stair",
+          "to_level": 3
         },
         {
-          "id": "f2_d_elev_w",
-          "x": 8.96,
-          "y": 18.5,
-          "type": "door"
+          "id": "f2_r3_c2",
+          "x": 12.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f2_r3_c3",
+          "x": 18.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f2_r3_c4",
+          "x": 23.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f2_r3_c5",
+          "x": 28.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f2_r3_c6",
+          "x": 31.5,
+          "y": 14.5,
+          "type": "stair",
+          "to_level": 3
+        },
+        {
+          "id": "f2_r3_c7",
+          "x": 35.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f2_r3_c8",
+          "x": 40.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f2_r3_c9",
+          "x": 45.5,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f2_r3_c10",
+          "x": 48.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f2_r3_c11",
+          "x": 55.0,
+          "y": 14.5,
+          "type": "stair",
+          "to_level": 3
+        },
+        {
+          "id": "f2_r3_c12",
+          "x": 59.5,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
         },
         {
           "id": "f2_d_lt8",
-          "x": 18.02,
-          "y": 18.5,
+          "x": 16.62,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f2_d2_lt8",
-          "x": 14.65,
-          "y": 18.5,
-          "type": "door"
-        },
-        {
-          "id": "f2_d_lounge",
-          "x": 31.25,
-          "y": 18.5,
-          "type": "door"
-        },
-        {
-          "id": "f2_d2_lounge",
-          "x": 28.8,
-          "y": 18.5,
+          "x": 10.19,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f2_d_lt9",
-          "x": 44.48,
-          "y": 18.5,
+          "x": 45.88,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f2_d2_lt9",
-          "x": 41.11,
-          "y": 18.5,
+          "x": 39.44,
+          "y": 25.0,
           "type": "door"
         },
         {
-          "id": "f2_d_elev_e",
-          "x": 53.53,
-          "y": 18.5,
+          "id": "f2_d_wc_wn",
+          "x": 4.17,
+          "y": 22.0,
           "type": "door"
         },
         {
-          "id": "f2_d_wc_we",
-          "x": 56.32,
-          "y": 18.5,
+          "id": "f2_d_wc_ww",
+          "x": 8.5,
+          "y": 22.0,
           "type": "door"
         },
         {
-          "id": "f2_d_wc_en",
-          "x": 59.11,
-          "y": 18.5,
-          "type": "door"
-        },
-        {
-          "id": "f2_d_mm_center",
-          "x": 10.12,
-          "y": 15.5,
-          "type": "door"
-        },
-        {
-          "id": "f2_d2_mm_center",
-          "x": 6.55,
-          "y": 15.5,
+          "id": "f2_d_elev_w",
+          "x": 12.84,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f2_d_mm_room",
-          "x": 23.12,
-          "y": 15.5,
+          "x": 23.66,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f2_d2_mm_room",
-          "x": 20.98,
-          "y": 15.5,
+          "x": 19.85,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_wc_we",
+          "x": 34.5,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_wc_en",
+          "x": 38.84,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_elev_e",
+          "x": 43.16,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f2_d_biz_office",
-          "x": 33.69,
-          "y": 15.5,
+          "x": 52.91,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f2_d2_biz_office",
-          "x": 31.19,
-          "y": 15.5,
+          "x": 49.58,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_mm_center",
+          "x": 11.75,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d2_mm_center",
+          "x": 7.46,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_lounge",
+          "x": 27.35,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d2_lounge",
+          "x": 24.78,
+          "y": 13.0,
           "type": "door"
         },
         {
           "id": "f2_d_erp",
-          "x": 47.5,
-          "y": 15.5,
+          "x": 50.75,
+          "y": 13.0,
           "type": "door"
         },
         {
           "id": "f2_d2_erp",
-          "x": 43.93,
-          "y": 15.5,
-          "type": "door"
-        },
-        {
-          "id": "f2_d_void_porch",
-          "x": 58.06,
-          "y": 15.5,
+          "x": 46.46,
+          "y": 13.0,
           "type": "door"
         }
       ],
       "edges": [
         {
-          "from": "f2_c0",
-          "to": "f2_c1",
+          "from": "f2_r1_c0",
+          "to": "f2_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c1",
-          "to": "f2_c2",
+          "from": "f2_r1_c1",
+          "to": "f2_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c2",
-          "to": "f2_c3",
+          "from": "f2_r1_c2",
+          "to": "f2_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c3",
-          "to": "f2_c4",
+          "from": "f2_r1_c3",
+          "to": "f2_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c4",
-          "to": "f2_c5",
+          "from": "f2_r1_c4",
+          "to": "f2_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c5",
-          "to": "f2_c6",
+          "from": "f2_r1_c5",
+          "to": "f2_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c6",
-          "to": "f2_c7",
+          "from": "f2_r1_c6",
+          "to": "f2_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c7",
-          "to": "f2_c8",
+          "from": "f2_r1_c7",
+          "to": "f2_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c8",
-          "to": "f2_c9",
+          "from": "f2_r1_c8",
+          "to": "f2_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c9",
-          "to": "f2_c10",
+          "from": "f2_r1_c9",
+          "to": "f2_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c10",
-          "to": "f2_c11",
+          "from": "f2_r1_c10",
+          "to": "f2_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c11",
-          "to": "f2_c12",
+          "from": "f2_r1_c11",
+          "to": "f2_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f2_c1",
-          "to": "f3_c1",
+          "from": "f2_r3_c0",
+          "to": "f2_r3_c1",
+          "length_m": 3.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c1",
+          "to": "f2_r3_c2",
+          "length_m": 5.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c2",
+          "to": "f2_r3_c3",
+          "length_m": 6.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c3",
+          "to": "f2_r3_c4",
+          "length_m": 5.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c4",
+          "to": "f2_r3_c5",
+          "length_m": 5.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c5",
+          "to": "f2_r3_c6",
+          "length_m": 3.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c6",
+          "to": "f2_r3_c7",
+          "length_m": 3.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c7",
+          "to": "f2_r3_c8",
+          "length_m": 5.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c8",
+          "to": "f2_r3_c9",
+          "length_m": 5.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c9",
+          "to": "f2_r3_c10",
+          "length_m": 2.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c10",
+          "to": "f2_r3_c11",
+          "length_m": 7.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r3_c11",
+          "to": "f2_r3_c12",
+          "length_m": 4.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f2_r1_c1",
+          "to": "f2_r3_c1",
+          "length_m": 9.0,
+          "width_m": 1.8,
+          "capacity": 100
+        },
+        {
+          "from": "f2_r1_c6",
+          "to": "f2_r3_c6",
+          "length_m": 9.0,
+          "width_m": 1.8,
+          "capacity": 100
+        },
+        {
+          "from": "f2_r1_c11",
+          "to": "f2_r3_c11",
+          "length_m": 9.0,
+          "width_m": 1.8,
+          "capacity": 100
+        },
+        {
+          "from": "f2_r1_c1",
+          "to": "f3_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f2_c6",
-          "to": "f3_c6",
+          "from": "f2_r1_c6",
+          "to": "f3_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f2_c11",
-          "to": "f3_c11",
+          "from": "f2_r1_c11",
+          "to": "f3_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
-        },
-        {
-          "from": "f2_d_wc_wn",
-          "to": "f2_c0",
-          "length_m": 1.55,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d_wc_ww",
-          "to": "f2_c1",
-          "length_m": 1.53,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d_elev_w",
-          "to": "f2_c1",
-          "length_m": 2.88,
-          "width_m": 0.9,
-          "capacity": 90
         },
         {
           "from": "f2_d_lt8",
-          "to": "f2_c3",
-          "length_m": 1.5,
+          "to": "f2_r1_c3",
+          "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d2_lt8",
-          "to": "f2_c2",
-          "length_m": 3.05,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d_lounge",
-          "to": "f2_c6",
-          "length_m": 1.52,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d2_lounge",
-          "to": "f2_c5",
-          "length_m": 1.7,
+          "to": "f2_r1_c2",
+          "length_m": 2.35,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_lt9",
-          "to": "f2_c9",
-          "length_m": 1.81,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d2_lt9",
-          "to": "f2_c8",
-          "length_m": 1.87,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d_elev_e",
-          "to": "f2_c11",
-          "length_m": 2.1,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d_wc_we",
-          "to": "f2_c11",
-          "length_m": 2.0,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d_wc_en",
-          "to": "f2_c12",
+          "to": "f2_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f2_d_mm_center",
-          "to": "f2_c2",
-          "length_m": 2.41,
+          "from": "f2_d2_lt9",
+          "to": "f2_r1_c8",
+          "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f2_d2_mm_center",
-          "to": "f2_c1",
-          "length_m": 1.5,
+          "from": "f2_d_wc_wn",
+          "to": "f2_r1_c0",
+          "length_m": 1.9,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d_wc_ww",
+          "to": "f2_r1_c1",
+          "length_m": 2.5,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d_elev_w",
+          "to": "f2_r1_c2",
+          "length_m": 1.72,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_mm_room",
-          "to": "f2_c4",
-          "length_m": 1.5,
+          "to": "f2_r1_c4",
+          "length_m": 1.64,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d2_mm_room",
-          "to": "f2_c4",
-          "length_m": 2.52,
+          "to": "f2_r1_c3",
+          "length_m": 2.38,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f2_d_biz_office",
-          "to": "f2_c7",
-          "length_m": 1.99,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d2_biz_office",
-          "to": "f2_c6",
-          "length_m": 1.53,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d_erp",
-          "to": "f2_c10",
+          "from": "f2_d_wc_we",
+          "to": "f2_r1_c7",
           "length_m": 1.58,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f2_d2_erp",
-          "to": "f2_c9",
-          "length_m": 2.17,
+          "from": "f2_d_wc_en",
+          "to": "f2_r1_c8",
+          "length_m": 1.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f2_d_void_porch",
-          "to": "f2_c12",
-          "length_m": 2.08,
+          "from": "f2_d_elev_e",
+          "to": "f2_r1_c9",
+          "length_m": 2.78,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d_biz_office",
+          "to": "f2_r1_c11",
+          "length_m": 2.57,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d2_biz_office",
+          "to": "f2_r1_c10",
+          "length_m": 2.18,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d_mm_center",
+          "to": "f2_r1_c2",
+          "length_m": 10.5,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d2_mm_center",
+          "to": "f2_r1_c1",
+          "length_m": 10.54,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d_lounge",
+          "to": "f2_r1_c5",
+          "length_m": 10.52,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d2_lounge",
+          "to": "f2_r1_c4",
+          "length_m": 10.65,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d_erp",
+          "to": "f2_r1_c10",
+          "length_m": 10.85,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d2_erp",
+          "to": "f2_r1_c9",
+          "length_m": 10.54,
           "width_m": 0.9,
           "capacity": 90
         }
       ],
       "areas": [
         {
-          "id": "f2_wc_wn",
-          "name": "男卫生间(西)",
-          "type": "restroom",
-          "people": 6,
-          "anchor": {
-            "x": 3.4,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 2.0,
-            "y0": 18.5,
-            "x1": 4.79,
-            "y1": 31.0
-          }
-        },
-        {
-          "id": "f2_wc_ww",
-          "name": "女卫生间(西)",
-          "type": "restroom",
-          "people": 6,
-          "anchor": {
-            "x": 6.18,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 4.79,
-            "y0": 18.5,
-            "x1": 7.57,
-            "y1": 31.0
-          }
-        },
-        {
-          "id": "f2_elev_w",
-          "name": "电梯(西)",
-          "type": "elevator",
-          "people": 0,
-          "anchor": {
-            "x": 8.96,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 7.57,
-            "y0": 18.5,
-            "x1": 10.36,
-            "y1": 31.0
-          }
-        },
-        {
           "id": "f2_lt8",
           "name": "第八阶梯教室",
           "type": "lecture",
           "people": 120,
           "anchor": {
-            "x": 18.02,
-            "y": 24.75
+            "x": 16.62,
+            "y": 28.0
           },
           "box": {
-            "x0": 10.36,
-            "y0": 18.5,
-            "x1": 25.68,
-            "y1": 31.0
-          }
-        },
-        {
-          "id": "f2_lounge",
-          "name": "休息廊",
-          "type": "corridor",
-          "people": 20,
-          "anchor": {
-            "x": 31.25,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 25.68,
-            "y0": 18.5,
-            "x1": 36.82,
+            "x0": 2.0,
+            "y0": 25.0,
+            "x1": 31.25,
             "y1": 31.0
           }
         },
@@ -1365,78 +1827,62 @@
           "type": "lecture",
           "people": 120,
           "anchor": {
-            "x": 44.48,
-            "y": 24.75
+            "x": 45.88,
+            "y": 28.0
           },
           "box": {
-            "x0": 36.82,
-            "y0": 18.5,
-            "x1": 52.14,
-            "y1": 31.0
-          }
-        },
-        {
-          "id": "f2_elev_e",
-          "name": "电梯(东)",
-          "type": "elevator",
-          "people": 0,
-          "anchor": {
-            "x": 53.53,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 52.14,
-            "y0": 18.5,
-            "x1": 54.93,
-            "y1": 31.0
-          }
-        },
-        {
-          "id": "f2_wc_we",
-          "name": "女卫生间(东)",
-          "type": "restroom",
-          "people": 6,
-          "anchor": {
-            "x": 56.32,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 54.93,
-            "y0": 18.5,
-            "x1": 57.71,
-            "y1": 31.0
-          }
-        },
-        {
-          "id": "f2_wc_en",
-          "name": "男卫生间(东)",
-          "type": "restroom",
-          "people": 6,
-          "anchor": {
-            "x": 59.11,
-            "y": 24.75
-          },
-          "box": {
-            "x0": 57.71,
-            "y0": 18.5,
+            "x0": 31.25,
+            "y0": 25.0,
             "x1": 60.5,
             "y1": 31.0
           }
         },
         {
-          "id": "f2_mm_center",
-          "name": "现代管理实验中心",
-          "type": "lab",
-          "people": 40,
+          "id": "f2_wc_wn",
+          "name": "男卫生间(西)",
+          "type": "restroom",
+          "people": 6,
           "anchor": {
-            "x": 10.12,
-            "y": 9.25
+            "x": 4.17,
+            "y": 19.0
           },
           "box": {
             "x0": 2.0,
-            "y0": 3.0,
-            "x1": 18.25,
-            "y1": 15.5
+            "y0": 16.0,
+            "x1": 6.33,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_wc_ww",
+          "name": "女卫生间(西)",
+          "type": "restroom",
+          "people": 6,
+          "anchor": {
+            "x": 8.5,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 6.33,
+            "y0": 16.0,
+            "x1": 10.67,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_elev_w",
+          "name": "电梯(西)",
+          "type": "elevator",
+          "people": 0,
+          "anchor": {
+            "x": 12.84,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 10.67,
+            "y0": 16.0,
+            "x1": 15.0,
+            "y1": 22.0
           }
         },
         {
@@ -1445,14 +1891,62 @@
           "type": "lab",
           "people": 30,
           "anchor": {
-            "x": 23.12,
-            "y": 9.25
+            "x": 23.66,
+            "y": 19.0
           },
           "box": {
-            "x0": 18.25,
-            "y0": 3.0,
-            "x1": 28.0,
-            "y1": 15.5
+            "x0": 15.0,
+            "y0": 16.0,
+            "x1": 32.33,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_wc_we",
+          "name": "女卫生间(东)",
+          "type": "restroom",
+          "people": 6,
+          "anchor": {
+            "x": 34.5,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 32.33,
+            "y0": 16.0,
+            "x1": 36.67,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_wc_en",
+          "name": "男卫生间(东)",
+          "type": "restroom",
+          "people": 6,
+          "anchor": {
+            "x": 38.84,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 36.67,
+            "y0": 16.0,
+            "x1": 41.0,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_elev_e",
+          "name": "电梯(东)",
+          "type": "elevator",
+          "people": 0,
+          "anchor": {
+            "x": 43.16,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 41.0,
+            "y0": 16.0,
+            "x1": 45.33,
+            "y1": 22.0
           }
         },
         {
@@ -1461,30 +1955,46 @@
           "type": "office",
           "people": 20,
           "anchor": {
-            "x": 33.69,
-            "y": 9.25
+            "x": 52.91,
+            "y": 19.0
           },
           "box": {
-            "x0": 28.0,
-            "y0": 3.0,
-            "x1": 39.38,
-            "y1": 15.5
+            "x0": 45.33,
+            "y0": 16.0,
+            "x1": 60.5,
+            "y1": 22.0
           }
         },
         {
-          "id": "f2_erp",
-          "name": "ERP实验室",
+          "id": "f2_mm_center",
+          "name": "现代管理实验中心",
           "type": "lab",
-          "people": 60,
+          "people": 40,
           "anchor": {
-            "x": 47.5,
-            "y": 9.25
+            "x": 11.75,
+            "y": 9.5
           },
           "box": {
-            "x0": 39.38,
-            "y0": 3.0,
-            "x1": 55.62,
-            "y1": 15.5
+            "x0": 2.0,
+            "y0": 6.0,
+            "x1": 21.5,
+            "y1": 13.0
+          }
+        },
+        {
+          "id": "f2_lounge",
+          "name": "休息廊",
+          "type": "corridor",
+          "people": 20,
+          "anchor": {
+            "x": 27.35,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 21.5,
+            "y0": 6.0,
+            "x1": 33.2,
+            "y1": 13.0
           }
         },
         {
@@ -1493,14 +2003,30 @@
           "type": "void",
           "people": 0,
           "anchor": {
-            "x": 58.06,
-            "y": 9.25
+            "x": 37.1,
+            "y": 9.5
           },
           "box": {
-            "x0": 55.62,
-            "y0": 3.0,
+            "x0": 33.2,
+            "y0": 6.0,
+            "x1": 41.0,
+            "y1": 13.0
+          }
+        },
+        {
+          "id": "f2_erp",
+          "name": "ERP实验室",
+          "type": "lab",
+          "people": 60,
+          "anchor": {
+            "x": 50.75,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 41.0,
+            "y0": 6.0,
             "x1": 60.5,
-            "y1": 15.5
+            "y1": 13.0
           }
         }
       ],
@@ -1517,337 +2043,569 @@
       "wall_height_m": 3.0,
       "detail_level": "detailed",
       "simplified": false,
-      "detail_note": "按 1-4 层疏散图 + Word 文档精建",
+      "detail_note": "按 1–4 层疏散图逐带核读精建（北排 / 中间排 / 南排）",
       "fire_load_kg": 3360,
       "nodes": [
         {
-          "id": "f3_c0",
+          "id": "f3_r1_c0",
           "x": 3.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f3_c1",
+          "id": "f3_r1_c1",
           "x": 6.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "stair",
           "to_level": 4
         },
         {
-          "id": "f3_c2",
+          "id": "f3_r1_c2",
           "x": 12.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f3_c3",
+          "id": "f3_r1_c3",
           "x": 18.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f3_c4",
+          "id": "f3_r1_c4",
           "x": 23.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f3_c5",
+          "id": "f3_r1_c5",
           "x": 28.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f3_c6",
+          "id": "f3_r1_c6",
           "x": 31.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "stair",
           "to_level": 4
         },
         {
-          "id": "f3_c7",
+          "id": "f3_r1_c7",
           "x": 35.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f3_c8",
+          "id": "f3_r1_c8",
           "x": 40.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f3_c9",
+          "id": "f3_r1_c9",
           "x": 45.5,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f3_c10",
+          "id": "f3_r1_c10",
           "x": 48.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f3_c11",
+          "id": "f3_r1_c11",
           "x": 55.0,
-          "y": 17.0,
+          "y": 23.5,
           "type": "stair",
           "to_level": 4
         },
         {
-          "id": "f3_c12",
+          "id": "f3_r1_c12",
           "x": 59.5,
-          "y": 17.0,
+          "y": 23.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f3_r3_c0",
+          "x": 3.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f3_r3_c1",
+          "x": 6.5,
+          "y": 14.5,
+          "type": "stair",
+          "to_level": 4
+        },
+        {
+          "id": "f3_r3_c2",
+          "x": 12.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f3_r3_c3",
+          "x": 18.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f3_r3_c4",
+          "x": 23.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f3_r3_c5",
+          "x": 28.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f3_r3_c6",
+          "x": 31.5,
+          "y": 14.5,
+          "type": "stair",
+          "to_level": 4
+        },
+        {
+          "id": "f3_r3_c7",
+          "x": 35.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f3_r3_c8",
+          "x": 40.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f3_r3_c9",
+          "x": 45.5,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f3_r3_c10",
+          "x": 48.0,
+          "y": 14.5,
+          "type": "corridor",
+          "to_level": null
+        },
+        {
+          "id": "f3_r3_c11",
+          "x": 55.0,
+          "y": 14.5,
+          "type": "stair",
+          "to_level": 4
+        },
+        {
+          "id": "f3_r3_c12",
+          "x": 59.5,
+          "y": 14.5,
           "type": "corridor",
           "to_level": null
         },
         {
           "id": "f3_d_wc_wn",
           "x": 3.77,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d_wc_ww",
           "x": 7.32,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d_elev_w",
           "x": 10.87,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d_r20308",
           "x": 19.73,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d2_r20308",
           "x": 16.61,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d_law_office",
           "x": 32.14,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d2_law_office",
           "x": 29.8,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d_r20307",
           "x": 43.66,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d2_r20307",
           "x": 40.92,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d_elev_e",
           "x": 51.63,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d_wc_we",
           "x": 55.18,
-          "y": 18.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d_wc_en",
           "x": 58.73,
-          "y": 18.5,
-          "type": "door"
-        },
-        {
-          "id": "f3_d_he6",
-          "x": 5.18,
-          "y": 15.5,
-          "type": "door"
-        },
-        {
-          "id": "f3_d_he5",
-          "x": 12.18,
-          "y": 15.5,
-          "type": "door"
-        },
-        {
-          "id": "f3_d_media",
-          "x": 17.89,
-          "y": 15.5,
+          "y": 25.0,
           "type": "door"
         },
         {
           "id": "f3_d_archive_lab",
-          "x": 24.89,
-          "y": 15.5,
+          "x": 9.8,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f3_d2_archive_lab",
-          "x": 22.65,
-          "y": 15.5,
+          "x": 6.37,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f3_d_r20305",
-          "x": 33.8,
-          "y": 15.5,
+          "x": 23.45,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f3_d2_r20305",
+          "x": 20.88,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f3_d_lounge",
-          "x": 42.7,
-          "y": 15.5,
+          "x": 35.15,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f3_d2_lounge",
-          "x": 40.46,
-          "y": 15.5,
+          "x": 32.58,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f3_d_r20302",
-          "x": 50.96,
-          "y": 15.5,
+          "x": 45.88,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f3_d2_r20302",
+          "x": 43.73,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f3_d_r20301",
-          "x": 57.32,
-          "y": 15.5,
+          "x": 55.62,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f3_d2_r20301",
+          "x": 53.48,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f3_d_he4",
+          "x": 10.78,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f3_d2_he4",
+          "x": 6.91,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f3_d_he3",
+          "x": 28.33,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f3_d2_he3",
+          "x": 24.46,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f3_d_media",
+          "x": 42.95,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f3_d2_media",
+          "x": 40.38,
+          "y": 13.0,
           "type": "door"
         }
       ],
       "edges": [
         {
-          "from": "f3_c0",
-          "to": "f3_c1",
+          "from": "f3_r1_c0",
+          "to": "f3_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c1",
-          "to": "f3_c2",
+          "from": "f3_r1_c1",
+          "to": "f3_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c2",
-          "to": "f3_c3",
+          "from": "f3_r1_c2",
+          "to": "f3_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c3",
-          "to": "f3_c4",
+          "from": "f3_r1_c3",
+          "to": "f3_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c4",
-          "to": "f3_c5",
+          "from": "f3_r1_c4",
+          "to": "f3_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c5",
-          "to": "f3_c6",
+          "from": "f3_r1_c5",
+          "to": "f3_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c6",
-          "to": "f3_c7",
+          "from": "f3_r1_c6",
+          "to": "f3_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c7",
-          "to": "f3_c8",
+          "from": "f3_r1_c7",
+          "to": "f3_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c8",
-          "to": "f3_c9",
+          "from": "f3_r1_c8",
+          "to": "f3_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c9",
-          "to": "f3_c10",
+          "from": "f3_r1_c9",
+          "to": "f3_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c10",
-          "to": "f3_c11",
+          "from": "f3_r1_c10",
+          "to": "f3_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c11",
-          "to": "f3_c12",
+          "from": "f3_r1_c11",
+          "to": "f3_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f3_c1",
-          "to": "f4_c1",
+          "from": "f3_r3_c0",
+          "to": "f3_r3_c1",
+          "length_m": 3.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c1",
+          "to": "f3_r3_c2",
+          "length_m": 5.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c2",
+          "to": "f3_r3_c3",
+          "length_m": 6.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c3",
+          "to": "f3_r3_c4",
+          "length_m": 5.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c4",
+          "to": "f3_r3_c5",
+          "length_m": 5.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c5",
+          "to": "f3_r3_c6",
+          "length_m": 3.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c6",
+          "to": "f3_r3_c7",
+          "length_m": 3.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c7",
+          "to": "f3_r3_c8",
+          "length_m": 5.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c8",
+          "to": "f3_r3_c9",
+          "length_m": 5.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c9",
+          "to": "f3_r3_c10",
+          "length_m": 2.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c10",
+          "to": "f3_r3_c11",
+          "length_m": 7.0,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r3_c11",
+          "to": "f3_r3_c12",
+          "length_m": 4.5,
+          "width_m": 2.4,
+          "capacity": 150
+        },
+        {
+          "from": "f3_r1_c1",
+          "to": "f3_r3_c1",
+          "length_m": 9.0,
+          "width_m": 1.8,
+          "capacity": 100
+        },
+        {
+          "from": "f3_r1_c6",
+          "to": "f3_r3_c6",
+          "length_m": 9.0,
+          "width_m": 1.8,
+          "capacity": 100
+        },
+        {
+          "from": "f3_r1_c11",
+          "to": "f3_r3_c11",
+          "length_m": 9.0,
+          "width_m": 1.8,
+          "capacity": 100
+        },
+        {
+          "from": "f3_r1_c1",
+          "to": "f4_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f3_c6",
-          "to": "f4_c6",
+          "from": "f3_r1_c6",
+          "to": "f4_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f3_c11",
-          "to": "f4_c11",
+          "from": "f3_r1_c11",
+          "to": "f4_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
@@ -1855,155 +2613,197 @@
         },
         {
           "from": "f3_d_wc_wn",
-          "to": "f3_c0",
+          "to": "f3_r1_c0",
           "length_m": 1.69,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d_wc_ww",
-          "to": "f3_c1",
+          "to": "f3_r1_c1",
           "length_m": 1.71,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d_elev_w",
-          "to": "f3_c2",
+          "to": "f3_r1_c2",
           "length_m": 1.88,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d_r20308",
-          "to": "f3_c3",
+          "to": "f3_r1_c3",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d2_r20308",
-          "to": "f3_c3",
+          "to": "f3_r1_c3",
           "length_m": 2.05,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d_law_office",
-          "to": "f3_c6",
+          "to": "f3_r1_c6",
           "length_m": 1.63,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d2_law_office",
-          "to": "f3_c6",
+          "to": "f3_r1_c6",
           "length_m": 2.27,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d_r20307",
-          "to": "f3_c9",
+          "to": "f3_r1_c9",
           "length_m": 2.37,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d2_r20307",
-          "to": "f3_c8",
+          "to": "f3_r1_c8",
           "length_m": 1.76,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d_elev_e",
-          "to": "f3_c11",
+          "to": "f3_r1_c11",
           "length_m": 3.69,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d_wc_we",
-          "to": "f3_c11",
+          "to": "f3_r1_c11",
           "length_m": 1.51,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d_wc_en",
-          "to": "f3_c12",
+          "to": "f3_r1_c12",
           "length_m": 1.69,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f3_d_he6",
-          "to": "f3_c1",
-          "length_m": 2.0,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f3_d_he5",
-          "to": "f3_c2",
-          "length_m": 1.51,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f3_d_media",
-          "to": "f3_c3",
-          "length_m": 1.5,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
           "from": "f3_d_archive_lab",
-          "to": "f3_c4",
-          "length_m": 2.41,
+          "to": "f3_r1_c2",
+          "length_m": 2.66,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d2_archive_lab",
-          "to": "f3_c4",
-          "length_m": 1.54,
+          "to": "f3_r1_c1",
+          "length_m": 1.51,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d_r20305",
-          "to": "f3_c7",
-          "length_m": 1.92,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f3_d_lounge",
-          "to": "f3_c8",
-          "length_m": 3.09,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f3_d2_lounge",
-          "to": "f3_c8",
+          "to": "f3_r1_c4",
           "length_m": 1.57,
           "width_m": 0.9,
           "capacity": 90
         },
         {
+          "from": "f3_d2_r20305",
+          "to": "f3_r1_c4",
+          "length_m": 2.6,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f3_d_lounge",
+          "to": "f3_r1_c7",
+          "length_m": 1.51,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f3_d2_lounge",
+          "to": "f3_r1_c6",
+          "length_m": 1.85,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
           "from": "f3_d_r20302",
-          "to": "f3_c10",
-          "length_m": 3.32,
+          "to": "f3_r1_c9",
+          "length_m": 1.55,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f3_d2_r20302",
+          "to": "f3_r1_c9",
+          "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f3_d_r20301",
-          "to": "f3_c12",
-          "length_m": 2.65,
+          "to": "f3_r1_c11",
+          "length_m": 1.62,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f3_d2_r20301",
+          "to": "f3_r1_c11",
+          "length_m": 2.14,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f3_d_he4",
+          "to": "f3_r1_c2",
+          "length_m": 10.57,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f3_d2_he4",
+          "to": "f3_r1_c1",
+          "length_m": 10.51,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f3_d_he3",
+          "to": "f3_r1_c5",
+          "length_m": 10.51,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f3_d2_he3",
+          "to": "f3_r1_c4",
+          "length_m": 10.6,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f3_d_media",
+          "to": "f3_r1_c9",
+          "length_m": 10.81,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f3_d2_media",
+          "to": "f3_r1_c8",
+          "length_m": 10.51,
           "width_m": 0.9,
           "capacity": 90
         }
@@ -2016,11 +2816,11 @@
           "people": 6,
           "anchor": {
             "x": 3.77,
-            "y": 24.75
+            "y": 28.0
           },
           "box": {
             "x0": 2.0,
-            "y0": 18.5,
+            "y0": 25.0,
             "x1": 5.55,
             "y1": 31.0
           }
@@ -2032,11 +2832,11 @@
           "people": 6,
           "anchor": {
             "x": 7.32,
-            "y": 24.75
+            "y": 28.0
           },
           "box": {
             "x0": 5.55,
-            "y0": 18.5,
+            "y0": 25.0,
             "x1": 9.09,
             "y1": 31.0
           }
@@ -2048,11 +2848,11 @@
           "people": 0,
           "anchor": {
             "x": 10.87,
-            "y": 24.75
+            "y": 28.0
           },
           "box": {
             "x0": 9.09,
-            "y0": 18.5,
+            "y0": 25.0,
             "x1": 12.64,
             "y1": 31.0
           }
@@ -2064,11 +2864,11 @@
           "people": 44,
           "anchor": {
             "x": 19.73,
-            "y": 24.75
+            "y": 28.0
           },
           "box": {
             "x0": 12.64,
-            "y0": 18.5,
+            "y0": 25.0,
             "x1": 26.82,
             "y1": 31.0
           }
@@ -2080,11 +2880,11 @@
           "people": 20,
           "anchor": {
             "x": 32.14,
-            "y": 24.75
+            "y": 28.0
           },
           "box": {
             "x0": 26.82,
-            "y0": 18.5,
+            "y0": 25.0,
             "x1": 37.45,
             "y1": 31.0
           }
@@ -2096,11 +2896,11 @@
           "people": 36,
           "anchor": {
             "x": 43.66,
-            "y": 24.75
+            "y": 28.0
           },
           "box": {
             "x0": 37.45,
-            "y0": 18.5,
+            "y0": 25.0,
             "x1": 49.86,
             "y1": 31.0
           }
@@ -2112,11 +2912,11 @@
           "people": 0,
           "anchor": {
             "x": 51.63,
-            "y": 24.75
+            "y": 28.0
           },
           "box": {
             "x0": 49.86,
-            "y0": 18.5,
+            "y0": 25.0,
             "x1": 53.41,
             "y1": 31.0
           }
@@ -2128,11 +2928,11 @@
           "people": 6,
           "anchor": {
             "x": 55.18,
-            "y": 24.75
+            "y": 28.0
           },
           "box": {
             "x0": 53.41,
-            "y0": 18.5,
+            "y0": 25.0,
             "x1": 56.95,
             "y1": 31.0
           }
@@ -2144,61 +2944,13 @@
           "people": 6,
           "anchor": {
             "x": 58.73,
-            "y": 24.75
+            "y": 28.0
           },
           "box": {
             "x0": 56.95,
-            "y0": 18.5,
+            "y0": 25.0,
             "x1": 60.5,
             "y1": 31.0
-          }
-        },
-        {
-          "id": "f3_he6",
-          "name": "合六",
-          "type": "classroom",
-          "people": 66,
-          "anchor": {
-            "x": 5.18,
-            "y": 9.25
-          },
-          "box": {
-            "x0": 2.0,
-            "y0": 3.0,
-            "x1": 8.36,
-            "y1": 15.5
-          }
-        },
-        {
-          "id": "f3_he5",
-          "name": "合五",
-          "type": "classroom",
-          "people": 44,
-          "anchor": {
-            "x": 12.18,
-            "y": 9.25
-          },
-          "box": {
-            "x0": 8.36,
-            "y0": 3.0,
-            "x1": 15.99,
-            "y1": 15.5
-          }
-        },
-        {
-          "id": "f3_media",
-          "name": "多媒体管理室",
-          "type": "office",
-          "people": 10,
-          "anchor": {
-            "x": 17.89,
-            "y": 9.25
-          },
-          "box": {
-            "x0": 15.99,
-            "y0": 3.0,
-            "x1": 19.8,
-            "y1": 15.5
           }
         },
         {
@@ -2207,14 +2959,14 @@
           "type": "lab",
           "people": 20,
           "anchor": {
-            "x": 24.89,
-            "y": 9.25
+            "x": 9.8,
+            "y": 19.0
           },
           "box": {
-            "x0": 19.8,
-            "y0": 3.0,
-            "x1": 29.98,
-            "y1": 15.5
+            "x0": 2.0,
+            "y0": 16.0,
+            "x1": 17.6,
+            "y1": 22.0
           }
         },
         {
@@ -2223,14 +2975,14 @@
           "type": "classroom",
           "people": 36,
           "anchor": {
-            "x": 33.8,
-            "y": 9.25
+            "x": 23.45,
+            "y": 19.0
           },
           "box": {
-            "x0": 29.98,
-            "y0": 3.0,
-            "x1": 37.61,
-            "y1": 15.5
+            "x0": 17.6,
+            "y0": 16.0,
+            "x1": 29.3,
+            "y1": 22.0
           }
         },
         {
@@ -2239,14 +2991,14 @@
           "type": "corridor",
           "people": 20,
           "anchor": {
-            "x": 42.7,
-            "y": 9.25
+            "x": 35.15,
+            "y": 19.0
           },
           "box": {
-            "x0": 37.61,
-            "y0": 3.0,
-            "x1": 47.78,
-            "y1": 15.5
+            "x0": 29.3,
+            "y0": 16.0,
+            "x1": 41.0,
+            "y1": 22.0
           }
         },
         {
@@ -2255,14 +3007,14 @@
           "type": "classroom",
           "people": 36,
           "anchor": {
-            "x": 50.96,
-            "y": 9.25
+            "x": 45.88,
+            "y": 19.0
           },
           "box": {
-            "x0": 47.78,
-            "y0": 3.0,
-            "x1": 54.14,
-            "y1": 15.5
+            "x0": 41.0,
+            "y0": 16.0,
+            "x1": 50.75,
+            "y1": 22.0
           }
         },
         {
@@ -2271,14 +3023,78 @@
           "type": "classroom",
           "people": 40,
           "anchor": {
-            "x": 57.32,
-            "y": 9.25
+            "x": 55.62,
+            "y": 19.0
           },
           "box": {
-            "x0": 54.14,
-            "y0": 3.0,
+            "x0": 50.75,
+            "y0": 16.0,
             "x1": 60.5,
-            "y1": 15.5
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f3_he4",
+          "name": "合四",
+          "type": "classroom",
+          "people": 66,
+          "anchor": {
+            "x": 10.78,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 2.0,
+            "y0": 6.0,
+            "x1": 19.55,
+            "y1": 13.0
+          }
+        },
+        {
+          "id": "f3_he3",
+          "name": "合三",
+          "type": "classroom",
+          "people": 44,
+          "anchor": {
+            "x": 28.33,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 19.55,
+            "y0": 6.0,
+            "x1": 37.1,
+            "y1": 13.0
+          }
+        },
+        {
+          "id": "f3_media",
+          "name": "多媒体管理室",
+          "type": "office",
+          "people": 10,
+          "anchor": {
+            "x": 42.95,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 37.1,
+            "y0": 6.0,
+            "x1": 48.8,
+            "y1": 13.0
+          }
+        },
+        {
+          "id": "f3_void_s",
+          "name": "室外平台",
+          "type": "void",
+          "people": 0,
+          "anchor": {
+            "x": 54.65,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 48.8,
+            "y0": 6.0,
+            "x1": 60.5,
+            "y1": 13.0
           }
         }
       ],
@@ -2295,95 +3111,95 @@
       "wall_height_m": 3.0,
       "detail_level": "detailed",
       "simplified": false,
-      "detail_note": "按 1-4 层疏散图 + Word 文档精建",
+      "detail_note": "按 1–4 层疏散图逐带核读精建（北排 / 中间排 / 南排）",
       "fire_load_kg": 4280,
       "nodes": [
         {
-          "id": "f4_c0",
+          "id": "f4_r1_c0",
           "x": 3.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f4_c1",
+          "id": "f4_r1_c1",
           "x": 6.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 5
         },
         {
-          "id": "f4_c2",
+          "id": "f4_r1_c2",
           "x": 12.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f4_c3",
+          "id": "f4_r1_c3",
           "x": 18.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f4_c4",
+          "id": "f4_r1_c4",
           "x": 23.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f4_c5",
+          "id": "f4_r1_c5",
           "x": 28.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f4_c6",
+          "id": "f4_r1_c6",
           "x": 31.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 5
         },
         {
-          "id": "f4_c7",
+          "id": "f4_r1_c7",
           "x": 35.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f4_c8",
+          "id": "f4_r1_c8",
           "x": 40.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f4_c9",
+          "id": "f4_r1_c9",
           "x": 45.5,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f4_c10",
+          "id": "f4_r1_c10",
           "x": 48.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f4_c11",
+          "id": "f4_r1_c11",
           "x": 55.0,
           "y": 17.0,
           "type": "stair",
           "to_level": 5
         },
         {
-          "id": "f4_c12",
+          "id": "f4_r1_c12",
           "x": 59.5,
           "y": 17.0,
           "type": "corridor",
@@ -2542,108 +3358,108 @@
       ],
       "edges": [
         {
-          "from": "f4_c0",
-          "to": "f4_c1",
+          "from": "f4_r1_c0",
+          "to": "f4_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c1",
-          "to": "f4_c2",
+          "from": "f4_r1_c1",
+          "to": "f4_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c2",
-          "to": "f4_c3",
+          "from": "f4_r1_c2",
+          "to": "f4_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c3",
-          "to": "f4_c4",
+          "from": "f4_r1_c3",
+          "to": "f4_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c4",
-          "to": "f4_c5",
+          "from": "f4_r1_c4",
+          "to": "f4_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c5",
-          "to": "f4_c6",
+          "from": "f4_r1_c5",
+          "to": "f4_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c6",
-          "to": "f4_c7",
+          "from": "f4_r1_c6",
+          "to": "f4_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c7",
-          "to": "f4_c8",
+          "from": "f4_r1_c7",
+          "to": "f4_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c8",
-          "to": "f4_c9",
+          "from": "f4_r1_c8",
+          "to": "f4_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c9",
-          "to": "f4_c10",
+          "from": "f4_r1_c9",
+          "to": "f4_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c10",
-          "to": "f4_c11",
+          "from": "f4_r1_c10",
+          "to": "f4_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c11",
-          "to": "f4_c12",
+          "from": "f4_r1_c11",
+          "to": "f4_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f4_c1",
-          "to": "f5_c1",
+          "from": "f4_r1_c1",
+          "to": "f5_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f4_c6",
-          "to": "f5_c6",
+          "from": "f4_r1_c6",
+          "to": "f5_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f4_c11",
-          "to": "f5_c11",
+          "from": "f4_r1_c11",
+          "to": "f5_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
@@ -2651,175 +3467,175 @@
         },
         {
           "from": "f4_d_wc_wn",
-          "to": "f4_c0",
+          "to": "f4_r1_c0",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_wc_ww",
-          "to": "f4_c1",
+          "to": "f4_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_elev_w",
-          "to": "f4_c2",
+          "to": "f4_r1_c2",
           "length_m": 2.41,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_r20408",
-          "to": "f4_c3",
+          "to": "f4_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d2_r20408",
-          "to": "f4_c2",
+          "to": "f4_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_teachers",
-          "to": "f4_c5",
+          "to": "f4_r1_c5",
           "length_m": 2.22,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_ideology",
-          "to": "f4_c7",
+          "to": "f4_r1_c7",
           "length_m": 1.58,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d2_ideology",
-          "to": "f4_c6",
+          "to": "f4_r1_c6",
           "length_m": 1.72,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_r20407",
-          "to": "f4_c9",
+          "to": "f4_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d2_r20407",
-          "to": "f4_c8",
+          "to": "f4_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_elev_e",
-          "to": "f4_c11",
+          "to": "f4_r1_c11",
           "length_m": 3.02,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_wc_we",
-          "to": "f4_c11",
+          "to": "f4_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_wc_en",
-          "to": "f4_c12",
+          "to": "f4_r1_c12",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_r20406",
-          "to": "f4_c1",
+          "to": "f4_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d2_r20406",
-          "to": "f4_c0",
+          "to": "f4_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_r20405",
-          "to": "f4_c3",
+          "to": "f4_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d2_r20405",
-          "to": "f4_c2",
+          "to": "f4_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_r20404",
-          "to": "f4_c5",
+          "to": "f4_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d2_r20404",
-          "to": "f4_c4",
+          "to": "f4_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_r20403",
-          "to": "f4_c7",
+          "to": "f4_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d2_r20403",
-          "to": "f4_c7",
+          "to": "f4_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_r20402",
-          "to": "f4_c9",
+          "to": "f4_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d2_r20402",
-          "to": "f4_c9",
+          "to": "f4_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d_r20401",
-          "to": "f4_c11",
+          "to": "f4_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f4_d2_r20401",
-          "to": "f4_c11",
+          "to": "f4_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
           "capacity": 90
@@ -3096,95 +3912,95 @@
       "wall_height_m": 3.0,
       "detail_level": "same_as_4f",
       "simplified": false,
-      "detail_note": "Word 文档：4-10 层布置相同，按 4 层同构",
+      "detail_note": "Word：4–10 层布置相同，按 4 层同构",
       "fire_load_kg": 3830,
       "nodes": [
         {
-          "id": "f5_c0",
+          "id": "f5_r1_c0",
           "x": 3.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f5_c1",
+          "id": "f5_r1_c1",
           "x": 6.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 6
         },
         {
-          "id": "f5_c2",
+          "id": "f5_r1_c2",
           "x": 12.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f5_c3",
+          "id": "f5_r1_c3",
           "x": 18.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f5_c4",
+          "id": "f5_r1_c4",
           "x": 23.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f5_c5",
+          "id": "f5_r1_c5",
           "x": 28.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f5_c6",
+          "id": "f5_r1_c6",
           "x": 31.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 6
         },
         {
-          "id": "f5_c7",
+          "id": "f5_r1_c7",
           "x": 35.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f5_c8",
+          "id": "f5_r1_c8",
           "x": 40.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f5_c9",
+          "id": "f5_r1_c9",
           "x": 45.5,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f5_c10",
+          "id": "f5_r1_c10",
           "x": 48.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f5_c11",
+          "id": "f5_r1_c11",
           "x": 55.0,
           "y": 17.0,
           "type": "stair",
           "to_level": 6
         },
         {
-          "id": "f5_c12",
+          "id": "f5_r1_c12",
           "x": 59.5,
           "y": 17.0,
           "type": "corridor",
@@ -3343,108 +4159,108 @@
       ],
       "edges": [
         {
-          "from": "f5_c0",
-          "to": "f5_c1",
+          "from": "f5_r1_c0",
+          "to": "f5_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c1",
-          "to": "f5_c2",
+          "from": "f5_r1_c1",
+          "to": "f5_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c2",
-          "to": "f5_c3",
+          "from": "f5_r1_c2",
+          "to": "f5_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c3",
-          "to": "f5_c4",
+          "from": "f5_r1_c3",
+          "to": "f5_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c4",
-          "to": "f5_c5",
+          "from": "f5_r1_c4",
+          "to": "f5_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c5",
-          "to": "f5_c6",
+          "from": "f5_r1_c5",
+          "to": "f5_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c6",
-          "to": "f5_c7",
+          "from": "f5_r1_c6",
+          "to": "f5_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c7",
-          "to": "f5_c8",
+          "from": "f5_r1_c7",
+          "to": "f5_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c8",
-          "to": "f5_c9",
+          "from": "f5_r1_c8",
+          "to": "f5_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c9",
-          "to": "f5_c10",
+          "from": "f5_r1_c9",
+          "to": "f5_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c10",
-          "to": "f5_c11",
+          "from": "f5_r1_c10",
+          "to": "f5_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c11",
-          "to": "f5_c12",
+          "from": "f5_r1_c11",
+          "to": "f5_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f5_c1",
-          "to": "f6_c1",
+          "from": "f5_r1_c1",
+          "to": "f6_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f5_c6",
-          "to": "f6_c6",
+          "from": "f5_r1_c6",
+          "to": "f6_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f5_c11",
-          "to": "f6_c11",
+          "from": "f5_r1_c11",
+          "to": "f6_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
@@ -3452,175 +4268,175 @@
         },
         {
           "from": "f5_d_wc_wn",
-          "to": "f5_c0",
+          "to": "f5_r1_c0",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_wc_ww",
-          "to": "f5_c1",
+          "to": "f5_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_elev_w",
-          "to": "f5_c2",
+          "to": "f5_r1_c2",
           "length_m": 2.41,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_r20408",
-          "to": "f5_c3",
+          "to": "f5_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d2_r20408",
-          "to": "f5_c2",
+          "to": "f5_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_teachers",
-          "to": "f5_c5",
+          "to": "f5_r1_c5",
           "length_m": 2.22,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_ideology",
-          "to": "f5_c7",
+          "to": "f5_r1_c7",
           "length_m": 1.58,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d2_ideology",
-          "to": "f5_c6",
+          "to": "f5_r1_c6",
           "length_m": 1.72,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_r20407",
-          "to": "f5_c9",
+          "to": "f5_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d2_r20407",
-          "to": "f5_c8",
+          "to": "f5_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_elev_e",
-          "to": "f5_c11",
+          "to": "f5_r1_c11",
           "length_m": 3.02,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_wc_we",
-          "to": "f5_c11",
+          "to": "f5_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_wc_en",
-          "to": "f5_c12",
+          "to": "f5_r1_c12",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_r20406",
-          "to": "f5_c1",
+          "to": "f5_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d2_r20406",
-          "to": "f5_c0",
+          "to": "f5_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_r20405",
-          "to": "f5_c3",
+          "to": "f5_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d2_r20405",
-          "to": "f5_c2",
+          "to": "f5_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_r20404",
-          "to": "f5_c5",
+          "to": "f5_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d2_r20404",
-          "to": "f5_c4",
+          "to": "f5_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_r20403",
-          "to": "f5_c7",
+          "to": "f5_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d2_r20403",
-          "to": "f5_c7",
+          "to": "f5_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_r20402",
-          "to": "f5_c9",
+          "to": "f5_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d2_r20402",
-          "to": "f5_c9",
+          "to": "f5_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d_r20401",
-          "to": "f5_c11",
+          "to": "f5_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f5_d2_r20401",
-          "to": "f5_c11",
+          "to": "f5_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
           "capacity": 90
@@ -3897,95 +4713,95 @@
       "wall_height_m": 3.0,
       "detail_level": "same_as_4f",
       "simplified": false,
-      "detail_note": "Word 文档：4-10 层布置相同，按 4 层同构",
+      "detail_note": "Word：4–10 层布置相同，按 4 层同构",
       "fire_load_kg": 4280,
       "nodes": [
         {
-          "id": "f6_c0",
+          "id": "f6_r1_c0",
           "x": 3.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f6_c1",
+          "id": "f6_r1_c1",
           "x": 6.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 7
         },
         {
-          "id": "f6_c2",
+          "id": "f6_r1_c2",
           "x": 12.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f6_c3",
+          "id": "f6_r1_c3",
           "x": 18.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f6_c4",
+          "id": "f6_r1_c4",
           "x": 23.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f6_c5",
+          "id": "f6_r1_c5",
           "x": 28.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f6_c6",
+          "id": "f6_r1_c6",
           "x": 31.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 7
         },
         {
-          "id": "f6_c7",
+          "id": "f6_r1_c7",
           "x": 35.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f6_c8",
+          "id": "f6_r1_c8",
           "x": 40.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f6_c9",
+          "id": "f6_r1_c9",
           "x": 45.5,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f6_c10",
+          "id": "f6_r1_c10",
           "x": 48.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f6_c11",
+          "id": "f6_r1_c11",
           "x": 55.0,
           "y": 17.0,
           "type": "stair",
           "to_level": 7
         },
         {
-          "id": "f6_c12",
+          "id": "f6_r1_c12",
           "x": 59.5,
           "y": 17.0,
           "type": "corridor",
@@ -4144,108 +4960,108 @@
       ],
       "edges": [
         {
-          "from": "f6_c0",
-          "to": "f6_c1",
+          "from": "f6_r1_c0",
+          "to": "f6_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c1",
-          "to": "f6_c2",
+          "from": "f6_r1_c1",
+          "to": "f6_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c2",
-          "to": "f6_c3",
+          "from": "f6_r1_c2",
+          "to": "f6_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c3",
-          "to": "f6_c4",
+          "from": "f6_r1_c3",
+          "to": "f6_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c4",
-          "to": "f6_c5",
+          "from": "f6_r1_c4",
+          "to": "f6_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c5",
-          "to": "f6_c6",
+          "from": "f6_r1_c5",
+          "to": "f6_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c6",
-          "to": "f6_c7",
+          "from": "f6_r1_c6",
+          "to": "f6_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c7",
-          "to": "f6_c8",
+          "from": "f6_r1_c7",
+          "to": "f6_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c8",
-          "to": "f6_c9",
+          "from": "f6_r1_c8",
+          "to": "f6_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c9",
-          "to": "f6_c10",
+          "from": "f6_r1_c9",
+          "to": "f6_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c10",
-          "to": "f6_c11",
+          "from": "f6_r1_c10",
+          "to": "f6_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c11",
-          "to": "f6_c12",
+          "from": "f6_r1_c11",
+          "to": "f6_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f6_c1",
-          "to": "f7_c1",
+          "from": "f6_r1_c1",
+          "to": "f7_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f6_c6",
-          "to": "f7_c6",
+          "from": "f6_r1_c6",
+          "to": "f7_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f6_c11",
-          "to": "f7_c11",
+          "from": "f6_r1_c11",
+          "to": "f7_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
@@ -4253,175 +5069,175 @@
         },
         {
           "from": "f6_d_wc_wn",
-          "to": "f6_c0",
+          "to": "f6_r1_c0",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_wc_ww",
-          "to": "f6_c1",
+          "to": "f6_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_elev_w",
-          "to": "f6_c2",
+          "to": "f6_r1_c2",
           "length_m": 2.41,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_r20408",
-          "to": "f6_c3",
+          "to": "f6_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d2_r20408",
-          "to": "f6_c2",
+          "to": "f6_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_teachers",
-          "to": "f6_c5",
+          "to": "f6_r1_c5",
           "length_m": 2.22,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_ideology",
-          "to": "f6_c7",
+          "to": "f6_r1_c7",
           "length_m": 1.58,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d2_ideology",
-          "to": "f6_c6",
+          "to": "f6_r1_c6",
           "length_m": 1.72,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_r20407",
-          "to": "f6_c9",
+          "to": "f6_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d2_r20407",
-          "to": "f6_c8",
+          "to": "f6_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_elev_e",
-          "to": "f6_c11",
+          "to": "f6_r1_c11",
           "length_m": 3.02,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_wc_we",
-          "to": "f6_c11",
+          "to": "f6_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_wc_en",
-          "to": "f6_c12",
+          "to": "f6_r1_c12",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_r20406",
-          "to": "f6_c1",
+          "to": "f6_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d2_r20406",
-          "to": "f6_c0",
+          "to": "f6_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_r20405",
-          "to": "f6_c3",
+          "to": "f6_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d2_r20405",
-          "to": "f6_c2",
+          "to": "f6_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_r20404",
-          "to": "f6_c5",
+          "to": "f6_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d2_r20404",
-          "to": "f6_c4",
+          "to": "f6_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_r20403",
-          "to": "f6_c7",
+          "to": "f6_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d2_r20403",
-          "to": "f6_c7",
+          "to": "f6_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_r20402",
-          "to": "f6_c9",
+          "to": "f6_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d2_r20402",
-          "to": "f6_c9",
+          "to": "f6_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d_r20401",
-          "to": "f6_c11",
+          "to": "f6_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f6_d2_r20401",
-          "to": "f6_c11",
+          "to": "f6_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
           "capacity": 90
@@ -4698,95 +5514,95 @@
       "wall_height_m": 3.0,
       "detail_level": "same_as_4f",
       "simplified": false,
-      "detail_note": "Word 文档：4-10 层布置相同，按 4 层同构",
+      "detail_note": "Word：4–10 层布置相同，按 4 层同构",
       "fire_load_kg": 4280,
       "nodes": [
         {
-          "id": "f7_c0",
+          "id": "f7_r1_c0",
           "x": 3.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f7_c1",
+          "id": "f7_r1_c1",
           "x": 6.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 8
         },
         {
-          "id": "f7_c2",
+          "id": "f7_r1_c2",
           "x": 12.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f7_c3",
+          "id": "f7_r1_c3",
           "x": 18.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f7_c4",
+          "id": "f7_r1_c4",
           "x": 23.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f7_c5",
+          "id": "f7_r1_c5",
           "x": 28.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f7_c6",
+          "id": "f7_r1_c6",
           "x": 31.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 8
         },
         {
-          "id": "f7_c7",
+          "id": "f7_r1_c7",
           "x": 35.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f7_c8",
+          "id": "f7_r1_c8",
           "x": 40.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f7_c9",
+          "id": "f7_r1_c9",
           "x": 45.5,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f7_c10",
+          "id": "f7_r1_c10",
           "x": 48.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f7_c11",
+          "id": "f7_r1_c11",
           "x": 55.0,
           "y": 17.0,
           "type": "stair",
           "to_level": 8
         },
         {
-          "id": "f7_c12",
+          "id": "f7_r1_c12",
           "x": 59.5,
           "y": 17.0,
           "type": "corridor",
@@ -4945,108 +5761,108 @@
       ],
       "edges": [
         {
-          "from": "f7_c0",
-          "to": "f7_c1",
+          "from": "f7_r1_c0",
+          "to": "f7_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c1",
-          "to": "f7_c2",
+          "from": "f7_r1_c1",
+          "to": "f7_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c2",
-          "to": "f7_c3",
+          "from": "f7_r1_c2",
+          "to": "f7_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c3",
-          "to": "f7_c4",
+          "from": "f7_r1_c3",
+          "to": "f7_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c4",
-          "to": "f7_c5",
+          "from": "f7_r1_c4",
+          "to": "f7_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c5",
-          "to": "f7_c6",
+          "from": "f7_r1_c5",
+          "to": "f7_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c6",
-          "to": "f7_c7",
+          "from": "f7_r1_c6",
+          "to": "f7_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c7",
-          "to": "f7_c8",
+          "from": "f7_r1_c7",
+          "to": "f7_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c8",
-          "to": "f7_c9",
+          "from": "f7_r1_c8",
+          "to": "f7_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c9",
-          "to": "f7_c10",
+          "from": "f7_r1_c9",
+          "to": "f7_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c10",
-          "to": "f7_c11",
+          "from": "f7_r1_c10",
+          "to": "f7_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c11",
-          "to": "f7_c12",
+          "from": "f7_r1_c11",
+          "to": "f7_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f7_c1",
-          "to": "f8_c1",
+          "from": "f7_r1_c1",
+          "to": "f8_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f7_c6",
-          "to": "f8_c6",
+          "from": "f7_r1_c6",
+          "to": "f8_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f7_c11",
-          "to": "f8_c11",
+          "from": "f7_r1_c11",
+          "to": "f8_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
@@ -5054,175 +5870,175 @@
         },
         {
           "from": "f7_d_wc_wn",
-          "to": "f7_c0",
+          "to": "f7_r1_c0",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_wc_ww",
-          "to": "f7_c1",
+          "to": "f7_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_elev_w",
-          "to": "f7_c2",
+          "to": "f7_r1_c2",
           "length_m": 2.41,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_r20408",
-          "to": "f7_c3",
+          "to": "f7_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d2_r20408",
-          "to": "f7_c2",
+          "to": "f7_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_teachers",
-          "to": "f7_c5",
+          "to": "f7_r1_c5",
           "length_m": 2.22,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_ideology",
-          "to": "f7_c7",
+          "to": "f7_r1_c7",
           "length_m": 1.58,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d2_ideology",
-          "to": "f7_c6",
+          "to": "f7_r1_c6",
           "length_m": 1.72,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_r20407",
-          "to": "f7_c9",
+          "to": "f7_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d2_r20407",
-          "to": "f7_c8",
+          "to": "f7_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_elev_e",
-          "to": "f7_c11",
+          "to": "f7_r1_c11",
           "length_m": 3.02,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_wc_we",
-          "to": "f7_c11",
+          "to": "f7_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_wc_en",
-          "to": "f7_c12",
+          "to": "f7_r1_c12",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_r20406",
-          "to": "f7_c1",
+          "to": "f7_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d2_r20406",
-          "to": "f7_c0",
+          "to": "f7_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_r20405",
-          "to": "f7_c3",
+          "to": "f7_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d2_r20405",
-          "to": "f7_c2",
+          "to": "f7_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_r20404",
-          "to": "f7_c5",
+          "to": "f7_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d2_r20404",
-          "to": "f7_c4",
+          "to": "f7_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_r20403",
-          "to": "f7_c7",
+          "to": "f7_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d2_r20403",
-          "to": "f7_c7",
+          "to": "f7_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_r20402",
-          "to": "f7_c9",
+          "to": "f7_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d2_r20402",
-          "to": "f7_c9",
+          "to": "f7_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d_r20401",
-          "to": "f7_c11",
+          "to": "f7_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f7_d2_r20401",
-          "to": "f7_c11",
+          "to": "f7_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
           "capacity": 90
@@ -5499,95 +6315,95 @@
       "wall_height_m": 3.0,
       "detail_level": "same_as_4f",
       "simplified": false,
-      "detail_note": "Word 文档：4-10 层布置相同，按 4 层同构",
+      "detail_note": "Word：4–10 层布置相同，按 4 层同构",
       "fire_load_kg": 4360,
       "nodes": [
         {
-          "id": "f8_c0",
+          "id": "f8_r1_c0",
           "x": 3.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f8_c1",
+          "id": "f8_r1_c1",
           "x": 6.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 9
         },
         {
-          "id": "f8_c2",
+          "id": "f8_r1_c2",
           "x": 12.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f8_c3",
+          "id": "f8_r1_c3",
           "x": 18.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f8_c4",
+          "id": "f8_r1_c4",
           "x": 23.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f8_c5",
+          "id": "f8_r1_c5",
           "x": 28.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f8_c6",
+          "id": "f8_r1_c6",
           "x": 31.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 9
         },
         {
-          "id": "f8_c7",
+          "id": "f8_r1_c7",
           "x": 35.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f8_c8",
+          "id": "f8_r1_c8",
           "x": 40.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f8_c9",
+          "id": "f8_r1_c9",
           "x": 45.5,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f8_c10",
+          "id": "f8_r1_c10",
           "x": 48.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f8_c11",
+          "id": "f8_r1_c11",
           "x": 55.0,
           "y": 17.0,
           "type": "stair",
           "to_level": 9
         },
         {
-          "id": "f8_c12",
+          "id": "f8_r1_c12",
           "x": 59.5,
           "y": 17.0,
           "type": "corridor",
@@ -5746,108 +6562,108 @@
       ],
       "edges": [
         {
-          "from": "f8_c0",
-          "to": "f8_c1",
+          "from": "f8_r1_c0",
+          "to": "f8_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c1",
-          "to": "f8_c2",
+          "from": "f8_r1_c1",
+          "to": "f8_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c2",
-          "to": "f8_c3",
+          "from": "f8_r1_c2",
+          "to": "f8_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c3",
-          "to": "f8_c4",
+          "from": "f8_r1_c3",
+          "to": "f8_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c4",
-          "to": "f8_c5",
+          "from": "f8_r1_c4",
+          "to": "f8_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c5",
-          "to": "f8_c6",
+          "from": "f8_r1_c5",
+          "to": "f8_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c6",
-          "to": "f8_c7",
+          "from": "f8_r1_c6",
+          "to": "f8_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c7",
-          "to": "f8_c8",
+          "from": "f8_r1_c7",
+          "to": "f8_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c8",
-          "to": "f8_c9",
+          "from": "f8_r1_c8",
+          "to": "f8_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c9",
-          "to": "f8_c10",
+          "from": "f8_r1_c9",
+          "to": "f8_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c10",
-          "to": "f8_c11",
+          "from": "f8_r1_c10",
+          "to": "f8_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c11",
-          "to": "f8_c12",
+          "from": "f8_r1_c11",
+          "to": "f8_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f8_c1",
-          "to": "f9_c1",
+          "from": "f8_r1_c1",
+          "to": "f9_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f8_c6",
-          "to": "f9_c6",
+          "from": "f8_r1_c6",
+          "to": "f9_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f8_c11",
-          "to": "f9_c11",
+          "from": "f8_r1_c11",
+          "to": "f9_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
@@ -5855,175 +6671,175 @@
         },
         {
           "from": "f8_d_wc_wn",
-          "to": "f8_c0",
+          "to": "f8_r1_c0",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_wc_ww",
-          "to": "f8_c1",
+          "to": "f8_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_elev_w",
-          "to": "f8_c2",
+          "to": "f8_r1_c2",
           "length_m": 2.41,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_r20408",
-          "to": "f8_c3",
+          "to": "f8_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d2_r20408",
-          "to": "f8_c2",
+          "to": "f8_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_teachers",
-          "to": "f8_c5",
+          "to": "f8_r1_c5",
           "length_m": 2.22,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_ideology",
-          "to": "f8_c7",
+          "to": "f8_r1_c7",
           "length_m": 1.58,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d2_ideology",
-          "to": "f8_c6",
+          "to": "f8_r1_c6",
           "length_m": 1.72,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_r20407",
-          "to": "f8_c9",
+          "to": "f8_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d2_r20407",
-          "to": "f8_c8",
+          "to": "f8_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_elev_e",
-          "to": "f8_c11",
+          "to": "f8_r1_c11",
           "length_m": 3.02,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_wc_we",
-          "to": "f8_c11",
+          "to": "f8_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_wc_en",
-          "to": "f8_c12",
+          "to": "f8_r1_c12",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_r20406",
-          "to": "f8_c1",
+          "to": "f8_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d2_r20406",
-          "to": "f8_c0",
+          "to": "f8_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_r20405",
-          "to": "f8_c3",
+          "to": "f8_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d2_r20405",
-          "to": "f8_c2",
+          "to": "f8_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_r20404",
-          "to": "f8_c5",
+          "to": "f8_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d2_r20404",
-          "to": "f8_c4",
+          "to": "f8_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_r20403",
-          "to": "f8_c7",
+          "to": "f8_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d2_r20403",
-          "to": "f8_c7",
+          "to": "f8_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_r20402",
-          "to": "f8_c9",
+          "to": "f8_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d2_r20402",
-          "to": "f8_c9",
+          "to": "f8_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d_r20401",
-          "to": "f8_c11",
+          "to": "f8_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f8_d2_r20401",
-          "to": "f8_c11",
+          "to": "f8_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
           "capacity": 90
@@ -6300,95 +7116,95 @@
       "wall_height_m": 3.0,
       "detail_level": "same_as_4f",
       "simplified": false,
-      "detail_note": "Word 文档：4-10 层布置相同，按 4 层同构",
+      "detail_note": "Word：4–10 层布置相同，按 4 层同构",
       "fire_load_kg": 4160,
       "nodes": [
         {
-          "id": "f9_c0",
+          "id": "f9_r1_c0",
           "x": 3.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f9_c1",
+          "id": "f9_r1_c1",
           "x": 6.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 10
         },
         {
-          "id": "f9_c2",
+          "id": "f9_r1_c2",
           "x": 12.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f9_c3",
+          "id": "f9_r1_c3",
           "x": 18.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f9_c4",
+          "id": "f9_r1_c4",
           "x": 23.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f9_c5",
+          "id": "f9_r1_c5",
           "x": 28.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f9_c6",
+          "id": "f9_r1_c6",
           "x": 31.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 10
         },
         {
-          "id": "f9_c7",
+          "id": "f9_r1_c7",
           "x": 35.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f9_c8",
+          "id": "f9_r1_c8",
           "x": 40.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f9_c9",
+          "id": "f9_r1_c9",
           "x": 45.5,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f9_c10",
+          "id": "f9_r1_c10",
           "x": 48.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f9_c11",
+          "id": "f9_r1_c11",
           "x": 55.0,
           "y": 17.0,
           "type": "stair",
           "to_level": 10
         },
         {
-          "id": "f9_c12",
+          "id": "f9_r1_c12",
           "x": 59.5,
           "y": 17.0,
           "type": "corridor",
@@ -6547,108 +7363,108 @@
       ],
       "edges": [
         {
-          "from": "f9_c0",
-          "to": "f9_c1",
+          "from": "f9_r1_c0",
+          "to": "f9_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c1",
-          "to": "f9_c2",
+          "from": "f9_r1_c1",
+          "to": "f9_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c2",
-          "to": "f9_c3",
+          "from": "f9_r1_c2",
+          "to": "f9_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c3",
-          "to": "f9_c4",
+          "from": "f9_r1_c3",
+          "to": "f9_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c4",
-          "to": "f9_c5",
+          "from": "f9_r1_c4",
+          "to": "f9_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c5",
-          "to": "f9_c6",
+          "from": "f9_r1_c5",
+          "to": "f9_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c6",
-          "to": "f9_c7",
+          "from": "f9_r1_c6",
+          "to": "f9_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c7",
-          "to": "f9_c8",
+          "from": "f9_r1_c7",
+          "to": "f9_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c8",
-          "to": "f9_c9",
+          "from": "f9_r1_c8",
+          "to": "f9_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c9",
-          "to": "f9_c10",
+          "from": "f9_r1_c9",
+          "to": "f9_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c10",
-          "to": "f9_c11",
+          "from": "f9_r1_c10",
+          "to": "f9_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c11",
-          "to": "f9_c12",
+          "from": "f9_r1_c11",
+          "to": "f9_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f9_c1",
-          "to": "f10_c1",
+          "from": "f9_r1_c1",
+          "to": "f10_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f9_c6",
-          "to": "f10_c6",
+          "from": "f9_r1_c6",
+          "to": "f10_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f9_c11",
-          "to": "f10_c11",
+          "from": "f9_r1_c11",
+          "to": "f10_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
@@ -6656,175 +7472,175 @@
         },
         {
           "from": "f9_d_wc_wn",
-          "to": "f9_c0",
+          "to": "f9_r1_c0",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_wc_ww",
-          "to": "f9_c1",
+          "to": "f9_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_elev_w",
-          "to": "f9_c2",
+          "to": "f9_r1_c2",
           "length_m": 2.41,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_r20408",
-          "to": "f9_c3",
+          "to": "f9_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d2_r20408",
-          "to": "f9_c2",
+          "to": "f9_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_teachers",
-          "to": "f9_c5",
+          "to": "f9_r1_c5",
           "length_m": 2.22,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_ideology",
-          "to": "f9_c7",
+          "to": "f9_r1_c7",
           "length_m": 1.58,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d2_ideology",
-          "to": "f9_c6",
+          "to": "f9_r1_c6",
           "length_m": 1.72,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_r20407",
-          "to": "f9_c9",
+          "to": "f9_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d2_r20407",
-          "to": "f9_c8",
+          "to": "f9_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_elev_e",
-          "to": "f9_c11",
+          "to": "f9_r1_c11",
           "length_m": 3.02,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_wc_we",
-          "to": "f9_c11",
+          "to": "f9_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_wc_en",
-          "to": "f9_c12",
+          "to": "f9_r1_c12",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_r20406",
-          "to": "f9_c1",
+          "to": "f9_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d2_r20406",
-          "to": "f9_c0",
+          "to": "f9_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_r20405",
-          "to": "f9_c3",
+          "to": "f9_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d2_r20405",
-          "to": "f9_c2",
+          "to": "f9_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_r20404",
-          "to": "f9_c5",
+          "to": "f9_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d2_r20404",
-          "to": "f9_c4",
+          "to": "f9_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_r20403",
-          "to": "f9_c7",
+          "to": "f9_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d2_r20403",
-          "to": "f9_c7",
+          "to": "f9_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_r20402",
-          "to": "f9_c9",
+          "to": "f9_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d2_r20402",
-          "to": "f9_c9",
+          "to": "f9_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d_r20401",
-          "to": "f9_c11",
+          "to": "f9_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f9_d2_r20401",
-          "to": "f9_c11",
+          "to": "f9_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
           "capacity": 90
@@ -7101,95 +7917,95 @@
       "wall_height_m": 3.0,
       "detail_level": "same_as_4f",
       "simplified": false,
-      "detail_note": "Word 文档：4-10 层布置相同，按 4 层同构",
+      "detail_note": "Word：4–10 层布置相同，按 4 层同构",
       "fire_load_kg": 3440,
       "nodes": [
         {
-          "id": "f10_c0",
+          "id": "f10_r1_c0",
           "x": 3.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f10_c1",
+          "id": "f10_r1_c1",
           "x": 6.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 11
         },
         {
-          "id": "f10_c2",
+          "id": "f10_r1_c2",
           "x": 12.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f10_c3",
+          "id": "f10_r1_c3",
           "x": 18.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f10_c4",
+          "id": "f10_r1_c4",
           "x": 23.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f10_c5",
+          "id": "f10_r1_c5",
           "x": 28.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f10_c6",
+          "id": "f10_r1_c6",
           "x": 31.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 11
         },
         {
-          "id": "f10_c7",
+          "id": "f10_r1_c7",
           "x": 35.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f10_c8",
+          "id": "f10_r1_c8",
           "x": 40.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f10_c9",
+          "id": "f10_r1_c9",
           "x": 45.5,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f10_c10",
+          "id": "f10_r1_c10",
           "x": 48.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f10_c11",
+          "id": "f10_r1_c11",
           "x": 55.0,
           "y": 17.0,
           "type": "stair",
           "to_level": 11
         },
         {
-          "id": "f10_c12",
+          "id": "f10_r1_c12",
           "x": 59.5,
           "y": 17.0,
           "type": "corridor",
@@ -7348,108 +8164,108 @@
       ],
       "edges": [
         {
-          "from": "f10_c0",
-          "to": "f10_c1",
+          "from": "f10_r1_c0",
+          "to": "f10_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c1",
-          "to": "f10_c2",
+          "from": "f10_r1_c1",
+          "to": "f10_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c2",
-          "to": "f10_c3",
+          "from": "f10_r1_c2",
+          "to": "f10_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c3",
-          "to": "f10_c4",
+          "from": "f10_r1_c3",
+          "to": "f10_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c4",
-          "to": "f10_c5",
+          "from": "f10_r1_c4",
+          "to": "f10_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c5",
-          "to": "f10_c6",
+          "from": "f10_r1_c5",
+          "to": "f10_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c6",
-          "to": "f10_c7",
+          "from": "f10_r1_c6",
+          "to": "f10_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c7",
-          "to": "f10_c8",
+          "from": "f10_r1_c7",
+          "to": "f10_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c8",
-          "to": "f10_c9",
+          "from": "f10_r1_c8",
+          "to": "f10_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c9",
-          "to": "f10_c10",
+          "from": "f10_r1_c9",
+          "to": "f10_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c10",
-          "to": "f10_c11",
+          "from": "f10_r1_c10",
+          "to": "f10_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c11",
-          "to": "f10_c12",
+          "from": "f10_r1_c11",
+          "to": "f10_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f10_c1",
-          "to": "f11_c1",
+          "from": "f10_r1_c1",
+          "to": "f11_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f10_c6",
-          "to": "f11_c6",
+          "from": "f10_r1_c6",
+          "to": "f11_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f10_c11",
-          "to": "f11_c11",
+          "from": "f10_r1_c11",
+          "to": "f11_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
@@ -7457,175 +8273,175 @@
         },
         {
           "from": "f10_d_wc_wn",
-          "to": "f10_c0",
+          "to": "f10_r1_c0",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_wc_ww",
-          "to": "f10_c1",
+          "to": "f10_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_elev_w",
-          "to": "f10_c2",
+          "to": "f10_r1_c2",
           "length_m": 2.41,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_r20408",
-          "to": "f10_c3",
+          "to": "f10_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d2_r20408",
-          "to": "f10_c2",
+          "to": "f10_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_teachers",
-          "to": "f10_c5",
+          "to": "f10_r1_c5",
           "length_m": 2.22,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_ideology",
-          "to": "f10_c7",
+          "to": "f10_r1_c7",
           "length_m": 1.58,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d2_ideology",
-          "to": "f10_c6",
+          "to": "f10_r1_c6",
           "length_m": 1.72,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_r20407",
-          "to": "f10_c9",
+          "to": "f10_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d2_r20407",
-          "to": "f10_c8",
+          "to": "f10_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_elev_e",
-          "to": "f10_c11",
+          "to": "f10_r1_c11",
           "length_m": 3.02,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_wc_we",
-          "to": "f10_c11",
+          "to": "f10_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_wc_en",
-          "to": "f10_c12",
+          "to": "f10_r1_c12",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_r20406",
-          "to": "f10_c1",
+          "to": "f10_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d2_r20406",
-          "to": "f10_c0",
+          "to": "f10_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_r20405",
-          "to": "f10_c3",
+          "to": "f10_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d2_r20405",
-          "to": "f10_c2",
+          "to": "f10_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_r20404",
-          "to": "f10_c5",
+          "to": "f10_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d2_r20404",
-          "to": "f10_c4",
+          "to": "f10_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_r20403",
-          "to": "f10_c7",
+          "to": "f10_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d2_r20403",
-          "to": "f10_c7",
+          "to": "f10_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_r20402",
-          "to": "f10_c9",
+          "to": "f10_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d2_r20402",
-          "to": "f10_c9",
+          "to": "f10_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d_r20401",
-          "to": "f10_c11",
+          "to": "f10_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f10_d2_r20401",
-          "to": "f10_c11",
+          "to": "f10_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
           "capacity": 90
@@ -7902,95 +8718,95 @@
       "wall_height_m": 3.0,
       "detail_level": "simplified",
       "simplified": true,
-      "detail_note": "无平面图，按房间清单+4层构造近似，标注简化层",
+      "detail_note": "无平面图，按房间清单 + 4 层构造近似",
       "fire_load_kg": 3440,
       "nodes": [
         {
-          "id": "f11_c0",
+          "id": "f11_r1_c0",
           "x": 3.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f11_c1",
+          "id": "f11_r1_c1",
           "x": 6.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 12
         },
         {
-          "id": "f11_c2",
+          "id": "f11_r1_c2",
           "x": 12.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f11_c3",
+          "id": "f11_r1_c3",
           "x": 18.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f11_c4",
+          "id": "f11_r1_c4",
           "x": 23.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f11_c5",
+          "id": "f11_r1_c5",
           "x": 28.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f11_c6",
+          "id": "f11_r1_c6",
           "x": 31.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 12
         },
         {
-          "id": "f11_c7",
+          "id": "f11_r1_c7",
           "x": 35.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f11_c8",
+          "id": "f11_r1_c8",
           "x": 40.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f11_c9",
+          "id": "f11_r1_c9",
           "x": 45.5,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f11_c10",
+          "id": "f11_r1_c10",
           "x": 48.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f11_c11",
+          "id": "f11_r1_c11",
           "x": 55.0,
           "y": 17.0,
           "type": "stair",
           "to_level": 12
         },
         {
-          "id": "f11_c12",
+          "id": "f11_r1_c12",
           "x": 59.5,
           "y": 17.0,
           "type": "corridor",
@@ -8125,108 +8941,108 @@
       ],
       "edges": [
         {
-          "from": "f11_c0",
-          "to": "f11_c1",
+          "from": "f11_r1_c0",
+          "to": "f11_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c1",
-          "to": "f11_c2",
+          "from": "f11_r1_c1",
+          "to": "f11_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c2",
-          "to": "f11_c3",
+          "from": "f11_r1_c2",
+          "to": "f11_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c3",
-          "to": "f11_c4",
+          "from": "f11_r1_c3",
+          "to": "f11_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c4",
-          "to": "f11_c5",
+          "from": "f11_r1_c4",
+          "to": "f11_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c5",
-          "to": "f11_c6",
+          "from": "f11_r1_c5",
+          "to": "f11_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c6",
-          "to": "f11_c7",
+          "from": "f11_r1_c6",
+          "to": "f11_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c7",
-          "to": "f11_c8",
+          "from": "f11_r1_c7",
+          "to": "f11_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c8",
-          "to": "f11_c9",
+          "from": "f11_r1_c8",
+          "to": "f11_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c9",
-          "to": "f11_c10",
+          "from": "f11_r1_c9",
+          "to": "f11_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c10",
-          "to": "f11_c11",
+          "from": "f11_r1_c10",
+          "to": "f11_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c11",
-          "to": "f11_c12",
+          "from": "f11_r1_c11",
+          "to": "f11_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f11_c1",
-          "to": "f12_c1",
+          "from": "f11_r1_c1",
+          "to": "f12_r1_c1",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f11_c6",
-          "to": "f12_c6",
+          "from": "f11_r1_c6",
+          "to": "f12_r1_c6",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
           "cross_floor": true
         },
         {
-          "from": "f11_c11",
-          "to": "f12_c11",
+          "from": "f11_r1_c11",
+          "to": "f12_r1_c11",
           "length_m": 7.0,
           "width_m": 1.8,
           "capacity": 100,
@@ -8234,147 +9050,147 @@
         },
         {
           "from": "f11_d_wc_wn",
-          "to": "f11_c0",
+          "to": "f11_r1_c0",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_wc_ww",
-          "to": "f11_c1",
+          "to": "f11_r1_c1",
           "length_m": 2.16,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_elev_w",
-          "to": "f11_c2",
+          "to": "f11_r1_c2",
           "length_m": 1.5,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_r1105",
-          "to": "f11_c3",
+          "to": "f11_r1_c3",
           "length_m": 2.63,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d2_r1105",
-          "to": "f11_c3",
+          "to": "f11_r1_c3",
           "length_m": 1.58,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_director",
-          "to": "f11_c5",
+          "to": "f11_r1_c5",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_lit_meeting",
-          "to": "f11_c7",
+          "to": "f11_r1_c7",
           "length_m": 1.98,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d2_lit_meeting",
-          "to": "f11_c7",
+          "to": "f11_r1_c7",
           "length_m": 1.57,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_lit_office",
-          "to": "f11_c9",
+          "to": "f11_r1_c9",
           "length_m": 1.88,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d2_lit_office",
-          "to": "f11_c8",
+          "to": "f11_r1_c8",
           "length_m": 2.99,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_elev_e",
-          "to": "f11_c10",
+          "to": "f11_r1_c10",
           "length_m": 2.84,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_wc_we",
-          "to": "f11_c11",
+          "to": "f11_r1_c11",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_wc_en",
-          "to": "f11_c12",
+          "to": "f11_r1_c12",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_speech_lab",
-          "to": "f11_c1",
+          "to": "f11_r1_c1",
           "length_m": 2.02,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d2_speech_lab",
-          "to": "f11_c1",
+          "to": "f11_r1_c1",
           "length_m": 1.93,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_lit_archive",
-          "to": "f11_c3",
+          "to": "f11_r1_c3",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_student_mgmt",
-          "to": "f11_c4",
+          "to": "f11_r1_c4",
           "length_m": 2.83,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_legal_aid",
-          "to": "f11_c6",
+          "to": "f11_r1_c6",
           "length_m": 2.27,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_office_auto_lab",
-          "to": "f11_c9",
+          "to": "f11_r1_c9",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d2_office_auto_lab",
-          "to": "f11_c8",
+          "to": "f11_r1_c8",
           "length_m": 2.1,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f11_d_lit_office2",
-          "to": "f11_c11",
+          "to": "f11_r1_c11",
           "length_m": 2.19,
           "width_m": 0.9,
           "capacity": 90
@@ -8651,95 +9467,95 @@
       "wall_height_m": 3.0,
       "detail_level": "simplified",
       "simplified": true,
-      "detail_note": "无平面图，按房间清单+4层构造近似，标注简化层",
+      "detail_note": "无平面图，按房间清单 + 4 层构造近似",
       "fire_load_kg": 6640,
       "nodes": [
         {
-          "id": "f12_c0",
+          "id": "f12_r1_c0",
           "x": 3.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f12_c1",
+          "id": "f12_r1_c1",
           "x": 6.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 11
         },
         {
-          "id": "f12_c2",
+          "id": "f12_r1_c2",
           "x": 12.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f12_c3",
+          "id": "f12_r1_c3",
           "x": 18.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f12_c4",
+          "id": "f12_r1_c4",
           "x": 23.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f12_c5",
+          "id": "f12_r1_c5",
           "x": 28.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f12_c6",
+          "id": "f12_r1_c6",
           "x": 31.5,
           "y": 17.0,
           "type": "stair",
           "to_level": 11
         },
         {
-          "id": "f12_c7",
+          "id": "f12_r1_c7",
           "x": 35.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f12_c8",
+          "id": "f12_r1_c8",
           "x": 40.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f12_c9",
+          "id": "f12_r1_c9",
           "x": 45.5,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f12_c10",
+          "id": "f12_r1_c10",
           "x": 48.0,
           "y": 17.0,
           "type": "corridor",
           "to_level": null
         },
         {
-          "id": "f12_c11",
+          "id": "f12_r1_c11",
           "x": 55.0,
           "y": 17.0,
           "type": "stair",
           "to_level": 11
         },
         {
-          "id": "f12_c12",
+          "id": "f12_r1_c12",
           "x": 59.5,
           "y": 17.0,
           "type": "corridor",
@@ -8892,253 +9708,253 @@
       ],
       "edges": [
         {
-          "from": "f12_c0",
-          "to": "f12_c1",
+          "from": "f12_r1_c0",
+          "to": "f12_r1_c1",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c1",
-          "to": "f12_c2",
+          "from": "f12_r1_c1",
+          "to": "f12_r1_c2",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c2",
-          "to": "f12_c3",
+          "from": "f12_r1_c2",
+          "to": "f12_r1_c3",
           "length_m": 6.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c3",
-          "to": "f12_c4",
+          "from": "f12_r1_c3",
+          "to": "f12_r1_c4",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c4",
-          "to": "f12_c5",
+          "from": "f12_r1_c4",
+          "to": "f12_r1_c5",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c5",
-          "to": "f12_c6",
+          "from": "f12_r1_c5",
+          "to": "f12_r1_c6",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c6",
-          "to": "f12_c7",
+          "from": "f12_r1_c6",
+          "to": "f12_r1_c7",
           "length_m": 3.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c7",
-          "to": "f12_c8",
+          "from": "f12_r1_c7",
+          "to": "f12_r1_c8",
           "length_m": 5.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c8",
-          "to": "f12_c9",
+          "from": "f12_r1_c8",
+          "to": "f12_r1_c9",
           "length_m": 5.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c9",
-          "to": "f12_c10",
+          "from": "f12_r1_c9",
+          "to": "f12_r1_c10",
           "length_m": 2.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c10",
-          "to": "f12_c11",
+          "from": "f12_r1_c10",
+          "to": "f12_r1_c11",
           "length_m": 7.0,
           "width_m": 2.4,
           "capacity": 150
         },
         {
-          "from": "f12_c11",
-          "to": "f12_c12",
+          "from": "f12_r1_c11",
+          "to": "f12_r1_c12",
           "length_m": 4.5,
           "width_m": 2.4,
           "capacity": 150
         },
         {
           "from": "f12_d_wc_wn",
-          "to": "f12_c0",
+          "to": "f12_r1_c0",
           "length_m": 1.71,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_wc_ww",
-          "to": "f12_c1",
+          "to": "f12_r1_c1",
           "length_m": 1.8,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_elev_w",
-          "to": "f12_c2",
+          "to": "f12_r1_c2",
           "length_m": 1.73,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_accounting",
-          "to": "f12_c3",
+          "to": "f12_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_marketing",
-          "to": "f12_c4",
+          "to": "f12_r1_c4",
           "length_m": 1.77,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_director1",
-          "to": "f12_c6",
+          "to": "f12_r1_c6",
           "length_m": 1.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_mgmt_office",
-          "to": "f12_c7",
+          "to": "f12_r1_c7",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_deputy",
-          "to": "f12_c9",
+          "to": "f12_r1_c9",
           "length_m": 2.8,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_party",
-          "to": "f12_c10",
+          "to": "f12_r1_c10",
           "length_m": 1.53,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_elev_e",
-          "to": "f12_c10",
+          "to": "f12_r1_c10",
           "length_m": 3.68,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_wc_we",
-          "to": "f12_c11",
+          "to": "f12_r1_c11",
           "length_m": 1.5,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_wc_en",
-          "to": "f12_c12",
+          "to": "f12_r1_c12",
           "length_m": 1.71,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_mgmt_archive",
-          "to": "f12_c0",
+          "to": "f12_r1_c0",
           "length_m": 2.15,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_meeting12",
-          "to": "f12_c2",
+          "to": "f12_r1_c2",
           "length_m": 2.8,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d2_meeting12",
-          "to": "f12_c1",
+          "to": "f12_r1_c1",
           "length_m": 2.51,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_ecommerce",
-          "to": "f12_c2",
+          "to": "f12_r1_c2",
           "length_m": 3.1,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_econ_inst",
-          "to": "f12_c3",
+          "to": "f12_r1_c3",
           "length_m": 2.34,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_youth_league",
-          "to": "f12_c4",
+          "to": "f12_r1_c4",
           "length_m": 2.41,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_mgmt_student",
-          "to": "f12_c6",
+          "to": "f12_r1_c6",
           "length_m": 2.14,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_intl_trade",
-          "to": "f12_c7",
+          "to": "f12_r1_c7",
           "length_m": 1.5,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_biz_mgmt",
-          "to": "f12_c8",
+          "to": "f12_r1_c8",
           "length_m": 1.51,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_mm_lab12",
-          "to": "f12_c9",
+          "to": "f12_r1_c9",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_sino_ca",
-          "to": "f12_c11",
+          "to": "f12_r1_c11",
           "length_m": 2.61,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f12_d_tourism",
-          "to": "f12_c12",
+          "to": "f12_r1_c12",
           "length_m": 2.16,
           "width_m": 0.9,
           "capacity": 90

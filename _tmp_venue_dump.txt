@@ -1,0 +1,219 @@
+size={'w': 62.5, 'h': 34.0} floors=12
+--- 1F 1层 detail=detailed areas=13 nodes=39
+  f1_mgmt        管理室          box(2.0,18.5)-(6.18,31.0) area=None
+  f1_wc_w        西卫生间         box(6.18,18.5)-(8.96,31.0) area=None
+  f1_lt6         第六阶梯教室       box(8.96,18.5)-(24.29,31.0) area=None
+  f1_north_lobby 北门厅          box(24.29,18.5)-(38.21,31.0) area=None
+  f1_lt11        第十一阶梯教室      box(38.21,18.5)-(53.54,31.0) area=None
+  f1_monitor     监控室          box(53.54,18.5)-(57.71,31.0) area=None
+  f1_wc_e        东卫生间         box(57.71,18.5)-(60.5,31.0) area=None
+  f1_hall        报告厅          box(2.0,3.0)-(18.71,15.5) area=None
+  f1_he1         合教一          box(18.71,3.0)-(27.07,15.5) area=None
+  f1_he2         合教二          box(27.07,3.0)-(35.43,15.5) area=None
+  f1_lobby       大厅           box(35.43,3.0)-(49.36,15.5) area=None
+  f1_meeting     会议室          box(49.36,3.0)-(56.32,15.5) area=None
+  f1_guard       保卫处值班室       box(56.32,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f1_c0, stair:f1_c1, corridor:f1_c2, corridor:f1_c3, corridor:f1_c4, corridor:f1_c5, stair:f1_c6, corridor:f1_c7, corridor:f1_c8, corridor:f1_c9, corridor:f1_c10, stair:f1_c11, corridor:f1_c12, door:f1_d_mgmt, door:f1_d_wc_w, door:f1_d_lt6, door:f1_d2_lt6, door:f1_d_north_lobby, door:f1_d2_north_lobby, door:f1_d_lt11, door:f1_d2_lt11, door:f1_d_monitor, door:f1_d_wc_e, door:f1_d_hall, door:f1_d2_hall, door:f1_d_he1, door:f1_d2_he1, door:f1_d_he2, door:f1_d2_he2, door:f1_d_lobby, door:f1_d2_lobby, door:f1_d_meeting, door:f1_d2_meeting, door:f1_d_guard, corridor:f1_north_lobby_node, exit:exit_north, exit:exit_main_south, exit:exit_east, exit:exit_south
+--- 2F 2层 detail=detailed areas=13 nodes=34
+  f2_wc_wn       男卫生间(西)      box(2.0,18.5)-(4.79,31.0) area=None
+  f2_wc_ww       女卫生间(西)      box(4.79,18.5)-(7.57,31.0) area=None
+  f2_elev_w      电梯(西)        box(7.57,18.5)-(10.36,31.0) area=None
+  f2_lt8         第八阶梯教室       box(10.36,18.5)-(25.68,31.0) area=None
+  f2_lounge      休息廊          box(25.68,18.5)-(36.82,31.0) area=None
+  f2_lt9         第九阶梯教室       box(36.82,18.5)-(52.14,31.0) area=None
+  f2_elev_e      电梯(东)        box(52.14,18.5)-(54.93,31.0) area=None
+  f2_wc_we       女卫生间(东)      box(54.93,18.5)-(57.71,31.0) area=None
+  f2_wc_en       男卫生间(东)      box(57.71,18.5)-(60.5,31.0) area=None
+  f2_mm_center   现代管理实验中心     box(2.0,3.0)-(18.25,15.5) area=None
+  f2_mm_room     现代管理实验中心机房   box(18.25,3.0)-(28.0,15.5) area=None
+  f2_biz_office  管理系工商管理教研室   box(28.0,3.0)-(39.38,15.5) area=None
+  f2_erp         ERP实验室       box(39.38,3.0)-(55.62,15.5) area=None
+  nodes: corridor:f2_c0, stair:f2_c1, corridor:f2_c2, corridor:f2_c3, corridor:f2_c4, corridor:f2_c5, stair:f2_c6, corridor:f2_c7, corridor:f2_c8, corridor:f2_c9, corridor:f2_c10, stair:f2_c11, corridor:f2_c12, door:f2_d_wc_wn, door:f2_d_wc_ww, door:f2_d_elev_w, door:f2_d_lt8, door:f2_d2_lt8, door:f2_d_lounge, door:f2_d2_lounge, door:f2_d_lt9, door:f2_d2_lt9, door:f2_d_elev_e, door:f2_d_wc_we, door:f2_d_wc_en, door:f2_d_mm_center, door:f2_d2_mm_center, door:f2_d_mm_room, door:f2_d2_mm_room, door:f2_d_biz_office, door:f2_d2_biz_office, door:f2_d_erp, door:f2_d2_erp, door:f2_d_void_porch
+--- 3F 3层 detail=detailed areas=17 nodes=35
+  f3_wc_wn       男卫生间(西)      box(2.0,18.5)-(5.55,31.0) area=None
+  f3_wc_ww       女卫生间(西)      box(5.55,18.5)-(9.09,31.0) area=None
+  f3_elev_w      电梯(西)        box(9.09,18.5)-(12.64,31.0) area=None
+  f3_r20308      20308        box(12.64,18.5)-(26.82,31.0) area=None
+  f3_law_office  文法系法学教研室     box(26.82,18.5)-(37.45,31.0) area=None
+  f3_r20307      20307        box(37.45,18.5)-(49.86,31.0) area=None
+  f3_elev_e      电梯(东)        box(49.86,18.5)-(53.41,31.0) area=None
+  f3_wc_we       女卫生间(东)      box(53.41,18.5)-(56.95,31.0) area=None
+  f3_wc_en       男卫生间(东)      box(56.95,18.5)-(60.5,31.0) area=None
+  f3_he6         合六           box(2.0,3.0)-(8.36,15.5) area=None
+  f3_he5         合五           box(8.36,3.0)-(15.99,15.5) area=None
+  f3_media       多媒体管理室       box(15.99,3.0)-(19.8,15.5) area=None
+  f3_archive_lab 文法系文秘档案实验室   box(19.8,3.0)-(29.98,15.5) area=None
+  f3_r20305      20305        box(29.98,3.0)-(37.61,15.5) area=None
+  f3_lounge      休息廊          box(37.61,3.0)-(47.78,15.5) area=None
+  f3_r20302      20302        box(47.78,3.0)-(54.14,15.5) area=None
+  f3_r20301      20301        box(54.14,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f3_c0, stair:f3_c1, corridor:f3_c2, corridor:f3_c3, corridor:f3_c4, corridor:f3_c5, stair:f3_c6, corridor:f3_c7, corridor:f3_c8, corridor:f3_c9, corridor:f3_c10, stair:f3_c11, corridor:f3_c12, door:f3_d_wc_wn, door:f3_d_wc_ww, door:f3_d_elev_w, door:f3_d_r20308, door:f3_d2_r20308, door:f3_d_law_office, door:f3_d2_law_office, door:f3_d_r20307, door:f3_d2_r20307, door:f3_d_elev_e, door:f3_d_wc_we, door:f3_d_wc_en, door:f3_d_he6, door:f3_d_he5, door:f3_d_media, door:f3_d_archive_lab, door:f3_d2_archive_lab, door:f3_d_r20305, door:f3_d_lounge, door:f3_d2_lounge, door:f3_d_r20302, door:f3_d_r20301
+--- 4F 4层 detail=detailed areas=16 nodes=38
+  f4_wc_wn       男卫生间(西)      box(2.0,18.5)-(5.25,31.0) area=None
+  f4_wc_ww       女卫生间(西)      box(5.25,18.5)-(8.5,31.0) area=None
+  f4_elev_w      电梯(西)        box(8.5,18.5)-(11.75,31.0) area=None
+  f4_r20408      20408        box(11.75,18.5)-(23.12,31.0) area=None
+  f4_teachers    教师休息室        box(23.12,18.5)-(29.62,31.0) area=None
+  f4_ideology    文法系思想政治理论课教研室 box(29.62,18.5)-(39.38,31.0) area=None
+  f4_r20407      20407        box(39.38,18.5)-(50.75,31.0) area=None
+  f4_elev_e      电梯(东)        box(50.75,18.5)-(54.0,31.0) area=None
+  f4_wc_we       女卫生间(东)      box(54.0,18.5)-(57.25,31.0) area=None
+  f4_wc_en       男卫生间(东)      box(57.25,18.5)-(60.5,31.0) area=None
+  f4_r20406      20406        box(2.0,3.0)-(11.75,15.5) area=None
+  f4_r20405      20405        box(11.75,3.0)-(21.5,15.5) area=None
+  f4_r20404      20404        box(21.5,3.0)-(31.25,15.5) area=None
+  f4_r20403      20403        box(31.25,3.0)-(41.0,15.5) area=None
+  f4_r20402      20402        box(41.0,3.0)-(50.75,15.5) area=None
+  f4_r20401      20401        box(50.75,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f4_c0, stair:f4_c1, corridor:f4_c2, corridor:f4_c3, corridor:f4_c4, corridor:f4_c5, stair:f4_c6, corridor:f4_c7, corridor:f4_c8, corridor:f4_c9, corridor:f4_c10, stair:f4_c11, corridor:f4_c12, door:f4_d_wc_wn, door:f4_d_wc_ww, door:f4_d_elev_w, door:f4_d_r20408, door:f4_d2_r20408, door:f4_d_teachers, door:f4_d_ideology, door:f4_d2_ideology, door:f4_d_r20407, door:f4_d2_r20407, door:f4_d_elev_e, door:f4_d_wc_we, door:f4_d_wc_en, door:f4_d_r20406, door:f4_d2_r20406, door:f4_d_r20405, door:f4_d2_r20405, door:f4_d_r20404, door:f4_d2_r20404, door:f4_d_r20403, door:f4_d2_r20403, door:f4_d_r20402, door:f4_d2_r20402, door:f4_d_r20401, door:f4_d2_r20401
+--- 5F 5层 detail=same_as_4f areas=16 nodes=38
+  f5_wc_wn       男卫生间(西)      box(2.0,18.5)-(5.25,31.0) area=None
+  f5_wc_ww       女卫生间(西)      box(5.25,18.5)-(8.5,31.0) area=None
+  f5_elev_w      电梯(西)        box(8.5,18.5)-(11.75,31.0) area=None
+  f5_r20408      20408        box(11.75,18.5)-(23.12,31.0) area=None
+  f5_teachers    教师休息室        box(23.12,18.5)-(29.62,31.0) area=None
+  f5_ideology    文法系思想政治理论课教研室 box(29.62,18.5)-(39.38,31.0) area=None
+  f5_r20407      20407        box(39.38,18.5)-(50.75,31.0) area=None
+  f5_elev_e      电梯(东)        box(50.75,18.5)-(54.0,31.0) area=None
+  f5_wc_we       女卫生间(东)      box(54.0,18.5)-(57.25,31.0) area=None
+  f5_wc_en       男卫生间(东)      box(57.25,18.5)-(60.5,31.0) area=None
+  f5_r20406      20406        box(2.0,3.0)-(11.75,15.5) area=None
+  f5_r20405      20405        box(11.75,3.0)-(21.5,15.5) area=None
+  f5_r20404      20404        box(21.5,3.0)-(31.25,15.5) area=None
+  f5_r20403      20403        box(31.25,3.0)-(41.0,15.5) area=None
+  f5_r20402      20402        box(41.0,3.0)-(50.75,15.5) area=None
+  f5_r20401      20401        box(50.75,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f5_c0, stair:f5_c1, corridor:f5_c2, corridor:f5_c3, corridor:f5_c4, corridor:f5_c5, stair:f5_c6, corridor:f5_c7, corridor:f5_c8, corridor:f5_c9, corridor:f5_c10, stair:f5_c11, corridor:f5_c12, door:f5_d_wc_wn, door:f5_d_wc_ww, door:f5_d_elev_w, door:f5_d_r20408, door:f5_d2_r20408, door:f5_d_teachers, door:f5_d_ideology, door:f5_d2_ideology, door:f5_d_r20407, door:f5_d2_r20407, door:f5_d_elev_e, door:f5_d_wc_we, door:f5_d_wc_en, door:f5_d_r20406, door:f5_d2_r20406, door:f5_d_r20405, door:f5_d2_r20405, door:f5_d_r20404, door:f5_d2_r20404, door:f5_d_r20403, door:f5_d2_r20403, door:f5_d_r20402, door:f5_d2_r20402, door:f5_d_r20401, door:f5_d2_r20401
+--- 6F 6层 detail=same_as_4f areas=16 nodes=38
+  f6_wc_wn       男卫生间(西)      box(2.0,18.5)-(5.25,31.0) area=None
+  f6_wc_ww       女卫生间(西)      box(5.25,18.5)-(8.5,31.0) area=None
+  f6_elev_w      电梯(西)        box(8.5,18.5)-(11.75,31.0) area=None
+  f6_r20408      20408        box(11.75,18.5)-(23.12,31.0) area=None
+  f6_teachers    教师休息室        box(23.12,18.5)-(29.62,31.0) area=None
+  f6_ideology    文法系思想政治理论课教研室 box(29.62,18.5)-(39.38,31.0) area=None
+  f6_r20407      20407        box(39.38,18.5)-(50.75,31.0) area=None
+  f6_elev_e      电梯(东)        box(50.75,18.5)-(54.0,31.0) area=None
+  f6_wc_we       女卫生间(东)      box(54.0,18.5)-(57.25,31.0) area=None
+  f6_wc_en       男卫生间(东)      box(57.25,18.5)-(60.5,31.0) area=None
+  f6_r20406      20406        box(2.0,3.0)-(11.75,15.5) area=None
+  f6_r20405      20405        box(11.75,3.0)-(21.5,15.5) area=None
+  f6_r20404      20404        box(21.5,3.0)-(31.25,15.5) area=None
+  f6_r20403      20403        box(31.25,3.0)-(41.0,15.5) area=None
+  f6_r20402      20402        box(41.0,3.0)-(50.75,15.5) area=None
+  f6_r20401      20401        box(50.75,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f6_c0, stair:f6_c1, corridor:f6_c2, corridor:f6_c3, corridor:f6_c4, corridor:f6_c5, stair:f6_c6, corridor:f6_c7, corridor:f6_c8, corridor:f6_c9, corridor:f6_c10, stair:f6_c11, corridor:f6_c12, door:f6_d_wc_wn, door:f6_d_wc_ww, door:f6_d_elev_w, door:f6_d_r20408, door:f6_d2_r20408, door:f6_d_teachers, door:f6_d_ideology, door:f6_d2_ideology, door:f6_d_r20407, door:f6_d2_r20407, door:f6_d_elev_e, door:f6_d_wc_we, door:f6_d_wc_en, door:f6_d_r20406, door:f6_d2_r20406, door:f6_d_r20405, door:f6_d2_r20405, door:f6_d_r20404, door:f6_d2_r20404, door:f6_d_r20403, door:f6_d2_r20403, door:f6_d_r20402, door:f6_d2_r20402, door:f6_d_r20401, door:f6_d2_r20401
+--- 7F 7层 detail=same_as_4f areas=16 nodes=38
+  f7_wc_wn       男卫生间(西)      box(2.0,18.5)-(5.25,31.0) area=None
+  f7_wc_ww       女卫生间(西)      box(5.25,18.5)-(8.5,31.0) area=None
+  f7_elev_w      电梯(西)        box(8.5,18.5)-(11.75,31.0) area=None
+  f7_r20408      20408        box(11.75,18.5)-(23.12,31.0) area=None
+  f7_teachers    教师休息室        box(23.12,18.5)-(29.62,31.0) area=None
+  f7_ideology    文法系思想政治理论课教研室 box(29.62,18.5)-(39.38,31.0) area=None
+  f7_r20407      20407        box(39.38,18.5)-(50.75,31.0) area=None
+  f7_elev_e      电梯(东)        box(50.75,18.5)-(54.0,31.0) area=None
+  f7_wc_we       女卫生间(东)      box(54.0,18.5)-(57.25,31.0) area=None
+  f7_wc_en       男卫生间(东)      box(57.25,18.5)-(60.5,31.0) area=None
+  f7_r20406      20406        box(2.0,3.0)-(11.75,15.5) area=None
+  f7_r20405      20405        box(11.75,3.0)-(21.5,15.5) area=None
+  f7_r20404      20404        box(21.5,3.0)-(31.25,15.5) area=None
+  f7_r20403      20403        box(31.25,3.0)-(41.0,15.5) area=None
+  f7_r20402      20402        box(41.0,3.0)-(50.75,15.5) area=None
+  f7_r20401      20401        box(50.75,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f7_c0, stair:f7_c1, corridor:f7_c2, corridor:f7_c3, corridor:f7_c4, corridor:f7_c5, stair:f7_c6, corridor:f7_c7, corridor:f7_c8, corridor:f7_c9, corridor:f7_c10, stair:f7_c11, corridor:f7_c12, door:f7_d_wc_wn, door:f7_d_wc_ww, door:f7_d_elev_w, door:f7_d_r20408, door:f7_d2_r20408, door:f7_d_teachers, door:f7_d_ideology, door:f7_d2_ideology, door:f7_d_r20407, door:f7_d2_r20407, door:f7_d_elev_e, door:f7_d_wc_we, door:f7_d_wc_en, door:f7_d_r20406, door:f7_d2_r20406, door:f7_d_r20405, door:f7_d2_r20405, door:f7_d_r20404, door:f7_d2_r20404, door:f7_d_r20403, door:f7_d2_r20403, door:f7_d_r20402, door:f7_d2_r20402, door:f7_d_r20401, door:f7_d2_r20401
+--- 8F 8层 detail=same_as_4f areas=16 nodes=38
+  f8_wc_wn       男卫生间(西)      box(2.0,18.5)-(5.25,31.0) area=None
+  f8_wc_ww       女卫生间(西)      box(5.25,18.5)-(8.5,31.0) area=None
+  f8_elev_w      电梯(西)        box(8.5,18.5)-(11.75,31.0) area=None
+  f8_r20408      20408        box(11.75,18.5)-(23.12,31.0) area=None
+  f8_teachers    教师休息室        box(23.12,18.5)-(29.62,31.0) area=None
+  f8_ideology    文法系思想政治理论课教研室 box(29.62,18.5)-(39.38,31.0) area=None
+  f8_r20407      20407        box(39.38,18.5)-(50.75,31.0) area=None
+  f8_elev_e      电梯(东)        box(50.75,18.5)-(54.0,31.0) area=None
+  f8_wc_we       女卫生间(东)      box(54.0,18.5)-(57.25,31.0) area=None
+  f8_wc_en       男卫生间(东)      box(57.25,18.5)-(60.5,31.0) area=None
+  f8_r20406      20406        box(2.0,3.0)-(11.75,15.5) area=None
+  f8_r20405      20405        box(11.75,3.0)-(21.5,15.5) area=None
+  f8_r20404      20404        box(21.5,3.0)-(31.25,15.5) area=None
+  f8_r20403      20403        box(31.25,3.0)-(41.0,15.5) area=None
+  f8_r20402      20402        box(41.0,3.0)-(50.75,15.5) area=None
+  f8_r20401      20401        box(50.75,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f8_c0, stair:f8_c1, corridor:f8_c2, corridor:f8_c3, corridor:f8_c4, corridor:f8_c5, stair:f8_c6, corridor:f8_c7, corridor:f8_c8, corridor:f8_c9, corridor:f8_c10, stair:f8_c11, corridor:f8_c12, door:f8_d_wc_wn, door:f8_d_wc_ww, door:f8_d_elev_w, door:f8_d_r20408, door:f8_d2_r20408, door:f8_d_teachers, door:f8_d_ideology, door:f8_d2_ideology, door:f8_d_r20407, door:f8_d2_r20407, door:f8_d_elev_e, door:f8_d_wc_we, door:f8_d_wc_en, door:f8_d_r20406, door:f8_d2_r20406, door:f8_d_r20405, door:f8_d2_r20405, door:f8_d_r20404, door:f8_d2_r20404, door:f8_d_r20403, door:f8_d2_r20403, door:f8_d_r20402, door:f8_d2_r20402, door:f8_d_r20401, door:f8_d2_r20401
+--- 9F 9层 detail=same_as_4f areas=16 nodes=38
+  f9_wc_wn       男卫生间(西)      box(2.0,18.5)-(5.25,31.0) area=None
+  f9_wc_ww       女卫生间(西)      box(5.25,18.5)-(8.5,31.0) area=None
+  f9_elev_w      电梯(西)        box(8.5,18.5)-(11.75,31.0) area=None
+  f9_r20408      20408        box(11.75,18.5)-(23.12,31.0) area=None
+  f9_teachers    教师休息室        box(23.12,18.5)-(29.62,31.0) area=None
+  f9_ideology    文法系思想政治理论课教研室 box(29.62,18.5)-(39.38,31.0) area=None
+  f9_r20407      20407        box(39.38,18.5)-(50.75,31.0) area=None
+  f9_elev_e      电梯(东)        box(50.75,18.5)-(54.0,31.0) area=None
+  f9_wc_we       女卫生间(东)      box(54.0,18.5)-(57.25,31.0) area=None
+  f9_wc_en       男卫生间(东)      box(57.25,18.5)-(60.5,31.0) area=None
+  f9_r20406      20406        box(2.0,3.0)-(11.75,15.5) area=None
+  f9_r20405      20405        box(11.75,3.0)-(21.5,15.5) area=None
+  f9_r20404      20404        box(21.5,3.0)-(31.25,15.5) area=None
+  f9_r20403      20403        box(31.25,3.0)-(41.0,15.5) area=None
+  f9_r20402      20402        box(41.0,3.0)-(50.75,15.5) area=None
+  f9_r20401      20401        box(50.75,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f9_c0, stair:f9_c1, corridor:f9_c2, corridor:f9_c3, corridor:f9_c4, corridor:f9_c5, stair:f9_c6, corridor:f9_c7, corridor:f9_c8, corridor:f9_c9, corridor:f9_c10, stair:f9_c11, corridor:f9_c12, door:f9_d_wc_wn, door:f9_d_wc_ww, door:f9_d_elev_w, door:f9_d_r20408, door:f9_d2_r20408, door:f9_d_teachers, door:f9_d_ideology, door:f9_d2_ideology, door:f9_d_r20407, door:f9_d2_r20407, door:f9_d_elev_e, door:f9_d_wc_we, door:f9_d_wc_en, door:f9_d_r20406, door:f9_d2_r20406, door:f9_d_r20405, door:f9_d2_r20405, door:f9_d_r20404, door:f9_d2_r20404, door:f9_d_r20403, door:f9_d2_r20403, door:f9_d_r20402, door:f9_d2_r20402, door:f9_d_r20401, door:f9_d2_r20401
+--- 10F 10层 detail=same_as_4f areas=16 nodes=38
+  f10_wc_wn      男卫生间(西)      box(2.0,18.5)-(5.25,31.0) area=None
+  f10_wc_ww      女卫生间(西)      box(5.25,18.5)-(8.5,31.0) area=None
+  f10_elev_w     电梯(西)        box(8.5,18.5)-(11.75,31.0) area=None
+  f10_r20408     20408        box(11.75,18.5)-(23.12,31.0) area=None
+  f10_teachers   教师休息室        box(23.12,18.5)-(29.62,31.0) area=None
+  f10_ideology   文法系思想政治理论课教研室 box(29.62,18.5)-(39.38,31.0) area=None
+  f10_r20407     20407        box(39.38,18.5)-(50.75,31.0) area=None
+  f10_elev_e     电梯(东)        box(50.75,18.5)-(54.0,31.0) area=None
+  f10_wc_we      女卫生间(东)      box(54.0,18.5)-(57.25,31.0) area=None
+  f10_wc_en      男卫生间(东)      box(57.25,18.5)-(60.5,31.0) area=None
+  f10_r20406     20406        box(2.0,3.0)-(11.75,15.5) area=None
+  f10_r20405     20405        box(11.75,3.0)-(21.5,15.5) area=None
+  f10_r20404     20404        box(21.5,3.0)-(31.25,15.5) area=None
+  f10_r20403     20403        box(31.25,3.0)-(41.0,15.5) area=None
+  f10_r20402     20402        box(41.0,3.0)-(50.75,15.5) area=None
+  f10_r20401     20401        box(50.75,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f10_c0, stair:f10_c1, corridor:f10_c2, corridor:f10_c3, corridor:f10_c4, corridor:f10_c5, stair:f10_c6, corridor:f10_c7, corridor:f10_c8, corridor:f10_c9, corridor:f10_c10, stair:f10_c11, corridor:f10_c12, door:f10_d_wc_wn, door:f10_d_wc_ww, door:f10_d_elev_w, door:f10_d_r20408, door:f10_d2_r20408, door:f10_d_teachers, door:f10_d_ideology, door:f10_d2_ideology, door:f10_d_r20407, door:f10_d2_r20407, door:f10_d_elev_e, door:f10_d_wc_we, door:f10_d_wc_en, door:f10_d_r20406, door:f10_d2_r20406, door:f10_d_r20405, door:f10_d2_r20405, door:f10_d_r20404, door:f10_d2_r20404, door:f10_d_r20403, door:f10_d2_r20403, door:f10_d_r20402, door:f10_d2_r20402, door:f10_d_r20401, door:f10_d2_r20401
+--- 11F 11层 detail=simplified areas=16 nodes=34
+  f11_wc_wn      男卫生间(西)      box(2.0,18.5)-(6.03,31.0) area=None
+  f11_wc_ww      女卫生间(西)      box(6.03,18.5)-(10.07,31.0) area=None
+  f11_elev_w     电梯(西)        box(10.07,18.5)-(14.1,31.0) area=None
+  f11_r1105      1105         box(14.1,18.5)-(26.21,31.0) area=None
+  f11_director   主任室          box(26.21,18.5)-(32.26,31.0) area=None
+  f11_lit_meeting 文法系会议室       box(32.26,18.5)-(40.33,31.0) area=None
+  f11_lit_office 文法系办公室       box(40.33,18.5)-(48.4,31.0) area=None
+  f11_elev_e     电梯(东)        box(48.4,18.5)-(52.43,31.0) area=None
+  f11_wc_we      女卫生间(东)      box(52.43,18.5)-(56.47,31.0) area=None
+  f11_wc_en      男卫生间(东)      box(56.47,18.5)-(60.5,31.0) area=None
+  f11_speech_lab 语音实验室        box(2.0,3.0)-(13.7,15.5) area=None
+  f11_lit_archive 文法系资料室       box(13.7,3.0)-(21.5,15.5) area=None
+  f11_student_mgmt 学生管理科        box(21.5,3.0)-(29.3,15.5) area=None
+  f11_legal_aid  法律援助中心       box(29.3,3.0)-(37.1,15.5) area=None
+  f11_office_auto_lab 办公自动化实验室     box(37.1,3.0)-(52.7,15.5) area=None
+  f11_lit_office2 文法系办公室(东)    box(52.7,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f11_c0, stair:f11_c1, corridor:f11_c2, corridor:f11_c3, corridor:f11_c4, corridor:f11_c5, stair:f11_c6, corridor:f11_c7, corridor:f11_c8, corridor:f11_c9, corridor:f11_c10, stair:f11_c11, corridor:f11_c12, door:f11_d_wc_wn, door:f11_d_wc_ww, door:f11_d_elev_w, door:f11_d_r1105, door:f11_d2_r1105, door:f11_d_director, door:f11_d_lit_meeting, door:f11_d2_lit_meeting, door:f11_d_lit_office, door:f11_d2_lit_office, door:f11_d_elev_e, door:f11_d_wc_we, door:f11_d_wc_en, door:f11_d_speech_lab, door:f11_d2_speech_lab, door:f11_d_lit_archive, door:f11_d_student_mgmt, door:f11_d_legal_aid, door:f11_d_office_auto_lab, door:f11_d2_office_auto_lab, door:f11_d_lit_office2
+--- 12F 12层 detail=simplified areas=23 nodes=37
+  f12_wc_wn      男卫生间(西)      box(2.0,18.5)-(5.66,31.0) area=None
+  f12_wc_ww      女卫生间(西)      box(5.66,18.5)-(9.31,31.0) area=None
+  f12_elev_w     电梯(西)        box(9.31,18.5)-(12.97,31.0) area=None
+  f12_accounting 会计教研室        box(12.97,18.5)-(20.28,31.0) area=None
+  f12_marketing  市场营销教研室      box(20.28,18.5)-(27.59,31.0) area=None
+  f12_director1  主任室          box(27.59,18.5)-(33.08,31.0) area=None
+  f12_mgmt_office 管理系办公室       box(33.08,18.5)-(40.39,31.0) area=None
+  f12_deputy     副主任室         box(40.39,18.5)-(45.88,31.0) area=None
+  f12_party      党总支书记室       box(45.88,18.5)-(49.53,31.0) area=None
+  f12_elev_e     电梯(东)        box(49.53,18.5)-(53.19,31.0) area=None
+  f12_wc_we      女卫生间(东)      box(53.19,18.5)-(56.84,31.0) area=None
+  f12_wc_en      男卫生间(东)      box(56.84,18.5)-(60.5,31.0) area=None
+  f12_mgmt_archive 管理系资料室       box(2.0,3.0)-(7.09,15.5) area=None
+  f12_meeting12  会议室          box(7.09,3.0)-(12.17,15.5) area=None
+  f12_ecommerce  电子商务教研室      box(12.17,3.0)-(17.26,15.5) area=None
+  f12_econ_inst  经济管理研究所      box(17.26,3.0)-(22.35,15.5) area=None
+  f12_youth_league 管理系团总支       box(22.35,3.0)-(27.43,15.5) area=None
+  f12_mgmt_student 管理系学生管理科     box(27.43,3.0)-(32.52,15.5) area=None
+  f12_intl_trade 国际经济与贸易教研室   box(32.52,3.0)-(37.61,15.5) area=None
+  f12_biz_mgmt   工商管理教研室      box(37.61,3.0)-(42.7,15.5) area=None
+  f12_mm_lab12   现代管理实验中心     box(42.7,3.0)-(50.33,15.5) area=None
+  f12_sino_ca    商务(中加)教学调度室  box(50.33,3.0)-(55.41,15.5) area=None
+  f12_tourism    旅游专业办公室      box(55.41,3.0)-(60.5,15.5) area=None
+  nodes: corridor:f12_c0, stair:f12_c1, corridor:f12_c2, corridor:f12_c3, corridor:f12_c4, corridor:f12_c5, stair:f12_c6, corridor:f12_c7, corridor:f12_c8, corridor:f12_c9, corridor:f12_c10, stair:f12_c11, corridor:f12_c12, door:f12_d_wc_wn, door:f12_d_wc_ww, door:f12_d_elev_w, door:f12_d_accounting, door:f12_d_marketing, door:f12_d_director1, door:f12_d_mgmt_office, door:f12_d_deputy, door:f12_d_party, door:f12_d_elev_e, door:f12_d_wc_we, door:f12_d_wc_en, door:f12_d_mgmt_archive, door:f12_d_meeting12, door:f12_d2_meeting12, door:f12_d_ecommerce, door:f12_d_econ_inst, door:f12_d_youth_league, door:f12_d_mgmt_student, door:f12_d_intl_trade, door:f12_d_biz_mgmt, door:f12_d_mm_lab12, door:f12_d_sino_ca, door:f12_d_tourism

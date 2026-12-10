@@ -38,6 +38,10 @@ LLM（可选）：在 `backend/.env` 填 `API_BASE/API_KEY/MODEL_NAME` 并把 `N
 3D 场景唯一数据源为 `floorplans/` 下每层平面图（1F.png / 2F.png …，支持 jpg/png/pdf）。
 当前已按团队提供的《致远楼全楼层信息汇总》与 1F–4F 疏散示意图完成建模：**仅 1–4 层为详细建模，5–10 层沿用 4 层布置，11–12 层为简化占位**（UI 以 `*` 标注简化层）。仓库不提交真实平面图（隐私合规），仅提交派生的 `venue_school.json`。
 
+1–4 层已逐图复核（OCR + 视觉核读“上/中/下带 + 西→东”顺序）：1F/2F/3F 为三条房间带（北排 / 中排 / 南排）+ 两条走廊，4F 为两条房间带；1F 北排为“第六阶梯教室 | 北门 | 第七阶梯教室”，3F 南排为“合四 | 合三 | 多媒体管理室”。房间宽深为按权重分配的拓扑近似（图纸无尺寸），不是施工图复刻，详见 `docs/decisions.md §8`、`docs/floorplan_extraction.md §7`。
+
+前端提供两种疏散可视化：3D（整栋分层展开 / 单层聚焦，路线用管道、粗细=人数，出口柱颜色=利用率）与 2D 平面（虚线路线、房间底色、火点定位）。
+
 ## 测试
 ```bash
 cd backend
@@ -47,4 +51,4 @@ cd backend
 接口联调：启动后访问 `http://127.0.0.1:8000/docs`，事件链路见 `docs/events_pipeline.md`。
 
 ## 状态
-Day5 完成：前端事件链路 UI（场景 A/B 触发、AgentTrace 实时轨迹、高风险确认弹窗三方案对比、广播文案+语音播报、决策解释、历史参照、SMH 状态灯），后端改为单端口托管前端；本地 DeepSeek 兼容网关已接通（`deepseek-v4.1-flash-1017`）。下一步：3D 路线/出口利用率可视化、openjiuwen 真接入（ReActAgent/WorkflowAgent/JiuwenMemory）、`/api/drills`、Docker 镜像与文档（详见 docs/decisions.md §7）。
+Day5 完成：前端事件链路 UI（场景 A/B 触发、AgentTrace 实时轨迹、高风险确认弹窗三方案对比、广播文案+语音播报、决策解释、历史参照、SMH 状态灯）+ 3D/2D 疏散可视化（路线、出口利用率热力、火点），后端单端口托管前端；本地 DeepSeek 兼容网关已接通（`deepseek-v4.1-flash-1017`）。1–4F 几何已按图复核重构（`docs/decisions.md §8`）。下一步：openjiuwen 真接入（ReActAgent/WorkflowAgent/JiuwenMemory）、`/api/drills`、Docker 镜像与必交文档。
