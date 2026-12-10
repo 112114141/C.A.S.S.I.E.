@@ -102,3 +102,168 @@ export async function computeThreat(req: {
   if (!r.ok) throw new Error(`threat ${r.status}`)
   return r.json()
 }
+
+// ---------- Day4/5 事件链路 ----------
+
+export interface TraceStep {
+  step: number
+  agent: string
+  action: string
+  tool?: string | null
+  thought?: string
+  observation?: any
+  ts: string
+  component?: string
+  state?: string
+}
+
+export interface PlanRoute {
+  area_id: string
+  exit_id: string
+  path: string[]
+  time_min: number
+  cost?: number
+  people: number
+}
+
+export interface PlanResult {
+  routes: PlanRoute[]
+  exit_utilization: Record<string, number>
+  est_total_time_min: number
+  max_utilization: number
+  assigned_people?: Record<string, number>
+}
+
+export interface EventRisk {
+  level: 'low' | 'medium' | 'high' | string
+  score: number
+  confidence_pct: number
+  nearest_exit_m?: number
+  rules: string[]
+}
+
+export interface EventDetail {
+  event_id: string
+  state: string
+  created_at: string
+  input: {
+    venue_id?: string
+    type?: string
+    floor?: number
+    location?: { x: number; y: number }
+    severity?: number
+    crowd_scale?: number
+    development_speed?: number
+    floors?: number[]
+    hazard_room?: string
+  }
+  steps?: number
+  threat?: { radius: number; affected: number; exposed: number }
+  plans?: { main: PlanResult; alt1: PlanResult; alt2: PlanResult; initial_max_utilization: number }
+  risk?: EventRisk
+  broadcast?: { text: string; channels: string[]; ts: string }
+  decision?: { explain: string; plan_id: string }
+  audit?: { ts: string; action: string; operator: string; plan_id?: string; reason?: string }[]
+}
+
+export interface Example {
+  name: string
+  floor: number
+  type: string
+  location: { x: number; y: number }
+  severity: number
+  crowd_scale: number
+  development_speed: number
+  floors: number[]
+}
+
+export interface SmhStatus {
+  state: 'standby' | 'awake' | 'emergency' | 'recovering' | string
+  since: string
+  active_events: number
+  awaiting_confirm: number
+}
+
+export async function getExamples(): Promise<{ low_risk: Example; high_risk: Example }> {
+  const r = await fetch(`${BASE}/api/demo/examples`)
+  if (!r.ok) throw new Error(`examples ${r.status}`)
+  return r.json()
+}
+
+export async function createEvent(ex: Example, venueId = 'venue_school'):
+  Promise<{ event_id: string; state: string; sse: string }> {
+  const body = {
+    venue_id: venueId, type: ex.type, floor: ex.floor,
+    x: ex.location.x, y: ex.location.y,
+    severity: ex.severity, crowd_scale: ex.crowd_scale,
+    development_speed: ex.development_speed, floors: ex.floors,
+  }
+  const r = await fetch(`${BASE}/api/events`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!r.ok) throw new Error(`createEvent ${r.status}`)
+  return r.json()
+}
+
+export async function getEvent(id: string): Promise<EventDetail> {
+  const r = await fetch(`${BASE}/api/events/${id}`)
+  if (!r.ok) throw new Error(`event ${r.status}`)
+  return r.json()
+}
+
+export async function confirmEvent(id: string, req: {
+  action: 'approve' | 'choose_alt' | 'reject'
+  operator: string
+  plan_id?: string
+  reason?: string
+}): Promise<{ accepted: boolean; action: string; operator: string }> {
+  const r = await fetch(`${BASE}/api/events/${id}/confirm`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(req),
+  })
+  if (!r.ok) {
+    const detail = await r.text()
+    throw new Error(`confirm ${r.status}: ${detail}`)
+  }
+  return r.json()
+}
+
+export async function getStatus(): Promise<SmhStatus> {
+  const r = await fetch(`${BASE}/api/status`)
+  if (!r.ok) throw new Error(`status ${r.status}`)
+  return r.json()
+}
+
+export async function getHistory(limit = 5): Promise<any[]> {
+  const r = await fetch(`${BASE}/api/history?limit=${limit}`)
+  if (!r.ok) throw new Error(`history ${r.status}`)
+  return r.json()
+}
+
+/** 打开 SSE；返回关闭函数。done 事件会带上终态 state。 */
+export function openEventStream(
+  id: string,
+  onStep: (s: TraceStep) => void,
+  onDone: (finalState: string) => void,
+  onError?: (e: any) => void,
+): () => void {
+  const es = new EventSource(`${BASE}/api/events/${id}/stream`)
+  es.onmessage = (ev) => {
+    try {
+      const data = JSON.parse(ev.data) as TraceStep
+      if (data.action === 'done') {
+        es.close()
+        onDone(data.state || 'done')
+      } else {
+        onStep(data)
+      }
+    } catch (e) {
+      onError?.(e)
+    }
+  }
+  es.onerror = (e) => onError?.(e)
+  return () => es.close()
+}

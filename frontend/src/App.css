@@ -27,3 +27,73 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; ba
 .floor-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
 .btn { width: 100%; background: #1d4ed8; color: #fff; border: 0; border-radius: 8px; padding: 8px 10px; font-size: 13px; cursor: pointer; margin-bottom: 10px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ===== Day5：事件链路 UI ===== */
+.main { grid-template-columns: 1fr 400px; }
+.left { display: grid; grid-template-rows: 1fr 300px; min-height: 0; }
+.scenes { display: grid; gap: 8px; margin-bottom: 10px; }
+.btn-a { background: #0f766e; }
+.btn-b { background: #b91c1c; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.muted { color: #8aa4c8; }
+.small { font-size: 12px; }
+.kv { margin-top: 6px; font-size: 13px; }
+.lvl.low { color: #34d399; }
+.lvl.medium { color: #fbbf24; }
+.lvl.high { color: #fb7185; }
+.ok { color: #34d399; }
+.warn { color: #fb7185; font-weight: 600; }
+
+.badge.awake { background: #7c2d12; color: #fdba74; }
+.badge.emergency { background: #7f1d1d; color: #fecaca; animation: pulse 1.2s infinite; }
+.badge.recovering { background: #1e3a8a; color: #bfdbfe; }
+@keyframes pulse { 50% { opacity: .55; } }
+
+/* 轨迹 */
+.trace-wrap { border-top: 1px solid #1f3350; background: #0c1526; display: grid; grid-template-rows: 32px 1fr; min-height: 0; }
+.trace-title { display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px; border-bottom: 1px solid #16263f; }
+.trace { overflow: auto; padding: 8px 12px; font-size: 12px; }
+.trace-empty { color: #6b7f9e; padding: 18px 4px; }
+.trace-item { border-left: 3px solid #24374f; padding: 6px 10px; margin-bottom: 8px; background: #101c30; border-radius: 6px; }
+.trace-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.step-no { color: #64748b; }
+.agent { font-weight: 600; }
+.action { color: #cbd5e1; }
+.eco { font-size: 11px; color: #7dd3fc; border: 1px solid #1e40af; background: #0b1a33; border-radius: 10px; padding: 0 6px; }
+.trace-line { margin-top: 4px; color: #9fb2cc; }
+.trace-obs { margin-top: 4px; color: #cdd9ea; word-break: break-all; }
+.trace-ts { margin-top: 4px; color: #526481; font-size: 11px; }
+
+/* 方案行 */
+.plan-line { display: grid; grid-template-columns: 1fr 70px 70px; gap: 6px; padding: 4px 0; border-top: 1px dashed #22354f; font-size: 13px; }
+.plan-line.chosen { color: #7dd3fc; }
+
+/* 广播 */
+.broadcast { border-color: #1d4ed8; background: #0f1e38; }
+.broadcast-text { margin-top: 6px; line-height: 1.6; color: #dbeafe; }
+.link { background: none; border: 0; color: #7dd3fc; cursor: pointer; font-size: 12px; }
+.explain { margin-top: 6px; line-height: 1.6; color: #cbd5e1; font-size: 12px; }
+.hist-line { margin-top: 4px; font-size: 12px; color: #9fb2cc; }
+.switch { background: #1f2937; color: #9ca3af; border: 1px solid #374151; border-radius: 10px; padding: 2px 10px; cursor: pointer; }
+.switch.on { background: #065f46; color: #a7f3d0; border-color: #047857; }
+
+/* 确认弹窗（应用内模态，非 A2UI） */
+.dialog-mask { position: fixed; inset: 0; background: rgba(3, 8, 18, .72); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.dialog { width: min(560px, 92vw); background: #101d33; border: 1px solid #7f1d1d; border-radius: 12px; padding: 18px 20px; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+.dialog h3 { margin: 0 0 6px; font-size: 16px; color: #fecaca; }
+.dialog-sub { color: #9fb2cc; font-size: 13px; }
+.dialog-rules { margin-top: 6px; color: #fca5a5; font-size: 12px; }
+.plan-table { margin: 12px 0; border: 1px solid #22354f; border-radius: 8px; overflow: hidden; }
+.plan-row { display: grid; grid-template-columns: 1fr 120px 90px; gap: 8px; padding: 8px 10px; font-size: 13px; border-top: 1px solid #1b2b42; cursor: pointer; }
+.plan-row:first-child { border-top: 0; }
+.plan-head { background: #14223a; color: #8aa4c8; font-size: 12px; cursor: default; }
+.plan-row.picked { background: #0b2545; }
+.dialog-field { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; }
+.dialog-field input { background: #0b1526; border: 1px solid #22354f; border-radius: 6px; padding: 6px 8px; color: #e6edf7; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.dialog-actions button { border: 0; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+.btn-reject { background: #374151; color: #e5e7eb; }
+.btn-alt { background: #1d4ed8; color: #fff; }
+.btn-approve { background: #b91c1c; color: #fff; }
+.dialog-actions button:disabled { opacity: .55; cursor: not-allowed; }
+.dialog-tip { margin-top: 10px; color: #6b7f9e; font-size: 11px; }

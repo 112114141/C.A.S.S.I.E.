@@ -100,7 +100,10 @@ def get_event(event_id: str) -> Optional[Event]:
 
 def _emit(ev: Event, step: int, agent: str, action: str, tool: Optional[str],
           thought: str, observation: Any, component: str = "openjiuwen WorkflowAgent") -> None:
-    ev.add_step({"step": step, "agent": agent, "action": action, "tool": tool,
+    # 步骤号按实际产出顺序自增，避免分支（低风险跳过确认）导致跳号 #7 缺失
+    with ev.lock:
+        n = len(ev.steps) + 1
+    ev.add_step({"step": n, "agent": agent, "action": action, "tool": tool,
                  "thought": thought, "observation": observation, "ts": now_iso(),
                  "component": component})
     time.sleep(STEP_DELAY)
@@ -217,6 +220,29 @@ def _pipeline(ev: Event) -> None:
            "crowd_density": round(density, 2), "nearest_exit_m": round(nearest_exit, 1)},
           "openjiuwen ReActAgent")
 
+    base = {
+        "event_id": ev.id, "created_at": ev.created_at,
+        "input": {"venue_id": venue.id, "type": hz["type"], "floor": floor,
+                  "location": {"x": hz["x"], "y": hz["y"]},
+                  "severity": hz["severity"], "crowd_scale": crowd,
+                  "development_speed": hz["development_speed"], "floors": win,
+                  "hazard_room": room},
+        "threat": {"radius": round(th["radius"], 2),
+                   "affected": len(th["affected_nodes"]),
+                   "exposed": round(th["exposed_people"], 1)},
+        "plans": {"main": main, "alt1": plans["alt1"], "alt2": plans["alt2"],
+                  "initial_max_utilization": plans["initial_max_utilization"]},
+        "risk": {"level": risk["level"], "score": round(risk["score"], 3),
+                 "confidence": risk["confidence"],
+                 "confidence_pct": risk["confidence_pct"],
+                 "nearest_exit_m": round(nearest_exit, 1),
+                 "rules": risk["triggered_rules"]},
+    }
+    chosen_plan_id = "main"
+    # 待确认期间先暴露 threat/plans/risk，前端确认弹窗要用三个方案对比
+    with ev.lock:
+        ev.result = {**base, "state": ev.state}
+
     broadcast = _broadcast_text(venue, hz, type_cn, room, win, main, risk, th["radius"])
     explain = _explain(venue, hz, type_cn, room, win, people, th, main, risk, nearest_exit)
 
@@ -247,15 +273,18 @@ def _pipeline(ev: Event) -> None:
                    "reason": ev.confirm_payload.get("reason")})
             _set_status("standby")
             return
-        if action == "choose_alt":
-            plan_id = ev.confirm_payload.get("plan_id") or "alt2"
-            chosen = plans.get(plan_id) or main
-            plan_id = plan_id if plan_id in ("main", "alt1", "alt2") else "main"
-            main = chosen
-            broadcast = _broadcast_text(venue, hz, type_cn, room, win, main, risk)
-            _emit(ev, 7, "CDM·编排", f"采用备选方案 {plan_id}", "apply_plan",
+        # approve / choose_alt 都尊重所选方案：选 alt1/alt2 时按该方案重算广播
+        pid = ev.confirm_payload.get("plan_id") or "main"
+        if action == "choose_alt" and pid == "main":
+            pid = "alt2"
+        if pid in ("alt1", "alt2") and pid in plans:
+            main = plans[pid]
+            chosen_plan_id = pid
+            base["plans"]["main"] = main
+            broadcast = _broadcast_text(venue, hz, type_cn, room, win, main, risk, th["radius"])
+            _emit(ev, 7, "CDM·编排", f"采用备选方案 {pid}", "apply_plan",
                   "值班人员选择备选方案，广播按新方案生成",
-                  {"plan_id": plan_id, "max_utilization": round(main["max_utilization"], 3)})
+                  {"plan_id": pid, "max_utilization": round(main["max_utilization"], 3)})
         else:
             _emit(ev, 7, "CDM·编排", "人工确认通过", "approve",
                   "值班人员确认下发", {"operator": ev.confirm_payload.get("operator"),
@@ -271,28 +300,11 @@ def _pipeline(ev: Event) -> None:
           "按方案主出口与楼层生成中文广播文案（LLM 不可用时规则模板）",
           {"text": broadcast}, "openjiuwen WorkflowAgent")
 
-    result = {
-            "event_id": ev.id, "state": "dispatched", "created_at": ev.created_at,
-            "input": {"venue_id": venue.id, "type": hz["type"], "floor": floor,
-                      "location": {"x": hz["x"], "y": hz["y"]},
-                      "severity": hz["severity"], "crowd_scale": crowd,
-                      "development_speed": hz["development_speed"], "floors": win,
-                      "hazard_room": room},
-            "threat": {"radius": round(th["radius"], 2),
-                       "affected": len(th["affected_nodes"]),
-                       "exposed": round(th["exposed_people"], 1)},
-            "plans": {"main": main, "alt1": plans["alt1"], "alt2": plans["alt2"],
-                      "initial_max_utilization": plans["initial_max_utilization"]},
-            "risk": {"level": risk["level"], "score": round(risk["score"], 3),
-                     "confidence": risk["confidence"],
-                     "confidence_pct": risk["confidence_pct"],
-                     "nearest_exit_m": round(nearest_exit, 1),
-                     "rules": risk["triggered_rules"]},
-            "broadcast": {"text": broadcast, "channels": ["广播", "短信", "App 推送"],
-                          "ts": now_iso()},
-            "decision": {"explain": explain, "plan_id": "main"},
-            "audit": memory.list_audit(ev.id),
-        }
+    result = {**base, "state": "dispatched",
+              "broadcast": {"text": broadcast, "channels": ["广播", "短信", "App 推送"],
+                            "ts": now_iso()},
+              "decision": {"explain": explain, "plan_id": chosen_plan_id},
+              "audit": memory.list_audit(ev.id)}
     # 先落库再置终态：保证前端看到 dispatched 时，/api/history 已可检索（历史参照不丢失）
     congested = max(main["exit_utilization"], key=lambda k: main["exit_utilization"][k]) \
         if main["exit_utilization"] else None

@@ -62,3 +62,15 @@
 - **“最近出口”口径**：本层有 `exit` 节点（1F 的门）按门算；上层无 `exit` 则按本层楼梯口算（Word：各层安全出口 3 个=中间与两边楼梯）。否则 1F 把楼梯也计入，任何位置都在 15m 内，规格要求的“低风险自动下发”无法演示。
 - **场景 A 点位调整**：原 1F 会议室 (53,9) 距最近门 12.4m，被 6.4 规则判 high（必须人工确认），与“A 低风险、B 高风险”的演示设计冲突；改为 **1F 合教二 (34,14)**（距最近门 16.6m → low，自动下发）。B 保持 2F 机房 (20,9)（距楼梯 14.0m → high）。§5 中 A 的旧点位与 0.88 数值以本节为准。
 - **前端**：本日只做后端链路；AgentTrace / ConfirmDialog / 广播面板与 3D 路线/热力可视化放到 Day4 之后的前端日。
+
+## 7. Day5 前端事件链路 + 配置隔离决策（2026-12-10）
+- **LLM 接入（本地网关）**：`API_BASE=http://127.0.0.1:8330/v1`、`MODEL_NAME=deepseek-v4.1-flash-1017`，Key 只写 `backend/.env`（已 gitignore），不进仓库、不进 `.env.example`。实测 `/chat/completions` 可通（prompt 35 / completion 20 tokens）。因该网关仅本机可达，`.env.example` 仍保留公网 DeepSeek 示例并注明“换机器改回 `NO_LLM=true`”。
+- **配置被宿主环境变量污染（已修）**：本机系统环境存在 `MODEL_NAME=openpangu-2.0-pro`、`API_BASE=https://example.com/...`，pydantic 无前缀读取时静默覆盖项目 `.env`，`/api/health` 报出错误模型名。改为 `config.py` **只从 `backend/.env` 取值**，外部覆盖必须显式写 `CASSIE_*`；`/api/health` 增加 `llm_model` 与 `ui` 字段便于自证。
+- **单端口托管**：`frontend/dist` 存在时由 FastAPI `StaticFiles(html=True)` 挂在 `/`，界面与接口同源，演示只需 `uvicorn app.main:app --port 8000` + 浏览器打开 `http://127.0.0.1:8000/`；`dist` 不存在时 `/` 回落到 `/docs`。Vite dev（5173）保留给开发期热更新。
+- **前端结构**：`api.ts` 增事件/SSE/状态/历史类型与客户端；`AgentTrace.tsx` 渲染 9 步轨迹（agent 色、工具名、生态组件徽章、观察截断）；`ConfirmDialog.tsx` 展示三方案对比（最大出口利用率 + 预计疏散）、操作人、理由、驳回/采用所选/确认下发；`App.tsx` 增场景 A/B 按钮、风险卡、方案卡、广播卡（含 `speechSynthesis` 中文播报）、决策解释、历史参照、状态灯（standby/awake/emergency/recovering）。
+- **确认弹窗不出现的根因（已修）**：原实现“仅在 `state==='awaiting_confirm'` 时轮询详情”，而详情第一次拉取时事件还在 `running`，形成死锁，弹窗永远不渲染。改为**事件运行中（running）也轮询**（1.2s），待确认期间 1.5s；实测 6 步后弹窗正常出现。
+- **步骤号跳号（已修）**：`_emit` 原用调用方传入的固定 step，低风险分支跳过确认导致轨迹缺 `#7`。改为按实际产出顺序 `len(steps)+1` 自增，轨迹恒为连续 1..9。
+- **确认时选备选方案**：原 `approve` 分支忽略 `plan_id`，用户选 alt1/alt2 后点“确认下发”仍按主方案广播。改为 approve/choose_alt **都尊重 `plan_id`**：选 alt1/alt2 时按该方案重算广播、`decision.plan_id` 记录实际采用方案（实测 `plan_id=alt2` → 广播出口顺序变为东门优先）。
+- **待确认期间暴露中间结果**：事件在 `awaiting_confirm` 时 `GET /api/events/{id}` 返回 `threat/plans/risk`（此前只在 dispatched 后返回，前端弹窗无方案可对比）。
+- **截止口径调整（用户 12-10 指示）**：全部工作含缓冲与彩排须在 **2026-12-18** 前完成，原“12-15 内部交付 / 12-27 截止”按此压缩。
+- **资料参考**：新增 `docs/references.md`，已核对 GB 50016-2014(2018) 5.5 节条款（门 ≥0.90m、走道/楼梯 ≥1.10m、相邻出口 ≥5m、教学建筑 75m² 单门、疏散距离表、百人净宽指标）；事故案例与疏散速度/流量取值范围因检索额度耗尽标为「待核实」，未核实前不对外引用。

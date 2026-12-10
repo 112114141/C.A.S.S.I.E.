@@ -15,20 +15,24 @@ C.A.S.S.I.E. 是多 Agent 协同的应急疏散中央决策中枢：实时感知
 - `presentation/` 答辩 PPT
 
 ## 运行（快速开始）
-后端：
+
+**演示 / 评委（单端口，推荐）**
 ```bash
-cd backend
-python -m venv .venv && .venv\Scripts\activate   # Windows
+cd frontend && npm install && npm run build   # 生成 frontend/dist
+cd ../backend
+python -m venv .venv && .venv\Scripts\activate   # Windows；Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env
-uvicorn app.main:app --reload --port 8000
+copy .env.example .env                            # 不配 LLM 时保持 NO_LLM=true 即可运行
+uvicorn app.main:app --port 8000
 ```
-前端：
+打开 http://127.0.0.1:8000/ 即为界面（同一端口同时提供 `/api/*` 与 `/docs`）。
+
+**开发（前端热更新）**
 ```bash
-cd frontend
-npm install
-npm run dev
+cd frontend && npm run dev -- --port 5180
 ```
+
+LLM（可选）：在 `backend/.env` 填 `API_BASE/API_KEY/MODEL_NAME` 并把 `NO_LLM=false`。若本机已有网关，可只改 `.env`；环境变量覆盖必须用 `CASSIE_` 前缀（避免宿主同名变量串号）。
 
 ## 平面图说明（floorplans）
 3D 场景唯一数据源为 `floorplans/` 下每层平面图（1F.png / 2F.png …，支持 jpg/png/pdf）。
@@ -43,4 +47,4 @@ cd backend
 接口联调：启动后访问 `http://127.0.0.1:8000/docs`，事件链路见 `docs/events_pipeline.md`。
 
 ## 状态
-Day4 完成：事件链路（`/api/events` + SSE + 确认 + 广播 + 日志/历史/状态）与 DSM 四层记忆已跑通；下一步前端 AgentTrace/确认弹窗与 3D 路线、分流可视化（详见 docs/decisions.md、docs/events_pipeline.md）。
+Day5 完成：前端事件链路 UI（场景 A/B 触发、AgentTrace 实时轨迹、高风险确认弹窗三方案对比、广播文案+语音播报、决策解释、历史参照、SMH 状态灯），后端改为单端口托管前端；本地 DeepSeek 兼容网关已接通（`deepseek-v4.1-flash-1017`）。下一步：3D 路线/出口利用率可视化、openjiuwen 真接入（ReActAgent/WorkflowAgent/JiuwenMemory）、`/api/drills`、Docker 镜像与文档（详见 docs/decisions.md §7）。

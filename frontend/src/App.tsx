@@ -1,21 +1,49 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import './App.css'
 import Building3D from './Building3D'
+import AgentTrace from './AgentTrace'
+import ConfirmDialog from './ConfirmDialog'
 import {
-  computeThreat,
+  confirmEvent,
+  createEvent,
+  getEvent,
+  getExamples,
   getHealth,
+  getHistory,
+  getStatus,
   getVenueDetail,
+  openEventStream,
+  type EventDetail,
+  type Example,
   type Health,
-  type ThreatRes,
+  type SmhStatus,
+  type TraceStep,
   type VenueDetail,
 } from './api'
+
+const STATUS_CN: Record<string, string> = {
+  standby: '待机 STANDBY',
+  awake: '唤醒 AWAKE',
+  emergency: '应急 EMERGENCY',
+  recovering: '恢复 RECOVERING',
+}
+
+const LEVEL_CN: Record<string, string> = { low: '低风险', medium: '中风险', high: '高风险' }
 
 export default function App() {
   const [health, setHealth] = useState<Health | null>(null)
   const [venue, setVenue] = useState<VenueDetail | null>(null)
+  const [examples, setExamples] = useState<{ low_risk: Example; high_risk: Example } | null>(null)
   const [selectedLevel, setSelectedLevel] = useState<number>(1)
-  const [threat, setThreat] = useState<ThreatRes | null>(null)
+  const [status, setStatus] = useState<SmhStatus | null>(null)
+  const [steps, setSteps] = useState<TraceStep[]>([])
+  const [detail, setDetail] = useState<EventDetail | null>(null)
+  const [running, setRunning] = useState<boolean>(false)
+  const [confirmBusy, setConfirmBusy] = useState(false)
+  const [history, setHistory] = useState<any[]>([])
+  const [voiceOn, setVoiceOn] = useState(true)
   const [error, setError] = useState<string>('')
+  const closeStream = useRef<null | (() => void)>(null)
 
   useEffect(() => {
     getHealth().then(setHealth).catch((e) => setError(String(e)))
@@ -25,11 +53,87 @@ export default function App() {
         if (v.floors.length) setSelectedLevel(v.floors[0].level)
       })
       .catch((e) => setError(String(e)))
+    getExamples().then(setExamples).catch((e) => setError(String(e)))
+    getHistory(5).then(setHistory).catch(() => undefined)
+    getStatus().then(setStatus).catch(() => undefined)
+    const t = setInterval(() => getStatus().then(setStatus).catch(() => undefined), 3000)
+    return () => clearInterval(t)
   }, [])
 
+  const speak = (text: string) => {
+    if (!voiceOn || !text || typeof window === 'undefined' || !window.speechSynthesis) return
+    const u = new SpeechSynthesisUtterance(text)
+    u.lang = 'zh-CN'
+    u.rate = 0.95
+    window.speechSynthesis.cancel()
+    window.speechSynthesis.speak(u)
+  }
+
+  const runScenario = useCallback(async (kind: 'low_risk' | 'high_risk') => {
+    if (!examples) return
+    setError('')
+    setSteps([])
+    setDetail(null)
+    setRunning(true)
+    try {
+      const created = await createEvent(examples[kind])
+      closeStream.current?.()
+      closeStream.current = openEventStream(
+        created.event_id,
+        (s) => setSteps((prev) => [...prev, s]),
+        async (finalState) => {
+          setRunning(false)
+          const d = await getEvent(created.event_id)
+          setDetail(d)
+          if (d.input?.floor) setSelectedLevel(d.input.floor)
+          if (finalState === 'dispatched' && d.broadcast?.text) speak(d.broadcast.text)
+        },
+        (e) => setError('SSE 连接异常：' + String(e)),
+      )
+      const d = await getEvent(created.event_id)
+      setDetail(d)
+    } catch (e) {
+      setRunning(false)
+      setError(String(e))
+    }
+  }, [examples, voiceOn])
+
+  const onConfirm = async (
+    action: 'approve' | 'choose_alt' | 'reject',
+    planId: string | undefined,
+    operator: string,
+    reason: string,
+  ) => {
+    if (!detail) return
+    setConfirmBusy(true)
+    try {
+      await confirmEvent(detail.event_id, { action, operator, plan_id: planId, reason })
+    } catch (e) {
+      setError(String(e))
+    } finally {
+      setConfirmBusy(false)
+    }
+  }
+
+  // 事件进行中/待确认期间持续同步详情（否则确认弹窗永远等不到 awaiting_confirm）
+  useEffect(() => {
+    const id = detail?.event_id
+    if (!id) return
+    const st = detail?.state
+    if (!(running || st === 'awaiting_confirm')) return
+    const t = setInterval(() => getEvent(id).then(setDetail).catch(() => undefined),
+                          running ? 1200 : 1500)
+    return () => clearInterval(t)
+  }, [detail?.event_id, detail?.state, running])
+
+  useEffect(() => {
+    if (detail?.state && ['dispatched', 'rejected', 'expired'].includes(detail.state)) {
+      getHistory(5).then(setHistory).catch(() => undefined)
+    }
+  }, [detail?.state])
+
   const curFloor = venue?.floors.find((f) => f.level === selectedLevel)
-  const totalExits =
-    venue?.floors.reduce((n, f) => n + f.nodes.filter((x) => x.type === 'exit').length, 0) ?? 0
+  const exitCount = curFloor?.nodes.filter((n) => n.type === 'exit').length ?? 0
   const stairCount = curFloor?.nodes.filter((n) => n.type === 'stair').length ?? 0
   const detailTag =
     curFloor?.detail_level === 'detailed'
@@ -37,22 +141,9 @@ export default function App() {
       : curFloor?.detail_level === 'same_as_4f'
         ? '与 4 层同构'
         : '简化层'
-
-  async function runThreatDemo() {
-    if (!venue) return
-    try {
-      const res = await computeThreat({
-        floor: selectedLevel,
-        x: (venue.size_m?.w ?? 60) / 2,
-        y: (venue.size_m?.h ?? 40) / 2,
-        severity: 0.5,
-        development_speed: 0.2,
-      })
-      setThreat(res)
-    } catch (e) {
-      setError(String(e))
-    }
-  }
+  const risk = detail?.risk
+  const plans = detail?.plans
+  const state = status?.state || 'standby'
 
   return (
     <div className="app">
@@ -71,39 +162,143 @@ export default function App() {
             </button>
           ))}
         </div>
-        <div className="status"><span className="badge standby">待机 STANDBY</span></div>
+        <div className="status">
+          <span className={'badge ' + state}>{STATUS_CN[state] || state}</span>
+        </div>
       </header>
 
       <main className="main">
-        <section className="scene">
-          <Building3D venue={venue} selectedLevel={selectedLevel} />
-          <div className="scene-hint">
-            整栋 12 层立体 · 当前 {selectedLevel}F（1–4 精建 / 5–10 同构 / * 简化层）
+        <section className="left">
+          <div className="scene">
+            <Building3D venue={venue} selectedLevel={selectedLevel} />
+            <div className="scene-hint">
+              整栋多层立体 · 当前 {selectedLevel}F（{detailTag}，* 为简化层）· 房间 {curFloor?.areas.length ?? '—'} · 楼梯 {stairCount} · 出口 {exitCount}
+            </div>
+          </div>
+          <div className="trace-wrap">
+            <div className="trace-title">
+              Agent 执行轨迹 <span className="muted">（SSE 实时推送 · 生态组件已标注）</span>
+            </div>
+            <AgentTrace steps={steps} />
           </div>
         </section>
 
         <aside className="panel">
           <h3>决策面板</h3>
-          <div className="card">场景：<b>{venue?.name ?? '—'}</b></div>
-          <div className="card">总楼层：<b>{venue?.floors.length ?? '—'}</b> · 本层：<b>{detailTag}</b> · 房间：<b>{curFloor?.areas.filter((a) => a.type !== 'void').length ?? '—'}</b></div>
-          <div className="card">本层楼梯：<b>{stairCount}</b> · 全楼出口：<b>{totalExits}</b> · 本层可燃物：<b>{curFloor?.fire_load_kg ?? '—'} kg</b></div>
-          <div className="card">openjiuwen：<b>{health?.openjiuwen ?? '—'}</b></div>
-          <div className="card">LLM：<b>{health?.llm_ok ? '已配置' : health?.no_llm ? '降级模式' : '未配置'}</b></div>
-          <button className="btn" onClick={runThreatDemo} disabled={!venue}>示例威胁评估（本层中心）</button>
-          {threat && (
+
+          <div className="card">
+            <div className="row-between">
+              <span>场景：<b>{venue?.name ?? '—'}</b></span>
+              <span className="muted">{venue?.floors.length ?? '—'} 层</span>
+            </div>
+            <div className="muted small">
+              openjiuwen {health?.openjiuwen ?? '—'} · LLM{' '}
+              {health?.llm_ok ? '已配置' : health?.no_llm ? '降级模式' : '未配置'} ·
+              本层可燃物 {curFloor?.fire_load_kg ?? '—'} kg
+            </div>
+          </div>
+
+          <div className="scenes">
+            <button className="btn btn-a" disabled={!examples || running}
+                    onClick={() => runScenario('low_risk')}>
+              场景 A · 1F 合教二火灾（低风险 → 自动下发）
+            </button>
+            <button className="btn btn-b" disabled={!examples || running}
+                    onClick={() => runScenario('high_risk')}>
+              场景 B · 2F 机房火灾（高风险 → 人工确认）
+            </button>
+          </div>
+
+          {detail && (
             <div className="card">
-              威胁评估：R=<b>{threat.radius.toFixed(2)}m</b> · 暴露≈<b>{threat.exposed_people.toFixed(0)}</b>人 ·
-              等级 <b>{threat.severity_level}</b>
+              <div className="row-between">
+                <b>{detail.input?.floor}F · {detail.input?.hazard_room || '起火点'}</b>
+                <span className="muted small">{detail.event_id}</span>
+              </div>
+              <div className="kv">
+                危险半径 <b>{detail.threat?.radius ?? '—'} m</b> · 暴露 <b>{detail.threat?.exposed ?? '—'}</b> 人
+              </div>
+              {risk && (
+                <div className="kv">
+                  风险 <b className={'lvl ' + risk.level}>{LEVEL_CN[risk.level] || risk.level}</b>
+                  （{risk.score} / 置信度 {risk.confidence_pct}%）
+                  {risk.nearest_exit_m !== undefined && <> · 距最近出口 {risk.nearest_exit_m} m</>}
+                </div>
+              )}
+              {risk?.rules?.length ? <div className="muted small">规则：{risk.rules.join('、')}</div> : null}
             </div>
           )}
-          <div className="card muted">路由 / 分流 / 分级 / Agent 轨迹（Day3–5 补充）</div>
+
+          {plans && (
+            <div className="card">
+              <div className="row-between">
+                <b>疏散方案</b>
+                <span className="muted small">优化前 {plans.initial_max_utilization?.toFixed(2)}</span>
+              </div>
+              {(['main', 'alt1', 'alt2'] as const).map((k) => {
+                const p = plans[k]
+                if (!p) return null
+                return (
+                  <div className={'plan-line' + (detail?.decision?.plan_id === k ? ' chosen' : '')} key={k}>
+                    <span>{k === 'main' ? '主方案' : k === 'alt1' ? '备选 1' : '备选 2'}</span>
+                    <span className={p.max_utilization > 0.9 ? 'warn' : 'ok'}>{p.max_utilization.toFixed(2)}</span>
+                    <span>{p.est_total_time_min.toFixed(1)} min</span>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+
+          {detail?.broadcast?.text && (
+            <div className="card broadcast">
+              <div className="row-between">
+                <b>广播文案</b>
+                <button className="link" onClick={() => speak(detail.broadcast!.text)}>🔊 重播</button>
+              </div>
+              <div className="broadcast-text">{detail.broadcast.text}</div>
+              <div className="muted small">通道：{detail.broadcast.channels.join(' / ')}</div>
+            </div>
+          )}
+
+          {detail?.decision?.explain && (
+            <div className="card">
+              <b>决策解释</b>
+              <div className="explain">{detail.decision.explain}</div>
+            </div>
+          )}
+
+          {history.length > 0 && (
+            <div className="card">
+              <div className="row-between"><b>历史参照</b><span className="muted small">/api/history</span></div>
+              {history.slice(0, 3).map((h) => (
+                <div className="hist-line" key={h.event_id}>
+                  {h.floor}F · {h.type} · 最大利用率 {Number(h.max_util).toFixed(2)} · {Number(h.est_time).toFixed(1)}min
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="card">
+            <div className="row-between">
+              <span>语音播报</span>
+              <button className={'switch' + (voiceOn ? ' on' : '')} onClick={() => setVoiceOn(!voiceOn)}>
+                {voiceOn ? '开' : '关'}
+              </button>
+            </div>
+          </div>
+
           {error && <div className="card err">后端未连接：{error}</div>}
         </aside>
       </main>
 
       <footer className="bottombar">
-        <div>广播文案 / 语音播报 / 手机推送模拟（Day5）</div>
+        <span>openjiuwen 生态：ReActAgent · WorkflowAgent · JiuwenMemory(L0–L3)</span>
+        <span className="muted">｜感知 → 威胁评估 → 路线规划 → 分流 → 分级 → 确认 → 广播</span>
       </footer>
+
+      {detail?.state === 'awaiting_confirm' && (
+        <ConfirmDialog event={detail} onConfirm={onConfirm} busy={confirmBusy} />
+      )}
     </div>
   )
 }
