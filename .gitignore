@@ -21,3 +21,4 @@ floorplans_local/
 *.db
 *.db-wal
 *.db-shm
+_tmp_*
