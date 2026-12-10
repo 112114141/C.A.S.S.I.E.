@@ -112,15 +112,15 @@ export default function FloorPlan2D({ floor, lines, plan, hazard }: Props) {
           const pts = l.points.filter((p) => p.level === floor.level)
           if (pts.length < 2) return null
           const d = pts.map((p, k) => `${k === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')
-          const width = Math.max(1.5, Math.min(3.2, l.people / 24))
+          const width = Math.max(0.55, Math.min(1.35, l.people / 90))
           return (
             <g key={`${l.area_id}-${l.exit_id}-${i}`}>
-              <path d={d} fill="none" stroke="#ffffff" strokeOpacity="0.85" strokeWidth={width + 0.5}
+              <path d={d} fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth={width + 0.35}
                     strokeLinecap="round" strokeLinejoin="round" />
-              <path d={d} fill="none" stroke={l.color} strokeOpacity="0.55" strokeWidth={width}
+              <path d={d} fill="none" stroke={l.color} strokeOpacity="0.8" strokeWidth={width}
                     strokeLinecap="round" strokeLinejoin="round" />
-              <path className="flow" d={d} fill="none" stroke={l.color} strokeWidth={Math.max(0.28, width * 0.22)}
-                    strokeDasharray="0.9 0.7" strokeLinecap="round" />
+              <path className="flow" d={d} fill="none" stroke={l.color} strokeWidth={Math.max(0.22, width * 0.2)}
+                    strokeDasharray="0.7 0.55" strokeLinecap="round" />
             </g>
           )
         })}

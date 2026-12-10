@@ -10,6 +10,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from ..core import memory, orchestrator
+from ..core.venue import DATA_DIR as VENUE_DIR, load_venue
 
 router = APIRouter()
 
@@ -37,6 +38,20 @@ class ConfirmIn(BaseModel):
 
 @router.post("/api/events")
 def create_event(body: EventIn):
+    # 入参校验：未知场所返回 404，未知灾种/越界楼层/越界坐标返回 400（避免脏事件污染历史与审计）
+    if not (VENUE_DIR / f"{body.venue_id}.json").exists():
+        raise HTTPException(status_code=404, detail=f"venue {body.venue_id} not found")
+    if body.type not in orchestrator.TYPE_CN:
+        raise HTTPException(status_code=400,
+                            detail=f"unsupported type {body.type}; allowed={sorted(orchestrator.TYPE_CN)}")
+    venue = load_venue()
+    floors_n = len(venue.floors)
+    if not 1 <= body.floor <= floors_n:
+        raise HTTPException(status_code=400, detail=f"floor out of range 1..{floors_n}")
+    w, h = venue.size_m["w"], venue.size_m["h"]
+    if not (0.0 <= body.x <= w and 0.0 <= body.y <= h):
+        raise HTTPException(status_code=400,
+                            detail=f"location out of venue bounds 0..{w} x 0..{h}")
     payload = body.model_dump()
     payload["floors"] = body.floors or orchestrator._window(body.floor)
     ev = orchestrator.create_event(payload)

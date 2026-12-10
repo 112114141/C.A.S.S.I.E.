@@ -33,6 +33,11 @@ const STATUS_CN: Record<string, string> = {
 
 const LEVEL_CN: Record<string, string> = { low: '低风险', medium: '中风险', high: '高风险' }
 
+/** 弹窗常挂载占位事件：无事件时只渲染空内容（隐藏状态） */
+const emptyEvent: EventDetail = {
+  event_id: '—', state: 'idle', created_at: '', input: {}, audit: [],
+}
+
 export default function App() {
   const [health, setHealth] = useState<Health | null>(null)
   const [venue, setVenue] = useState<VenueDetail | null>(null)
@@ -111,8 +116,19 @@ export default function App() {
   ) => {
     if (!detail) return
     setConfirmBusy(true)
+    const send = () => confirmEvent(detail.event_id, { action, operator, plan_id: planId, reason })
     try {
-      await confirmEvent(detail.event_id, { action, operator, plan_id: planId, reason })
+      try {
+        await send()
+      } catch (e) {
+        // 后端可能仍在 running（点击早于状态切换）：等 700ms 重试一次，避免演示时手快失败
+        if (String(e).includes('409')) {
+          await new Promise((r) => setTimeout(r, 700))
+          await send()
+        } else {
+          throw e
+        }
+      }
     } catch (e) {
       setError(String(e))
     } finally {
@@ -213,19 +229,25 @@ export default function App() {
 
           <div className="scene">
             <SceneBoundary onFallback={() => setViewMode('2d')}>
-              {viewMode === '2d' ? (
+              {/* 两个视图都保持挂载，用显隐切换：避免卸载 WebGL 场景时 drei Html 触发 removeChild 报错 */}
+              <div className={'view-layer' + (viewMode === '2d' ? ' off' : '')}>
+                <Building3D venue={venue} selectedLevel={selectedLevel}
+                            mode={viewMode === '2d' ? 'focus' : viewMode}
+                            plan={activePlan} hazard={hazard}
+                            paused={viewMode === '2d'} />
+              </div>
+              <div className={'view-layer' + (viewMode === '2d' ? '' : ' off')}>
                 <FloorPlan2D floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard} />
-              ) : (
-                <Building3D venue={venue} selectedLevel={selectedLevel} mode={viewMode}
-                            plan={activePlan} hazard={hazard} />
-              )}
+              </div>
             </SceneBoundary>
-            <div className="scene-hint">
-              当前 {selectedLevel}F（{detailTag}，* 为简化层）· 房间 {curFloor?.areas.length ?? '—'} · 楼梯 {stairCount} · 出口 {exitCount}
-              {viewMode !== '2d' && ' · 拖拽旋转 / 滚轮缩放'}
-            </div>
+            {viewMode !== '2d' && (
+              <div className="scene-hint">
+                当前 {selectedLevel}F（{detailTag}，* 为简化层）· 房间 {curFloor?.areas.length ?? '—'} · 楼梯 {stairCount} · 出口 {exitCount}
+                {' · 拖拽旋转 / 滚轮缩放'}
+              </div>
+            )}
             {activePlan && (
-              <div className="plan2d-legend">
+              <div className={'plan2d-legend' + (viewMode === '2d' ? ' light' : '')}>
                 {[...exitColors.entries()].map(([id, color]) => (
                   <span key={id} className="legend-row">
                     <span className="dot" style={{ background: color }} />
@@ -362,9 +384,9 @@ export default function App() {
         <span className="muted">｜感知 → 威胁评估 → 路线规划 → 分流 → 分级 → 确认 → 广播</span>
       </footer>
 
-      {detail?.state === 'awaiting_confirm' && (
-        <ConfirmDialog event={detail} onConfirm={onConfirm} busy={confirmBusy} />
-      )}
+      {/* 常挂载 + 显隐：避免确认瞬间卸载弹窗 DOM 触发浏览器 removeChild 冲突 */}
+      <ConfirmDialog open={detail?.state === 'awaiting_confirm'} event={detail ?? emptyEvent}
+                     onConfirm={onConfirm} busy={confirmBusy} />
     </div>
   )
 }

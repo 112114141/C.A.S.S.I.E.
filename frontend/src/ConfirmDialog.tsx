@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { EventDetail } from './api'
 
 interface Props {
+  open: boolean
   event: EventDetail
   onConfirm: (action: 'approve' | 'choose_alt' | 'reject', planId: string | undefined,
               operator: string, reason: string) => void
@@ -10,7 +11,7 @@ interface Props {
 
 const PLAN_CN: Record<string, string> = { main: '主方案', alt1: '备选 1', alt2: '备选 2' }
 
-export default function ConfirmDialog({ event, onConfirm, busy }: Props) {
+export default function ConfirmDialog({ open, event, onConfirm, busy }: Props) {
   const [operator, setOperator] = useState('值班员-01')
   const [reason, setReason] = useState('')
   const [planId, setPlanId] = useState('main')
@@ -26,7 +27,7 @@ export default function ConfirmDialog({ event, onConfirm, busy }: Props) {
   }
 
   return (
-    <div className="dialog-mask">
+    <div className={'dialog-mask' + (open ? '' : ' hidden')}>
       <div className="dialog">
         <h3>⚠ 高风险事件，需人工确认后下发</h3>
         <div className="dialog-sub">
@@ -65,15 +66,15 @@ export default function ConfirmDialog({ event, onConfirm, busy }: Props) {
         </div>
 
         <div className="dialog-actions">
-          <button className="btn-reject" disabled={busy}
+          <button className="btn-reject" disabled={busy || !open}
                   onClick={() => onConfirm('reject', undefined, operator, reason || '误报驳回')}>
             驳回
           </button>
-          <button className="btn-alt" disabled={busy}
+          <button className="btn-alt" disabled={busy || !open}
                   onClick={() => onConfirm('choose_alt', planId, operator, reason || '采用所列方案')}>
             采用所选方案（{PLAN_CN[planId]}）
           </button>
-          <button className="btn-approve" disabled={busy}
+          <button className="btn-approve" disabled={busy || !open}
                   onClick={() => onConfirm('approve', planId, operator, reason || '确认下发')}>
             确认下发
           </button>

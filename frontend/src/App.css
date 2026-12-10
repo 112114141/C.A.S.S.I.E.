@@ -13,6 +13,8 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; ba
 
 .main { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
 .scene { position: relative; min-height: 0; }
+.view-layer { position: absolute; inset: 0; }
+.view-layer.off { opacity: 0; visibility: hidden; pointer-events: none; }
 .scene-hint { position: absolute; left: 12px; bottom: 12px; font-size: 12px; color: #8aa4c8; background: rgba(0,0,0,.35); padding: 4px 8px; border-radius: 6px; }
 .panel { background: #0f1b2e; border-left: 1px solid #1f3350; padding: 12px; overflow: auto; }
 .panel h3 { margin: 4px 0 12px; font-size: 15px; }
@@ -79,6 +81,7 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; ba
 
 /* 确认弹窗（应用内模态，非 A2UI） */
 .dialog-mask { position: fixed; inset: 0; background: rgba(3, 8, 18, .72); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.dialog-mask.hidden { display: none; }
 .dialog { width: min(560px, 92vw); background: #101d33; border: 1px solid #7f1d1d; border-radius: 12px; padding: 18px 20px; box-shadow: 0 20px 60px rgba(0,0,0,.55); }
 .dialog h3 { margin: 0 0 6px; font-size: 16px; color: #fecaca; }
 .dialog-sub { color: #9fb2cc; font-size: 13px; }
@@ -110,7 +113,10 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; ba
 .plan2d-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10px 10px 34px; }
 .plan2d { width: 100%; height: 100%; }
 .plan2d-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #6b7f9e; }
-.plan2d-legend { position: absolute; right: 10px; bottom: 34px; display: flex; flex-direction: column; gap: 3px; background: rgba(8, 16, 28, .82); border: 1px solid #1b2b42; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+.plan2d-legend { position: absolute; right: 10px; bottom: 34px; display: flex; flex-direction: column; gap: 3px; background: rgba(8, 16, 28, .82); border: 1px solid #1b2b42; border-radius: 8px; padding: 8px 10px; font-size: 12px; z-index: 3; }
+.plan2d-legend.light { top: 42px; right: 12px; bottom: auto; background: rgba(255, 255, 255, .93); border-color: #c7d6e6; box-shadow: 0 2px 8px rgba(15, 32, 56, .08); }
+.plan2d-legend.light .legend-row { color: #334155; }
+.plan2d-legend.light .legend-row.muted { color: #64748b; }
 .legend-row { display: flex; align-items: center; gap: 6px; color: #cbd5e1; }
 .legend-row .dot { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
 
@@ -137,6 +143,7 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; ba
 .tag3d-room { background: rgba(9, 18, 32, .55); border-color: rgba(125, 180, 240, .45); font-size: 10px; color: #e6f0ff; }
 .tag3d-fire { background: rgba(127, 29, 29, .9); border-color: #ef4444; color: #fee2e2; font-weight: 700; }
 .tag3d-stair { background: rgba(120, 84, 8, .85); border-color: #f2b53c; color: #fde68a; }
+.tag3d-exit { font-size: 12px; font-weight: 700; padding: 2px 8px; background: rgba(6, 20, 34, .92); }
 
 .plan2d-wrap.plan2d-light {
   background: linear-gradient(160deg, #f4f8fd 0%, #e9f0f9 100%);
@@ -166,3 +173,6 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; ba
 .scene-fallback b { font-size: 15px; color: #fecaca; }
 .scene-fallback p { margin: 0; font-size: 12px; color: #cbd5e1; max-width: 520px; }
 .scene-fallback .btn { width: auto; padding: 8px 16px; margin-top: 8px; }
+
+.scene3d-host { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene3d-host > div { width: 100% !important; height: 100% !important; }
