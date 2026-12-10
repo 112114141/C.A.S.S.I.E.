@@ -1,7 +1,7 @@
 {
   "id": "venue_school",
   "name": "应急管理大学致远楼",
-  "note": "简化占位数据（simplified=true），图纸到位后按 5.4.1 管道重新解析替换；场景数据驱动，禁止写死模型。",
+  "note": "总 11 层；1-4 层将由用户平面图精建（当前待图纸占位），5-11 层简化占位、构造近似 4 层并标注『简化层』；图纸不含尺寸，按标准门宽 0.9m 标定。场景数据驱动，禁止写死模型。",
   "size_m": {
     "w": 60,
     "h": 40
@@ -16,7 +16,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
-      "simplified": true,
+      "detail_level": "pending_detail",
+      "simplified": false,
+      "detail_note": "待用户 1-4 层图纸解析后精建（当前为占位骨架）",
       "nodes": [
         {
           "id": "1_corridor_c",
@@ -142,7 +144,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
-      "simplified": true,
+      "detail_level": "pending_detail",
+      "simplified": false,
+      "detail_note": "待用户 1-4 层图纸解析后精建（当前为占位骨架）",
       "nodes": [
         {
           "id": "2_corridor_c",
@@ -240,7 +244,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
-      "simplified": true,
+      "detail_level": "pending_detail",
+      "simplified": false,
+      "detail_note": "待用户 1-4 层图纸解析后精建（当前为占位骨架）",
       "nodes": [
         {
           "id": "3_corridor_c",
@@ -348,7 +354,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
-      "simplified": true,
+      "detail_level": "pending_detail",
+      "simplified": false,
+      "detail_note": "待用户 1-4 层图纸解析后精建（当前为占位骨架）",
       "nodes": [
         {
           "id": "4_corridor_c",
@@ -446,7 +454,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
+      "detail_level": "simplified",
       "simplified": true,
+      "detail_note": "简化占位，构造近似 4 层",
       "nodes": [
         {
           "id": "5_corridor_c",
@@ -544,7 +554,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
+      "detail_level": "simplified",
       "simplified": true,
+      "detail_note": "简化占位，构造近似 4 层",
       "nodes": [
         {
           "id": "6_corridor_c",
@@ -652,7 +664,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
+      "detail_level": "simplified",
       "simplified": true,
+      "detail_note": "简化占位，构造近似 4 层",
       "nodes": [
         {
           "id": "7_corridor_c",
@@ -750,7 +764,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
+      "detail_level": "simplified",
       "simplified": true,
+      "detail_note": "简化占位，构造近似 4 层",
       "nodes": [
         {
           "id": "8_corridor_c",
@@ -848,7 +864,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
+      "detail_level": "simplified",
       "simplified": true,
+      "detail_note": "简化占位，构造近似 4 层",
       "nodes": [
         {
           "id": "9_corridor_c",
@@ -956,7 +974,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
+      "detail_level": "simplified",
       "simplified": true,
+      "detail_note": "简化占位，构造近似 4 层",
       "nodes": [
         {
           "id": "10_corridor_c",
@@ -1054,7 +1074,9 @@
         "h": 40
       },
       "wall_height_m": 3.0,
+      "detail_level": "simplified",
       "simplified": true,
+      "detail_note": "简化占位，构造近似 4 层",
       "nodes": [
         {
           "id": "11_corridor_c",
@@ -1074,7 +1096,7 @@
           "x": 45,
           "y": 20,
           "type": "stair",
-          "to_level": 12
+          "to_level": null
         }
       ],
       "edges": [
@@ -1091,22 +1113,6 @@
           "length_m": 15,
           "width_m": 2.4,
           "capacity": 150
-        },
-        {
-          "from": "11_stair_w",
-          "to": "12_stair_w",
-          "length_m": 4.2,
-          "width_m": 2.0,
-          "capacity": 120,
-          "cross_floor": true
-        },
-        {
-          "from": "11_stair_e",
-          "to": "12_stair_e",
-          "length_m": 4.2,
-          "width_m": 2.0,
-          "capacity": 120,
-          "cross_floor": true
         }
       ],
       "areas": [
@@ -1138,98 +1144,6 @@
           "anchor": {
             "x": 30,
             "y": 20
-          }
-        }
-      ],
-      "hazards": []
-    },
-    {
-      "level": 12,
-      "name": "12层",
-      "height_m": 4.2,
-      "size_m": {
-        "w": 60,
-        "h": 40
-      },
-      "wall_height_m": 3.0,
-      "simplified": true,
-      "nodes": [
-        {
-          "id": "12_corridor_c",
-          "x": 30,
-          "y": 20,
-          "type": "corridor"
-        },
-        {
-          "id": "12_stair_w",
-          "x": 15,
-          "y": 20,
-          "type": "stair",
-          "to_level": 11
-        },
-        {
-          "id": "12_stair_e",
-          "x": 45,
-          "y": 20,
-          "type": "stair",
-          "to_level": null
-        }
-      ],
-      "edges": [
-        {
-          "from": "12_corridor_c",
-          "to": "12_stair_w",
-          "length_m": 15,
-          "width_m": 2.4,
-          "capacity": 150
-        },
-        {
-          "from": "12_corridor_c",
-          "to": "12_stair_e",
-          "length_m": 15,
-          "width_m": 2.4,
-          "capacity": 150
-        }
-      ],
-      "areas": [
-        {
-          "id": "12_room_a",
-          "name": "1201教室",
-          "type": "classroom",
-          "people": 45,
-          "anchor": {
-            "x": 15,
-            "y": 10
-          }
-        },
-        {
-          "id": "12_room_b",
-          "name": "1202教室",
-          "type": "classroom",
-          "people": 50,
-          "anchor": {
-            "x": 45,
-            "y": 10
-          }
-        },
-        {
-          "id": "12_corridor_area",
-          "name": "12层走廊",
-          "type": "corridor",
-          "people": 20,
-          "anchor": {
-            "x": 30,
-            "y": 20
-          }
-        },
-        {
-          "id": "12_lab",
-          "name": "1203实验室",
-          "type": "lab",
-          "people": 30,
-          "anchor": {
-            "x": 30,
-            "y": 35
           }
         }
       ],

@@ -1,14 +1,16 @@
 """生成多楼层 venue_school.json 的「简化占位」版本。
 
 用途：图纸到位前，按 5.4.2 结构生成 N 层可切换的立体占位场景（数据驱动，禁止写死模型）。
-图纸到位后按 5.4.1 管道重新解析替换（本脚本可保留为占位/回归用）。
+楼层范围（2026-12-10 用户确认）：总 11 层；1-4 层待用户图纸精建；5-11 层简化占位、构造近似 4 层。
+图纸到位后按 5.4.1 管道解析替换 1-4 层，并将 4 层简化结构克隆到 5-11 层（本脚本保留为占位/回归用）。
 
 运行： python gen_placeholder_venue.py
 """
 import json
 from pathlib import Path
 
-N_FLOORS = 12
+N_FLOORS = 11
+DETAILED_MAX = 4          # 1-4 层为精建目标层
 W, H = 60, 40
 HEIGHT = 4.2
 WALL = 3.0
@@ -46,13 +48,17 @@ for lv in range(1, N_FLOORS + 1):
     if lv % 3 == 0:
         areas.append({"id": f"{lv}_lab", "name": f"{lv}03实验室", "type": "lab", "people": 30, "anchor": {"x": 30, "y": 35}})
 
+    is_detail_target = lv <= DETAILED_MAX
     floors.append({
         "level": lv,
         "name": f"{lv}层",
         "height_m": HEIGHT,
         "size_m": {"w": W, "h": H},
         "wall_height_m": WALL,
-        "simplified": True,
+        "detail_level": "pending_detail" if is_detail_target else "simplified",
+        "simplified": not is_detail_target,
+        "detail_note": ("待用户 1-4 层图纸解析后精建（当前为占位骨架）"
+                        if is_detail_target else "简化占位，构造近似 4 层"),
         "nodes": nodes,
         "edges": edges,
         "areas": areas,
@@ -62,7 +68,9 @@ for lv in range(1, N_FLOORS + 1):
 venue = {
     "id": "venue_school",
     "name": "应急管理大学致远楼",
-    "note": "简化占位数据（simplified=true），图纸到位后按 5.4.1 管道重新解析替换；场景数据驱动，禁止写死模型。",
+    "note": ("总 11 层；1-4 层将由用户平面图精建（当前待图纸占位），5-11 层简化占位、"
+             "构造近似 4 层并标注『简化层』；图纸不含尺寸，按标准门宽 0.9m 标定。"
+             "场景数据驱动，禁止写死模型。"),
     "size_m": {"w": W, "h": H},
     "floors": floors,
 }

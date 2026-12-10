@@ -30,5 +30,13 @@
 - issue/PR：`openJiuwen-ai/agent-core`（GitHub）
 
 ## 3. 待补（不阻塞 Day1）
-- 图纸（放入 `floorplans/` 后按 5.4.1 解析）；确切楼层数。
+- 图纸（放入 `floorplans/` 后按 5.4.1 解析）。
 - DeepSeek API Key / Base / 模型名（最终测试阶段）。
+
+## 4. 楼层范围与图纸范围（2026-12-10 用户确认）
+- **总楼层数 = 11 层。**
+- **1–4 层：精建**（用户提供每层 1 张 PNG/JPG 平面图与详细信息，按 5.4.1 管道解析）。
+- **5–11 层：简化占位**，构造近似 4 层；3D 与 UI 标注「简化层」，仍整栋立体、可切换。
+- **图纸不含尺寸** → 按**标准门宽 0.9m** 标定兜底（已锁定）。
+- 文档（`docs/architecture.md`/`technical_solution.md`）与演示视频中**必须写明"仅 1–4 层为详细建模，5–11 层为简化占位"**，不得表述为全楼层精建。
+- 场景 `venue_school.json` 已按 11 层重建：1–4 层 `detail_level=pending_detail`（待图纸精建），5–11 层 `simplified=true`。图纸到位后替换 1–4 层并将 4 层简化结构克隆到 5–11 层。
