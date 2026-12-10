@@ -58,6 +58,16 @@ def test_low_risk_auto_dispatch_full_result():
     assert steps >= 8
 
 
+def test_sse_follow_streams_until_done():
+    eid = _create()["event_id"]
+    r = client.get(f"/api/events/{eid}/stream")   # follow=1：一直推到终态
+    assert r.status_code == 200
+    payloads = [json.loads(ln[6:]) for ln in r.text.splitlines() if ln.startswith("data: ")]
+    assert payloads[-1]["action"] == "done"
+    assert payloads[-1]["state"] == "dispatched"
+    assert {p.get("tool") for p in payloads} >= {"read_venue", "broadcast"}
+
+
 def test_sse_stream_replays_trace():
     eid = _create()["event_id"]
     _wait_state(eid, {"dispatched"})
