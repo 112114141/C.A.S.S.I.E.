@@ -97,3 +97,27 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; ba
 .btn-approve { background: #b91c1c; color: #fff; }
 .dialog-actions button:disabled { opacity: .55; cursor: not-allowed; }
 .dialog-tip { margin-top: 10px; color: #6b7f9e; font-size: 11px; }
+
+/* ===== 视图工具条 / 2D 平面 / 3D 角标 ===== */
+.left { grid-template-rows: 42px 1fr 300px; }
+.scene-toolbar { display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #0c1526; border-bottom: 1px solid #1b2b42; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid #22354f; border-radius: 8px; overflow: hidden; }
+.seg-btn { background: #101c30; color: #9fb2cc; border: 0; border-right: 1px solid #22354f; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+.seg-btn:last-child { border-right: 0; }
+.seg-btn.on { background: #1d4ed8; color: #fff; }
+.seg-val { margin-left: 5px; opacity: .85; font-variant-numeric: tabular-nums; }
+
+.plan2d-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10px 10px 34px; }
+.plan2d { width: 100%; height: 100%; }
+.plan2d-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #6b7f9e; }
+.plan2d-legend { position: absolute; right: 10px; bottom: 34px; display: flex; flex-direction: column; gap: 3px; background: rgba(8, 16, 28, .82); border: 1px solid #1b2b42; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+.legend-row { display: flex; align-items: center; gap: 6px; color: #cbd5e1; }
+.legend-row .dot { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+
+.exit-tag { background: rgba(8, 16, 28, .85); border: 1px solid; border-radius: 6px; padding: 1px 5px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.hazard-tag { background: #7f1d1d; color: #fecaca; border-radius: 6px; padding: 1px 6px; font-size: 11px; white-space: nowrap; }
+.gl-legend { background: rgba(8, 16, 28, .78); border: 1px solid #1b2b42; border-radius: 8px; padding: 6px 8px; font-size: 11px; color: #cbd5e1; min-width: 92px; }
+.gl-legend-row { display: flex; align-items: center; gap: 5px; line-height: 1.7; }
+.gl-legend-row .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.gl-legend-row b { margin-left: auto; }
+.scene-hint { z-index: 2; }

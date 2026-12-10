@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import Building3D from './Building3D'
+import FloorPlan2D from './FloorPlan2D'
 import AgentTrace from './AgentTrace'
 import ConfirmDialog from './ConfirmDialog'
+import { buildNodeIndex, exitColorMap, planLines } from './geometry'
 import {
   confirmEvent,
   createEvent,
@@ -42,6 +44,8 @@ export default function App() {
   const [confirmBusy, setConfirmBusy] = useState(false)
   const [history, setHistory] = useState<any[]>([])
   const [voiceOn, setVoiceOn] = useState(true)
+  const [viewMode, setViewMode] = useState<'focus' | 'stack' | '2d'>('focus')
+  const [planKey, setPlanKey] = useState<'main' | 'alt1' | 'alt2'>('main')
   const [error, setError] = useState<string>('')
   const closeStream = useRef<null | (() => void)>(null)
 
@@ -145,6 +149,14 @@ export default function App() {
   const plans = detail?.plans
   const state = status?.state || 'standby'
 
+  const nodeIndex = useMemo(() => buildNodeIndex(venue), [venue])
+  const activePlan = plans ? plans[planKey] : null
+  const activeLines = useMemo(() => planLines(activePlan, nodeIndex), [activePlan, nodeIndex])
+  const exitColors = useMemo(() => exitColorMap(activePlan), [activePlan])
+  const hazard = detail?.input
+    ? { floor: detail.input.floor, x: detail.input.location?.x ?? 0, y: detail.input.location?.y ?? 0 }
+    : null
+
   return (
     <div className="app">
       <header className="topbar">
@@ -169,11 +181,55 @@ export default function App() {
 
       <main className="main">
         <section className="left">
-          <div className="scene">
-            <Building3D venue={venue} selectedLevel={selectedLevel} />
-            <div className="scene-hint">
-              整栋多层立体 · 当前 {selectedLevel}F（{detailTag}，* 为简化层）· 房间 {curFloor?.areas.length ?? '—'} · 楼梯 {stairCount} · 出口 {exitCount}
+          <div className="scene-toolbar">
+            <div className="seg">
+              <button className={'seg-btn' + (viewMode === 'focus' ? ' on' : '')}
+                      onClick={() => setViewMode('focus')}>3D 单层聚焦</button>
+              <button className={'seg-btn' + (viewMode === 'stack' ? ' on' : '')}
+                      onClick={() => setViewMode('stack')}>3D 分层展开</button>
+              <button className={'seg-btn' + (viewMode === '2d' ? ' on' : '')}
+                      onClick={() => setViewMode('2d')}>2D 平面</button>
             </div>
+            {plans && (
+              <div className="seg">
+                {(['main', 'alt1', 'alt2'] as const).map((k) => (
+                  <button key={k} className={'seg-btn' + (planKey === k ? ' on' : '')}
+                          onClick={() => setPlanKey(k)}>
+                    {k === 'main' ? '主方案' : k === 'alt1' ? '备选 1' : '备选 2'}
+                    {plans[k] && <span className="seg-val">{plans[k]!.max_utilization.toFixed(2)}</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="scene">
+            {viewMode === '2d' ? (
+              <FloorPlan2D floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard} />
+            ) : (
+              <Building3D venue={venue} selectedLevel={selectedLevel} mode={viewMode}
+                          plan={activePlan} hazard={hazard} />
+            )}
+            <div className="scene-hint">
+              当前 {selectedLevel}F（{detailTag}，* 为简化层）· 房间 {curFloor?.areas.length ?? '—'} · 楼梯 {stairCount} · 出口 {exitCount}
+              {viewMode !== '2d' && ' · 拖拽旋转 / 滚轮缩放'}
+            </div>
+            {activePlan && (
+              <div className="plan2d-legend">
+                {[...exitColors.entries()].map(([id, color]) => (
+                  <span key={id} className="legend-row">
+                    <span className="dot" style={{ background: color }} />
+                    {id.replace('exit_', '')}
+                    <b style={{ color: (activePlan.exit_utilization[id] ?? 0) > 0.9 ? '#fb7185' : '#34d399' }}>
+                      {((activePlan.exit_utilization[id] ?? 0) * 100).toFixed(0)}%
+                    </b>
+                  </span>
+                ))}
+                <span className="legend-row muted">
+                  {viewMode === '2d' ? '虚线=疏散路径 · 线宽=人数' : '管道=疏散路径 · 粗细=人数'}
+                </span>
+              </div>
+            )}
           </div>
           <div className="trace-wrap">
             <div className="trace-title">
