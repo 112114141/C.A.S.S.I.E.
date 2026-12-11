@@ -74,6 +74,78 @@ function Label({ text, color = '#0f172a', bg = 'rgba(255,255,255,.92)', height =
   )
 }
 
+/** 显示名：去掉括号里的方位后缀（方位已由图上位置表达），标签保留主体名称 */
+function dispName(name: string): string {
+  const cut = name.replace(/[（(][^）)]*[）)]/g, '').trim()
+  return cut || name
+}
+
+const TYPE_CN: Record<string, string> = {
+  classroom: '教室', lecture: '阶梯教室', hall: '报告厅', lobby: '门厅', meeting: '会议室',
+  lab: '实验室', office: '办公', restroom: '卫生间', elevator: '电梯',
+  corridor: '走廊', door_area: '门厅', void: '空区',
+}
+
+/** 房间文字直接铺在地面：每个房间都写全名 + 人数 + 类型，俯视即可读，不互相遮挡 */
+function makeFloorTextTexture(name: string, people: number, typeCn: string, aspect: number) {
+  const w = 512
+  const h = Math.max(96, Math.min(900, Math.round(w * aspect)))
+  const cv = document.createElement('canvas')
+  cv.width = w
+  cv.height = h
+  const g = cv.getContext('2d')
+  if (g) {
+    g.clearRect(0, 0, w, h)
+    g.textAlign = 'center'
+    g.textBaseline = 'middle'
+    g.lineJoin = 'round'
+    const per = name.length <= 4 ? name.length : Math.ceil(name.length / (name.length <= 8 ? 2 : 3))
+    const lines: string[] = []
+    for (let i = 0; i < name.length; i += per) lines.push(name.slice(i, i + per))
+    const maxLen = Math.max(...lines.map((s) => s.length))
+    const rowsW = lines.length + 0.8                     // 名称行 + 人数行（含行距余量）
+    let fs = Math.min((h * 0.9) / (rowsW * 1.3), (w * 0.9) / maxLen, 132)
+    fs = Math.max(12, fs)
+    const lineH = fs * 1.3
+    const totalH = lines.length * lineH + lineH * 0.8
+    const top = h / 2 - totalH / 2 + lineH / 2
+    lines.forEach((s, i) => {
+      g.font = `700 ${Math.round(fs)}px "Microsoft YaHei", "PingFang SC", sans-serif`
+      g.strokeStyle = 'rgba(255,255,255,.92)'
+      g.lineWidth = fs * 0.2
+      g.strokeText(s, w / 2, top + i * lineH)
+      g.fillStyle = '#0f172a'
+      g.fillText(s, w / 2, top + i * lineH)
+    })
+    const sub = people > 0 ? `${people} 人 · ${typeCn}` : typeCn
+    const fs2 = Math.max(18, fs * 0.6)
+    g.font = `600 ${Math.round(fs2)}px "Microsoft YaHei", "PingFang SC", sans-serif`
+    g.strokeStyle = 'rgba(255,255,255,.92)'
+    g.lineWidth = fs2 * 0.24
+    const subY = top + lines.length * lineH
+    g.strokeText(sub, w / 2, subY)
+    g.fillStyle = '#334155'
+    g.fillText(sub, w / 2, subY)
+  }
+  const tex = new THREE.CanvasTexture(cv)
+  tex.anisotropy = 8
+  return tex
+}
+
+function FloorText({ name, people, typeCn, bw, bh }: {
+  name: string; people: number; typeCn: string; bw: number; bh: number
+}) {
+  const tex = useMemo(() => makeFloorTextTexture(name, people, typeCn, bh / bw),
+    [name, people, typeCn, bw, bh])
+  useEffect(() => () => tex.dispose(), [tex])
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.155, 0]}>
+      <planeGeometry args={[bw * 0.95, bh * 0.95]} />
+      <meshBasicMaterial map={tex} transparent depthWrite={false} toneMapped={false} />
+    </mesh>
+  )
+}
+
 /** 房间墙段去重：相邻房间共墙只画一次，避免 z-fighting */
 function useWalls(rooms: VFloor['areas'], w: number, h: number) {
   return useMemo(() => {
@@ -200,13 +272,11 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
         </group>
       )}
 
-      {/* 房间地面色块 */}
-      {rooms.map((a, idx) => {
+      {/* 房间地面色块 + 地面文字（全名 / 人数 / 类型） */}
+      {rooms.map((a) => {
         const b = a.box!
         const bw = Math.max(0.6, b.x1 - b.x0)
         const bh = Math.max(0.6, b.y1 - b.y0)
-        const big = bw >= 7 && bh >= 4.2
-        const ly = 3.2 + (idx % 2) * 1.1   // 相邻房间标签高低交错，减少互相接叠
         return (
           <group key={a.id}>
             <mesh position={[(b.x0 + b.x1) / 2 - cx, 0.06, Z((b.y0 + b.y1) / 2)]}>
@@ -214,14 +284,10 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
               <meshStandardMaterial color={fillOf(a.type)} roughness={0.7}
                                     transparent opacity={active ? 1 : 0.35} />
             </mesh>
-            {active && big && (
+            {active && (
               <group position={[(b.x0 + b.x1) / 2 - cx, 0, Z((b.y0 + b.y1) / 2)]}>
-                {/* 归属引线：从房间地面指向标签，标签不再“悬空猜归属” */}
-                <mesh position={[0, ly / 2, 0]}>
-                  <cylinderGeometry args={[0.06, 0.06, ly, 6]} />
-                  <meshBasicMaterial color="#475569" transparent opacity={0.85} />
-                </mesh>
-                <Label text={`${a.name} · ${a.people}人`} height={2.6} y={ly + 0.7} />
+                <FloorText name={dispName(a.name)} people={a.people} typeCn={TYPE_CN[a.type] || a.type}
+                           bw={bw} bh={bh} />
               </group>
             )}
           </group>
@@ -243,7 +309,7 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
             <boxGeometry args={[2.4, 2.0, 2.4]} />
             <meshStandardMaterial color="#f59e0b" transparent opacity={active ? 0.75 : 0.3} roughness={0.6} />
           </mesh>
-          {active && <Label text="楼梯" color="#92400e" height={2.2} y={3.4} />}
+          {active && <Label text="楼梯" color="#92400e" height={1.9} y={3.0} />}
         </group>
       ))}
 
@@ -302,7 +368,7 @@ function FitView({ mode, floors, w, h }: { mode: ViewMode; floors: number; w: nu
     const contentW = stack ? w * 3.0 : w * 1.12
     const contentH = stack ? rows * 7 + h * 1.6 : h * 1.25
     const zoom = Math.max(2, Math.min(size.width / contentW, size.height / contentH))
-    camera.position.set(110, targetY + 95, 110)
+    camera.position.set(64, targetY + 152, 64)
     camera.zoom = zoom
     camera.near = -1000
     camera.far = 2000
@@ -350,7 +416,7 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard, p
     <div className="scene3d-host" ref={host}>
       <Canvas
         orthographic
-        camera={{ position: [110, 95, 110], zoom: 6, near: -1000, far: 2000 }}
+        camera={{ position: [64, 152, 64], zoom: 6, near: -1000, far: 2000 }}
         style={{ width: '100%', height: '100%', display: 'block', background: BG }}
         gl={{ antialias: true }}
         dpr={[1, 1.8]}
@@ -379,7 +445,7 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard, p
 
         <FitView mode={mode} floors={floors.length} w={w} h={h} />
         <OrbitControls makeDefault enableDamping dampingFactor={0.1}
-                       minZoom={2} maxZoom={40} maxPolarAngle={Math.PI / 2.05} />
+                       minZoom={2} maxZoom={40} minPolarAngle={0.08} maxPolarAngle={Math.PI * 0.30} />
       </Canvas>
     </div>
   )
