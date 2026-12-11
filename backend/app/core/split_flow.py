@@ -63,10 +63,24 @@ def _slim(p: dict) -> dict:
 
 
 def build_plans(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float = 1.0,
-                floors: Optional[Sequence[int]] = None) -> dict:
+                floors: Optional[Sequence[int]] = None,
+                capacity_factor: Optional[Dict[str, float]] = None,
+                split_weight: Optional[Dict[str, float]] = None) -> dict:
+    """分流方案。
+
+    capacity_factor / split_weight 是"自演进参数"（规格 7.5）：
+    - capacity_factor[eid] < 1：对该出口容量做保守化估计（-5% 记 0.95）；
+    - split_weight[eid] > 0：分流时给该出口加权（+1 记等效容量 +10%），
+      让转移更倾向把它当作泄压目标，避免每次都往同一个出口堆。
+    两个参数都直接进入 exits 有效容量，因此利用率与方案数值真实随之变化。
+    """
     routes = compute_routes(venue, hazard, crowd_scale, floors)
     people = _people_by_area(venue, crowd_scale)
-    exits = {n.id: (n.capacity_per_min if n.capacity_per_min else 120.0) for n in venue.exits()}
+    cap_factor = capacity_factor or {}
+    weights = split_weight or {}
+    raw_caps = {n.id: (n.capacity_per_min if n.capacity_per_min else 120.0) for n in venue.exits()}
+    exits = {eid: raw_caps[eid] * cap_factor.get(eid, 1.0) * (1.0 + 0.1 * weights.get(eid, 0.0))
+             for eid in raw_caps}
 
     # 1) 初始：每个区域按最短时间出口分配
     assignment: Dict[str, str] = {}

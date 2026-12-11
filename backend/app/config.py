@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     no_llm: bool = True
     port: int = 8000
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    # 决策引擎：auto（ReAct 优先，失败降级 Workflow/规则）/ react / workflow / rule
+    engine: str = "auto"
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)

@@ -5,6 +5,7 @@ import FloorPlan2D from './FloorPlan2D'
 import SceneBoundary, { webglAvailable } from './SceneBoundary'
 import AgentTrace from './AgentTrace'
 import ConfirmDialog from './ConfirmDialog'
+import DrillPanel from './DrillPanel'
 import { buildNodeIndex, exitColorMap, planLines } from './geometry'
 import {
   confirmEvent,
@@ -297,6 +298,16 @@ export default function App() {
             </button>
           </div>
 
+          <DrillPanel
+            floor={detail?.input?.floor ?? examples?.high_risk.floor ?? selectedLevel}
+            point={detail?.input?.location ?? examples?.high_risk.location ?? { x: 0, y: 0 }}
+            severity={detail?.input?.severity ?? examples?.high_risk.severity ?? 0.5}
+            crowdScale={detail?.input?.crowd_scale ?? examples?.high_risk.crowd_scale ?? 1}
+            developmentSpeed={detail?.input?.development_speed ?? examples?.high_risk.development_speed ?? 1}
+            busy={running}
+            onFloorChange={setSelectedLevel}
+          />
+
           {detail && (
             <div className="card">
               <div className="row-between">
@@ -314,6 +325,15 @@ export default function App() {
                 </div>
               )}
               {risk?.rules?.length ? <div className="muted small">规则：{risk.rules.join('、')}</div> : null}
+              {detail.engine?.engine && (
+                <div className="kv engine-line">
+                  引擎 <b className={'eng ' + (detail.engine.degraded ? 'eng-deg' : 'eng-ok')}>
+                    {detail.engine.engine}
+                  </b>
+                  {' '}· 工具调用 {detail.engine.tool_calls ?? 0} · 模型调用 {detail.engine.model_calls ?? 0}
+                  {detail.engine.filled_steps ? ` · 补算 ${detail.engine.filled_steps} 步` : ''}
+                </div>
+              )}
             </div>
           )}
 

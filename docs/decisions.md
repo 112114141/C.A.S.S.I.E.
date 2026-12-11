@@ -114,3 +114,32 @@
 - **路线渲染改为原生 three**：不再用 drei `Line`（Line2）与 `Html` 浮层，改用**圆柱段**沿路径绘制（半径 0.14–0.5m 随人数），既能控粗细，也去掉两个可疑的运行时依赖；出口利用率改用柱体颜色 + HTML 图例表达（3D/2D 共用一套图例）。
 - **方案联动**：工具条新增“主方案/备选1/备选2”切换（带各自最大利用率），3D 与 2D 同步按所选方案画路线；起火点取自事件输入坐标。
 - **已知待验证**：本机无法直接看图，控制台曾捕获一条 `Uncaught`（message 为空，疑为 R3F/ResizeObserver 类无害告警），已移除 Html/Line 依赖待复测；视觉效果需人工确认。
+
+## 9. Day6：openjiuwen 真接入（2026-12-11）
+
+- **三级引擎**（`backend/app/agents/engine.py`）：ReActAgent（真 LLM 自主编排）→ WorkflowAgent（确定性编排）→ 纯规则兜底。
+  前两级的所有步骤先写进 `buffer`，**只有整级成功才 flush**，失败立刻丢弃脏轨迹；成功但少调工具时由编排层补算，
+  轨迹里如实标「（补算）· openjiuwen WorkflowAgent」，不假装是模型调用。
+- **工具层**（`agents/tools.py`）：9 个 ToolCard = 6 个算法工具（read_venue / assess_threat / plan_routes /
+  optimize_flow / grade_risk / draft_broadcast）+ 3 个分支骨架（branch_decision / auto_dispatch / await_confirm）。
+  **ToolCard 的 name 必须是 ASCII**（网关校验只允许 `a-zA-Z0-9_-`，中文名会让模型调用 502），中文写在 description。
+- **事件循环**（`agents/runtime.py`）：事件线程不是主线程，`asyncio.run` 会报
+  `There is no current event loop in thread 'Thread-1'`；改为一个常驻 daemon loop + `run_coroutine_threadsafe`。
+  `Workflow` 对象也必须在 loop 线程内构造（内部取当前 loop）。
+- **Workflow 构图**（`agents/flow.py`）：自定义节点必须继承 `WorkflowComponent`（只继承 `ComponentExecutable` 会报
+  `'Stage' object has no attribute 'add_component'`）；`End` 的 `inputs_schema` 引用要写 `${node_id.key}`；
+  `WorkflowAgent` 用 `agent.add_workflows([flow])` 传实例，`flow.card` 是属性不是方法。
+- **全局资源表冲突（本轮实际踩到的坑）**：`Runner.resource_mgr` 是进程级单例。第二次事件复用同名 workflow id 会命中
+  上一次注册的旧图（旧 `DecisionRun` 闭包），轨迹写进已结束的事件、新事件只剩 3 步；同名工具也会把调用打到旧 run。
+  处理：workflow/agent id 每次加随机后缀、跑完 `remove_workflow`/`remove_agent` 释放；工具注册用
+  `add_tool(t, refresh=True)` 覆盖为本次闭包。
+- **演练自演进**（`core/drills.py` + `api/drills.py`）：3 轮人流（×1.0 / ×1.25 / ×1.5）各跑一遍完整算法，
+  某轮最大出口利用率超预警线就演进分流参数，第 4 遍复跑对比，**无改善即回滚**（`kept=false` 记原因）。
+  数值口径与规格差异：规格写「容量系数 −5%」，但容量下降必然抬高利用率、与「演进后数值下降」的验收相矛盾，
+  DEMO 改为 **+5%（增开应急通道）+ 其他出口权重 +1**，并在 `note` 里写明；预警线取 0.85、红线 0.9
+  （min-max 优化把最大利用率稳定压在 ≤0.9，规格的「>0.9 触发」在正常人流下几乎不可达）。
+- **测试口径**：`tests/conftest.py` 强制 `CASSIE_NO_LLM=true`，默认 34 passed + 1 skipped，可重复、不依赖本机网关；
+  真实 ReAct 链路用 `CASSIE_LIVE_LLM=1 pytest tests/test_react_live.py` 单独跑（实测 78s 通过，工具调用 6 / 模型调用 7）。
+- **前端**：轨迹每步显示生态组件徽章（ReActAgent 蓝 / WorkflowAgent 青 / HITL 分支灰 / 补算黄），事件卡片显示
+  「引擎 react · 工具调用 6 · 模型调用 7」；决策面板新增「演练模式 · 自演进」卡片（演进前后柱状对比 + 3 轮明细 +
+  演进日志 + 回滚原因）。

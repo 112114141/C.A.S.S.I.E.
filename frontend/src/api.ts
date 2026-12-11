@@ -7,6 +7,17 @@ export interface Health {
   openjiuwen_ok: boolean
   llm_ok: boolean
   no_llm: boolean
+  engine?: {
+    setting?: string
+    last?: string | null
+    mode?: string | null
+    degraded?: boolean
+    tool_calls?: number
+    model_calls?: number
+    error?: string | null
+  }
+  agents?: number
+  tools?: number
 }
 
 export interface Venue {
@@ -163,6 +174,15 @@ export interface EventDetail {
   risk?: EventRisk
   broadcast?: { text: string; channels: string[]; ts: string }
   decision?: { explain: string; plan_id: string }
+  engine?: {
+    engine?: string
+    mode?: string
+    tool_calls?: number
+    model_calls?: number
+    filled_steps?: number
+    degraded?: boolean
+    error?: string | null
+  }
   audit?: { ts: string; action: string; operator: string; plan_id?: string; reason?: string }[]
 }
 
@@ -266,4 +286,76 @@ export function openEventStream(
   }
   es.onerror = (e) => onError?.(e)
   return () => es.close()
+}
+
+// ---------- Day6 演练自演进 ----------
+
+export interface DrillRoundRow {
+  round: number
+  crowd_scale: number
+  max_utilization: number
+  top_exit?: string | null
+  top_exit_name: string
+  top_utilization: number
+  est_total_time_min: number
+  over_warn: boolean
+  over_red: boolean
+}
+
+export interface DrillEvolution {
+  round: number
+  exit: string
+  exit_name: string
+  trigger: string
+  action: string
+  before: number
+  trial_after: number
+  kept: boolean
+  reason: string
+}
+
+export interface DrillResult {
+  venue_id: string
+  hazard_room: string
+  floor: number
+  type: string
+  threshold: { warn: number; red: number }
+  rounds: DrillRoundRow[]
+  evolution: DrillEvolution[]
+  after: { round: number; crowd_scale: number; max_utilization: number; est_total_time_min: number; top_exit_name: string }[]
+  params: { capacity_factor: Record<string, number>; split_weight: Record<string, number> }
+  compare: {
+    before_max: number
+    after_max: number
+    before_avg: number
+    after_avg: number
+    max_drop_pct: number
+    avg_drop_pct: number
+    improved: boolean
+    evolved_exits: string[]
+  }
+  note: string
+}
+
+export async function runDrill(req: {
+  rounds?: number
+  floor: number
+  x: number
+  y: number
+  type?: string
+  severity?: number
+  crowd_scale?: number
+  development_speed?: number
+  floors?: number[]
+}): Promise<DrillResult> {
+  const r = await fetch(`${BASE}/api/drills`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ venue_id: 'venue_school', rounds: 3, ...req }),
+  })
+  if (!r.ok) {
+    const detail = await r.text()
+    throw new Error(`drill ${r.status}: ${detail}`)
+  }
+  return r.json()
 }
