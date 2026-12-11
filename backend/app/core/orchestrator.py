@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import os
 import threading
 import time
 import uuid
@@ -20,8 +21,15 @@ from .pipeline import TYPE_CN, DecisionRun, exit_name, window_of
 from .venue import load_venue
 
 TZ = timezone(timedelta(hours=8))
-STEP_DELAY = 0.18          # 演示节奏；SSE 可见逐步推进
-CONFIRM_TIMEOUT = 300.0    # 高风险等待人工确认的最长秒数
+def _env_float(name: str, default: float) -> float:
+    try:
+        return float(os.getenv(name, "") or default)
+    except (TypeError, ValueError):
+        return default
+
+
+STEP_DELAY = _env_float("CASSIE_STEP_DELAY", 0.18)   # 演示节奏；SSE 可见逐步推进（录屏时可调大到 0.6–0.8）
+CONFIRM_TIMEOUT = _env_float("CASSIE_CONFIRM_TIMEOUT", 300.0)  # 高风险等待人工确认的最长秒数
 
 # 兼容旧引用（events.py 历史使用 orchestrator.TYPE_CN / _window）
 _window = lambda floor: window_of(floor, 12)  # noqa: E731

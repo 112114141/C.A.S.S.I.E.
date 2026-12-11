@@ -26,6 +26,8 @@ services:
       CASSIE_API_KEY: ${CASSIE_API_KEY:-}
       CASSIE_MODEL_NAME: ${CASSIE_MODEL_NAME:-}
       CASSIE_LLM_SSL_VERIFY: ${CASSIE_LLM_SSL_VERIFY:-false}
+      # 轨迹步进节奏（秒）：0.18 为日常演示；录屏可调 0.6–0.8 便于看清每一步
+      CASSIE_STEP_DELAY: ${CASSIE_STEP_DELAY:-0.18}
       # 记忆库写到卷里，镜像内的 venue_school.json 留在 /repo/backend/app/data
       CASSIE_DB_PATH: /data/cassie_memory.db
     volumes:
