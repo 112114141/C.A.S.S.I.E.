@@ -1,0 +1,17 @@
+# 构建上下文排除项：镜像只要源码 + requirements
+.git
+.gitignore
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+frontend/node_modules
+frontend/dist
+backend/app/data/*.db
+backend/app/data/*.db-wal
+backend/app/data/*.db-shm
+docs
+demo
+presentation
+*.md
+_tmp*

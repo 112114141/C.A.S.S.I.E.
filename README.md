@@ -50,5 +50,25 @@ cd backend
 前端构建校验：`cd frontend && npm run build`。
 接口联调：启动后访问 `http://127.0.0.1:8000/docs`，事件链路见 `docs/events_pipeline.md`。
 
+## Docker 一键部署（推荐给评委）
+```bash
+docker compose up -d --build        # 首次约 3–10 分钟（拉镜像 + 装依赖）
+# 打开 http://127.0.0.1:8000/
+```
+容器默认 `CASSIE_NO_LLM=true`，无模型也能完整演示（走 WorkflowAgent + 规则，数值不减）；
+接真模型时在 shell 里导出 `CASSIE_NO_LLM=false CASSIE_API_BASE=... CASSIE_API_KEY=... CASSIE_MODEL_NAME=...` 再起。
+前端以同源相对路径请求 `/api`，容器映射到任意端口（`8000:8000` 或自定义）都能直接用，无需改 CORS。
+详见 `docs/deployment.md`。
+
 ## 状态
-Day5 完成：前端事件链路 UI（场景 A/B 触发、AgentTrace 实时轨迹、高风险确认弹窗三方案对比、广播文案+语音播报、决策解释、历史参照、SMH 状态灯）+ 3D/2D 疏散可视化（路线、出口利用率热力、火点），后端单端口托管前端；本地 DeepSeek 兼容网关已接通（`deepseek-v4.1-flash-1017`）。1–4F 几何已按图复核重构（`docs/decisions.md §8`）。下一步：openjiuwen 真接入（ReActAgent/WorkflowAgent/JiuwenMemory）、`/api/drills`、Docker 镜像与必交文档。
+**Day6 完成（v0.6.0-day6）**：openjiuwen 0.1.22 真接入 —— `ReActAgent` 自主编排 6 个算法工具（回调采集思考与工具出入参）、
+`WorkflowAgent` 固定图 + 条件边、`ToolCard/LocalFunction` 9 张工具卡、`Runner` 资源管理；三级降级（ReAct → Workflow → 规则）
+失败不污染轨迹、缺步补算如实标注；`POST /api/drills` 演练自演进（3 轮人流 + 复跑校验 + 无改善回滚）；
+前端轨迹带生态组件徽章、事件卡片显示「引擎 react · 工具调用 6 · 模型调用 7」、决策面板新增演练对比卡片。
+
+Day5：前端事件链路 UI（场景 A/B、AgentTrace 实时轨迹、高风险确认弹窗三方案对比、广播+语音、决策解释、历史参照、状态灯）
++ 3D/2D 疏散可视化；Day1–4：算法库（危险半径/Dijkstra/min-max 分流/风险分级）、12 层场所数据、SQLite 四层记忆、事件状态机与 SSE。
+
+测试：`pytest` **34 passed, 1 skipped**（默认走确定性引擎，约 8s 可重复）；真机 LLM 链路
+`CASSIE_LIVE_LLM=1 pytest tests/test_react_live.py`（约 78s）。
+已知限制与后续规划见 `docs/technical_solution.md §9`；可视化观感仍在打磨（已列入 backlog）。

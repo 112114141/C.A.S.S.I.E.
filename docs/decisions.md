@@ -143,3 +143,26 @@
 - **前端**：轨迹每步显示生态组件徽章（ReActAgent 蓝 / WorkflowAgent 青 / HITL 分支灰 / 补算黄），事件卡片显示
   「引擎 react · 工具调用 6 · 模型调用 7」；决策面板新增「演练模式 · 自演进」卡片（演进前后柱状对比 + 3 轮明细 +
   演进日志 + 回滚原因）。
+
+## 10. Day8：Docker 化与部署形态（2026-12-11）
+
+1. **单镜像承载前后端**：`backend/Dockerfile` 多阶段构建（node:22 构建 dist → python:3.12-slim 运行），
+   容器内布局 `/repo/backend` + `/repo/frontend/dist`，与 `main.py` 中 `parents[2]/frontend/dist` 一致。
+   对外只暴露 8000 一个端口，评委 `docker compose up -d` 一条命令即可打开页面。
+2. **数据与镜像分离**：`CASSIE_DB_PATH=/data/cassie_memory.db` + `cassie_data` 卷；
+   `memory.py` 首次启动 `mkdir(parents=True)`，避免卷遮蔽镜像内 `venue_school.json`。
+   注意卷只挂 `/data`，不挂 `/repo/backend/app/data`，否则会盖掉场所数据。
+3. **前端改为同源相对路径**（重要）：`api.ts` 的 `BASE` 由 `http://localhost:8000` 改为 `''`，
+   dev 由 `vite.config.ts` 的 `/api` proxy 转发。
+   原因：容器内 `.env` 不随镜像分发，`cors_origins` 回落到默认白名单（只含 5173），
+   而页面在 `127.0.0.1:8000` 请求 `http://localhost:8000` 属跨源 → 浏览器拦截 → 页面「后端未连接 Failed to fetch」，
+   而 curl 一切正常（curl 不做 CORS 校验）。同源相对路径同时解决「换端口/换 host 就坏」的部署脆弱性。
+4. **CORS 默认值放宽**：`cors_origins` 默认加入 4173/8000 的 localhost 与 127.0.0.1，作为 dev/自定义部署兜底。
+5. **镜像源**：首次 `docker build` 因 Docker Hub 502 失败，在 `~/.docker/daemon.json` 配 `registry-mirrors`
+   （`docker.1panel.live` 实测可用）后重建成功，镜像 `cassie-demo:0.6.0` 约 309MB。
+6. **容器默认降级**：`CASSIE_NO_LLM=true` → `engine=workflow`，链路完整、数值不减；
+   真机 ReAct 演示用本机 uvicorn（本机 LLM 网关在容器内不可达，除非配 `host.docker.internal`）。
+7. **验收证据**：容器 health `0.6.0-day6 / ui true`；POST 事件 11 步 `engine=workflow`；
+   `/api/history` 有 L1+L3；`/api/drills` 3 轮 2 演进 `0.895→0.863`；
+   CDP 浏览器实测：12 个楼层按钮、canvas 1848×649、场景 A 轨迹 11 步（WorkflowAgent/HITL/下发徽章）、
+   广播与决策解释齐全、2D 视图 94 条路径、控制台零错误。

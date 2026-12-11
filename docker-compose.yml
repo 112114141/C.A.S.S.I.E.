@@ -1,22 +1,36 @@
+# C.A.S.S.I.E. 一键部署（单容器：前端构建产物由后端 StaticFiles 托管）
+#
+# 起：  docker compose up -d --build
+# 看：  http://127.0.0.1:8000/   ·   curl http://127.0.0.1:8000/api/health
+# 停：  docker compose down          （保留记忆卷）
+# 清：  docker compose down -v       （连记忆卷一起删）
+#
+# LLM：默认 CASSIE_NO_LLM=true 走确定性引擎（WorkflowAgent/规则），开箱即跑；
+#      要接真模型时在 shell 里导出 CASSIE_API_BASE / CASSIE_API_KEY / CASSIE_MODEL_NAME
+#      并设 CASSIE_NO_LLM=false（详见 docs/deployment.md）。
+
 services:
-  backend:
-    build: ./backend
+  cassie:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: cassie-demo:0.6.0
+    container_name: cassie
     ports:
       - "8000:8000"
     environment:
-      - NO_LLM=${NO_LLM:-true}
-    env_file:
-      - ./backend/.env
+      CASSIE_NO_LLM: ${CASSIE_NO_LLM:-true}
+      CASSIE_ENGINE: ${CASSIE_ENGINE:-auto}
+      CASSIE_MODEL_PROVIDER: ${CASSIE_MODEL_PROVIDER:-openai}
+      CASSIE_API_BASE: ${CASSIE_API_BASE:-}
+      CASSIE_API_KEY: ${CASSIE_API_KEY:-}
+      CASSIE_MODEL_NAME: ${CASSIE_MODEL_NAME:-}
+      CASSIE_LLM_SSL_VERIFY: ${CASSIE_LLM_SSL_VERIFY:-false}
+      # 记忆库写到卷里，镜像内的 venue_school.json 留在 /repo/backend/app/data
+      CASSIE_DB_PATH: /data/cassie_memory.db
+    volumes:
+      - cassie_data:/data
     restart: unless-stopped
 
-  frontend:
-    image: node:20-alpine
-    working_dir: /app
-    volumes:
-      - ./frontend:/app
-    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
-    ports:
-      - "5173:5173"
-    depends_on:
-      - backend
-    restart: unless-stopped
+volumes:
+  cassie_data:

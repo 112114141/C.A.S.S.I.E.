@@ -43,7 +43,11 @@ class Settings(BaseSettings):
     # 开关 / 服务
     no_llm: bool = True
     port: int = 8000
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origins: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:4173,http://127.0.0.1:4173,"
+        "http://localhost:8000,http://127.0.0.1:8000"
+    )
     # 决策引擎：auto（ReAct 优先，失败降级 Workflow/规则）/ react / workflow / rule
     engine: str = "auto"
 

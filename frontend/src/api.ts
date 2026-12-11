@@ -1,4 +1,6 @@
-const BASE: string = (import.meta as any).env?.VITE_API_BASE || 'http://localhost:8000'
+// 默认走同源相对路径（后端单端口托管 dist，容器/任意 host:port 都可用，不产生跨源）。
+// dev 模式由 vite proxy 转发 /api → 127.0.0.1:8000；需要指向外部后端时设 VITE_API_BASE。
+const BASE: string = ((import.meta as any).env?.VITE_API_BASE || '').replace(/\/+$/, '')
 
 export interface Health {
   status: string

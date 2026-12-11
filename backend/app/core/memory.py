@@ -10,12 +10,17 @@ L3 venue_profiles    场所画像（历史最大人流/最大利用率/平均疏
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import threading
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-DB_PATH = Path(__file__).resolve().parent.parent / "data" / "cassie_memory.db"
+# 默认落在 backend/app/data（与 venue_school.json 同目录）；
+# 容器部署时用 CASSIE_DB_PATH 指到挂载卷（避免 volume 遮蔽镜像内的场所数据）
+DB_PATH = Path(os.environ.get("CASSIE_DB_PATH")
+               or Path(__file__).resolve().parent.parent / "data" / "cassie_memory.db")
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 _lock = threading.Lock()
 
 SCHEMA = """
