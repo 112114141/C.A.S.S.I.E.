@@ -400,7 +400,7 @@ export default function App() {
       </main>
 
       <footer className="bottombar">
-        <span>openjiuwen 生态：ReActAgent · WorkflowAgent · JiuwenMemory(L0–L3)</span>
+        <span>openjiuwen 生态：ReActAgent · WorkflowAgent · ToolCard ×9 ｜ 记忆 L0–L3（本地 SQLite）</span>
         <span className="muted">｜感知 → 威胁评估 → 路线规划 → 分流 → 分级 → 确认 → 广播</span>
       </footer>
 

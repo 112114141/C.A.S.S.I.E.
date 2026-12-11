@@ -1,19 +1,130 @@
 # 生态使用与贡献说明
 
-> 结构对齐官方《DEMO 提交材料》样例（ecosystem/ecosystem_report.md）。内容在 Day7 完善。
+> 团队：四校联盟CASSIE ｜ 作品：C.A.S.S.I.E. 应急疏散中央自主决策 ｜ 更新：2026-12-11（Day6 完成 openjiuwen 真接入）
 
 ## 一、生态使用情况
 
 ### 1.1 使用的 openJiuwen 框架能力
 
+运行版本：**openjiuwen 0.1.22**（`/api/health` 的 `openjiuwen` 字段实证）。
+
+| openJiuwen 组件 | 在 CASSIE 中承担的职责 | 代码位置 |
+| --- | --- | --- |
+| `ReActAgent` + `AgentCard` + `ReActAgentConfig` | 主决策智能体：由 LLM 自主决定「下一步调哪个工具」，把固定流程变成可推理的编排 | `backend/app/agents/cdm.py:48`、`:68` |
+| `AgentCallbackEvent.AFTER_MODEL_CALL` / `AFTER_TOOL_CALL`（rail 回调） | 采集模型思考与工具调用结果，转成前端 SSE 轨迹（思考 / 工具 / 观察三元组） | `backend/app/agents/cdm.py:87`、`:88`；`backend/app/agents/trace.py:35` |
+| `ToolCard` + `LocalFunction` | 把 6 个疏散算法封装成可被模型调用的工具（9 张卡含 3 个分支骨架） | `backend/app/agents/tools.py:88`、`:89` |
+| `Runner.resource_mgr.add_tool(..., refresh=True)` | 把工具注册进框架资源表；`refresh=True` 保证每次事件用本次 `DecisionRun` 闭包 | `backend/app/agents/cdm.py:58` |
+| `Runner.run_agent` | 驱动 ReActAgent 与 WorkflowAgent 执行（含超时保护） | `cdm.py:89`、`flow.py:144` |
+| `Workflow` + `WorkflowCard` + `Start`/`End`/`EndConfig` | 确定性编排图：感知→威胁→路线→分流→分级→分支→广播 | `backend/app/agents/flow.py:34`、`:41` |
+| `WorkflowComponent`（自定义节点基类） | 每个算法步骤作为图节点，节点内直接算算法并回写轨迹 | `flow.py:44` 起的 `Stage` 类 |
+| `add_conditional_connection`（条件边） | 按风险等级路由到「自动下发」或「待人工确认」 | `flow.py:106` 的 `router`、`:109` |
+| `WorkflowAgent` | 把上述图交给智能体托管执行，失败时回退 `Runner.run_workflow` | `flow.py:138`、`:149` |
+| `Runner.resource_mgr.remove_workflow` / `remove_agent` | 每事件唯一 id，跑完释放，避免进程级资源表膨胀/串号 | `flow.py:153`、`:154` |
+| `Runner.run_workflow`（降级路径） | `WorkflowAgent` 不可用时的兜底执行器 | `flow.py:149` |
+
 ### 1.2 接入方式及调用链路
 
+**主链路（真 LLM，ReActAgent）**
+
+```
+前端「场景 A/B」→ POST /api/events            (backend/app/api/events.py)
+  → orchestrator._run 事件线程              (backend/app/core/orchestrator.py:132)
+    → agents.engine.run_decision(run, emit) (backend/app/agents/engine.py:87)
+      → cdm.build_agent(run)                (tools.py:39 生成 9 张 ToolCard → add_tool refresh=True)
+      → ReActAgent 循环：模型选工具 → 工具算算法 → 回调收集轨迹
+      → trace.finish() 产出「AI 决策摘要」
+    → 缺步补算 _fill_missing()               (engine.py:72，如实标「（补算）」)
+  → SSE /api/events/{id}/stream → 前端 AgentTrace（每步带生态组件徽章）
+```
+
+**降级链路（无 LLM / 模型超时 / 调用不足 3 次工具）**
+
+```
+engine.run_decision → flow.run_workflow → WorkflowAgent（唯一 flow id）→ 失败则 Runner.run_workflow
+  → 仍失败 → RULE_STEPS 纯规则兜底（component = rule-fallback）
+```
+
+三级引擎共用同一套算法（`backend/app/core/pipeline.py` 的 `DecisionRun`），因此**降级只影响「谁来编排」，不影响数值结果**。
+
+**事件循环**：事件跑在 FastAPI 的普通线程里，没有 current event loop，`asyncio.run` 会报
+`There is no current event loop in thread 'Thread-1 (_run)'`；`backend/app/agents/runtime.py:20` 建了一个常驻
+daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`），ReAct 与 Workflow 都走它。
+
 ### 1.3 使用生态能力前后的效果或效率变化
+
+| 维度 | 接入前（Day5 纯规则流水线） | 接入后（Day6 ReActAgent + WorkflowAgent） |
+| --- | --- | --- |
+| 编排方式 | 代码写死 9 步 | 模型自主选择工具顺序，可解释「为什么先算危险半径再算路径」 |
+| 轨迹可信度 | 只有固定文案 | 模型思考（AFTER_MODEL_CALL）+ 工具真实出入参（AFTER_TOOL_CALL）双证据 |
+| 降级能力 | 无（崩了就是崩了） | 三级降级：ReAct → WorkflowAgent → 规则；失败轨迹整段丢弃不污染 UI |
+| 界面可见性 | 无 | 每步生态组件徽章 + 事件卡片「引擎 react · 工具调用 6 · 模型调用 7」 |
+| 自演进 | 无 | `POST /api/drills`：3 轮人流各跑一遍，超预警线演进参数并**复跑校验，无改善即回滚** |
+
+实测证据（2026-12-11）：
+
+- 真机 ReAct（本机 DeepSeek 网关）：一次事件 **10 步、工具调用 6 次、模型调用 7 次**，无补算步，`degraded=false`；
+  轨迹第 1–7 步组件标 `ReActAgent`，第 6 步 `branch_decision`、第 7 步 `auto_dispatch` 走分支。
+- 降级（`CASSIE_NO_LLM=true`）：同一事件 11 步，前 8 步组件标 `WorkflowAgent`，数值与真机一致。
+- 回归：`pytest` **34 passed, 1 skipped**（默认走确定性引擎，7.9s 可重复）；真机链路
+  `CASSIE_LIVE_LLM=1 pytest tests/test_react_live.py` **1 passed in 78s**。
+- 演练：3 轮（×1.0/×1.25/×1.5）最大出口利用率 0.900→0.897（1F，-0.33%，R2 因参数场景级而上升已在 UI 明示）；
+  3F 场景曾达 **0.898→0.885（-1.45%，均值 -2.24%）**，演进两处出口并保留。
+
+**未使用的生态能力（如实说明）**：`JiuwenMemory` 未接入。L0–L3 记忆层当前是自研 SQLite 实现
+（`backend/app/core/memory.py`，WAL + 审计表），接口上预留了替换点（`memory.py:8` 注释）；理由是 DEMO 需要
+跨进程持久化、SQL 审计查询与 `/api/history` 历史参照，接入官方记忆服务会引入额外部署依赖，放在
+「部署方案确定后」的后续工作里。
 
 ## 二、生态贡献情况
 
 ### 2.1 贡献的生态资产
 
+- **9 张可复用 ToolCard 定义范式**（`backend/app/agents/tools.py`）：把「纯算法函数」封成模型可调工具时，参数 schema
+  全部可省略（`_obj`、`tools.py:35`），工具名必须 ASCII（中文放 description），否则网关返回
+  `Function name must contain only a-z, A-Z, 0-9, underscores and dashes`。
+- **三级降级 + buffer 提交范式**（`engine.py:87`）：先写 buffer、整级成功才 flush，避免半截轨迹污染前端；
+  模型少调工具时补算并标注，不伪装成模型输出。
+- **WorkflowComponent 自定义节点范式**（`flow.py:44`）：节点内同步算算法 + 写回轨迹，条件边用 router 返回目标 id。
+- **本次踩到并规避的两个框架级坑**（已写入 `docs/decisions.md` 第 9 节，准备以 issue 反馈）：
+  1. 非主线程调用 `Runner.run_agent` 需要自建事件循环；
+  2. `Runner.resource_mgr` 是进程级单例，同名 workflow / 工具会命中上一次注册的实例（闭包串号），
+     表现为「第二个事件只有 3 步轨迹」；建议框架在 `add_*` 时给出显式覆盖语义或实例作用域提示。
+
 ### 2.2 issue / PR
 
+- 计划向 openJiuwen 仓库提交 1 个 issue（上述资源表同名覆盖 + 非主线程 loop），附最小复现脚本
+  （`backend/tests/test_react_live.py` 精简版）。
+- 计划提交 1 个文档类 PR：在 ToolCard 文档补充「name 必须 ASCII，中文写 description」的网关限制说明。
+- 仓库可见性与社区提交窗口：**待定**（当前仓库为 private，按团队安排收尾阶段统一公开后再提交 issue/PR）。
+
 ### 2.3 使用说明与调用示例
+
+```bash
+# 1) 起后端（LLM 走 backend/.env；评委机器可设 CASSIE_NO_LLM=true 走降级）
+cd backend && .venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+# 2) 看引擎状态（setting = auto/react/workflow/rule，last = 上次实际使用的引擎）
+curl http://127.0.0.1:8000/api/engine
+
+# 3) 触发一次事件（低风险 → 自动下发）
+curl -X POST http://127.0.0.1:8000/api/events -H "Content-Type: application/json" \
+  -d "{\"venue_id\":\"venue_school\",\"type\":\"fire\",\"floor\":1,\"x\":8.75,\"y\":9.5,\"severity\":0.35,\"crowd_scale\":1.0,\"floors\":[1,2]}"
+
+# 4) 自演进演练（3 轮，超预警线演进参数并复跑校验）
+curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json" \
+  -d "{\"venue_id\":\"venue_school\",\"rounds\":3,\"floor\":3,\"x\":8.75,\"y\":9.5,\"type\":\"fire\",\"severity\":0.6}"
+```
+
+工具清单（9 张 ToolCard，名字即 `id`）：
+
+| 工具 | 作用 | 对应算法 |
+| --- | --- | --- |
+| `read_venue` | 读取场所、本层房间数、在楼人数、出口容量 | `pipeline.py` step_perception |
+| `assess_threat` | R=R0(0.5+s)(1+0.3vt)，输出半径/受影响节点/暴露人数 | `core/threat_model.py` |
+| `plan_routes` | 多源 Dijkstra 搜索到各出口的可用路径 | `core/graph.py` |
+| `optimize_flow` | min-max 出口分流优化（≤10 轮区域组转移） | `core/split_flow.py` |
+| `grade_risk` | 0.4 严重度 + 0.3 密度 + 0.2 暴露比 + 0.1 出口距离，输出等级与置信度 | `core/risk_rules.py` |
+| `draft_broadcast` | 按主方案生成中文广播与决策解释 | `pipeline.py` |
+| `branch_decision` | 按风险等级选择分支（高风险→人工确认） | `flow.py:79` 节点 |
+| `auto_dispatch` | 中/低风险自动下发 | `flow.py:85` 节点 |
+| `await_confirm` | 高风险置为待人工确认（阻塞等待仍在 orchestrator 线程） | `flow.py:89` 节点 |
