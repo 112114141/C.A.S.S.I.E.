@@ -1,7 +1,7 @@
 # openJiuwen 社区反馈草案（issue / PR）
 
-> 状态：**草案，待仓库公开后提交**。仓库当前为 private（团队安排收尾阶段统一公开）。
-> 环境：openjiuwen **0.1.22** ｜ Python 3.12.10 ｜ Windows 10 ｜ 模型走 OpenAI 兼容网关。
+> 状态：**草案，待我方仓库公开、并签 CLA 后提交**（目标仓：AtomGit `openJiuwen/agent-core`，https://atomgit.com/openJiuwen/agent-core）。
+> 环境：openjiuwen **0.1.22**（已对照官方仓 HEAD `6b29a03` 核对）｜ Python 3.12.10 ｜ Windows 10 ｜ 模型走 OpenAI 兼容网关。
 
 ## 一、Issue 草案：两个会让 agent 串号/直接报错的行为
 

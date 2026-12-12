@@ -1,6 +1,6 @@
 # 生态使用与贡献说明
 
-> 团队：四校联盟CASSIE ｜ 作品：C.A.S.S.I.E. 应急疏散中央自主决策 ｜ 更新：2026-12-11（Day6 完成 openjiuwen 真接入）
+> 团队：四校联盟CASSIE ｜ 作品：C.A.S.S.I.E. 应急疏散中央自主决策 ｜ 更新：2026-12-11（Day6 完成 openjiuwen 真接入）；2026-12-12 对照 AtomGit 官方仓 `openJiuwen/agent-core`（0.1.22）核对 API、验证官方 HITL Rail
 
 ## 一、生态使用情况
 
@@ -21,6 +21,7 @@
 | `WorkflowAgent` | 把上述图交给智能体托管执行，失败时回退 `Runner.run_workflow` | `flow.py:138`、`:149` |
 | `Runner.resource_mgr.remove_workflow` / `remove_agent` | 每事件唯一 id，跑完释放，避免进程级资源表膨胀/串号 | `flow.py:153`、`:154` |
 | `Runner.run_workflow`（降级路径） | `WorkflowAgent` 不可用时的兜底执行器 | `flow.py:149` |
+| `ConfirmInterruptRail` / `AskUserRail`（官方 HITL，`openjiuwen.harness.rails`） | 敏感工具执行前的人工确认（`result_type="interrupt"` → `InteractiveInput` 恢复）；本项目已验证可注册到 core `ReActAgent`，运行时高风险确认仍用自研多方案 `ConfirmDialog`（如实标注边界，见 `docs/decisions.md` §1 微调2、§11） | `backend/tests/test_confirm_rail.py`（3 passed） |
 
 ### 1.2 接入方式及调用链路
 
@@ -75,6 +76,19 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
 跨进程持久化、SQL 审计查询与 `/api/history` 历史参照，接入官方记忆服务会引入额外部署依赖，放在
 「部署方案确定后」的后续工作里。
 
+### 1.4 官方文档核对（2026-12-12）
+
+- 来源：AtomGit 官方仓 **`openJiuwen/agent-core`**（https://atomgit.com/openJiuwen/agent-core），openjiuwen
+  **0.1.22**，核对时 HEAD `6b29a03`；官网 https://www.openjiuwen.com 。网页正面被 WAF 拦（HTTP 418），
+  改用 `git clone` 读取源码与 `docs/zh`。
+- 核对范围：`智能体/构建ReActAgent`、`智能体/构建WorkflowAgent`、`高阶用法/人机交互`
+  （`ConfirmInterruptRail`/`AskUserRail`）、`高阶用法/异步回调框架`、`高阶用法/执行器Runner`、
+  `高阶用法/Checkpointer检查点机制`、`智能体团队`、`自演进`。
+- 结论：本文所用 API 与官方 README 一致；与官方有两点差异已如实说明——① `JiuwenMemory` 未接入
+  （自研 SQLite 等价，替换点已留）；② 高风险确认运行时用自研 `ConfirmDialog`（官方 `ConfirmPayload`
+  只有 `approved/feedback`，不支持多方案选择），官方 Rail 已用单测验证可接入。详见 `docs/references.md` §5、
+  `docs/decisions.md` §11。
+
 ## 二、生态贡献情况
 
 ### 2.1 贡献的生态资产
@@ -85,6 +99,8 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
 - **三级降级 + buffer 提交范式**（`engine.py:87`）：先写 buffer、整级成功才 flush，避免半截轨迹污染前端；
   模型少调工具时补算并标注，不伪装成模型输出。
 - **WorkflowComponent 自定义节点范式**（`flow.py:44`）：节点内同步算算法 + 写回轨迹，条件边用 router 返回目标 id。
+- **官方 HITL Rail 接入验证**（`backend/tests/test_confirm_rail.py`）：证明 `ConfirmInterruptRail` 能注册到 core
+  `ReActAgent`，并完成 interrupt / approve / reject 三种决策（3 passed），供想做「敏感工具执行前确认」的团队直接参考。
 - **本次踩到并规避的两个框架级坑**（已写入 `docs/decisions.md` 第 9 节，准备以 issue 反馈）：
   1. 非主线程调用 `Runner.run_agent` 需要自建事件循环；
   2. `Runner.resource_mgr` 是进程级单例，同名 workflow / 工具会命中上一次注册的实例（闭包串号），
@@ -95,7 +111,9 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
 - 计划向 openJiuwen 仓库提交 1 个 issue（上述资源表同名覆盖 + 非主线程 loop），附最小复现脚本
   （`backend/tests/test_react_live.py` 精简版）。
 - 计划提交 1 个文档类 PR：在 ToolCard 文档补充「name 必须 ASCII，中文写 description」的网关限制说明。
-- 仓库可见性与社区提交窗口：**待定**（当前仓库为 private，按团队安排收尾阶段统一公开后再提交 issue/PR）。
+- 目标仓库：AtomGit **`openJiuwen/agent-core`**（https://atomgit.com/openJiuwen/agent-core）；issue 标题与最小复现
+  见 `ecosystem/openjiuwen_issue_draft.md`。
+- 仓库可见性与社区提交窗口：**待定**（我方本仓当前为 private，按团队安排收尾阶段统一公开后再提交 issue/PR；提交前需签署 CLA）。
 
 ### 2.3 使用说明与调用示例
 

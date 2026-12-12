@@ -48,3 +48,25 @@ URL：https://gf.cabr-fire.com/article-27251.htm （抓取时间 2026-12-10）
 - [ ] 3 个事故案例的官方调查报告
 
 > 用途声明：DEMO 与答辩中引用本文件内容时，只引用 §1 已核对条款；§3/§4 未补齐前不对外引用。
+
+## 5. openJiuwen 官方来源（2026-12-12 核对）
+
+| 项 | 值 |
+| --- | --- |
+| 官方源码仓 | https://atomgit.com/openJiuwen/agent-core （AtomGit，开放原子开源基金会托管） |
+| 核对版本 | openjiuwen **0.1.22**（与 `backend/requirements.txt` 一致），核对时 HEAD `6b29a03` |
+| 官网 / 文档门户 | https://www.openjiuwen.com ｜ https://openjiuwen.com |
+| PyPI | `pip install openjiuwen`（要求 Python 3.11–3.13） |
+| 核对方式 | 网页正面被 WAF 拦截（HTTP 418），改用 `git clone` 读取源码与 `docs/zh` |
+
+已核对的官方文档（`docs/zh/2.开发指南/` 下）：
+
+- `智能体/构建ReActAgent.md`、`智能体/构建WorkflowAgent.md`
+- `高阶用法/人机交互.md`（`ConfirmInterruptRail` / `AskUserRail`，Rail 拦截式 HITL）
+- `高阶用法/异步回调框架.md`、`高阶用法/执行器Runner.md`、`高阶用法/Checkpointer检查点机制.md`
+- `智能体团队/`（AgentTeams、Team Organization）、`自演进/`（Agent Skills / Swarm Skills）
+
+核对结论：项目所用的 `ReActAgent` / `ReActAgentConfig` / `AgentCard`、`ToolCard` / `LocalFunction`、
+`Runner.resource_mgr`、`Workflow` / `Start` / `End` / `WorkflowComponent`、`WorkflowAgent.add_workflows`、
+`Runner.run_agent` 与官方 README 用法一致；官方 HITL（`ConfirmInterruptRail` / `AskUserRail`）与我们在
+`backend/tests/test_confirm_rail.py` 的接入验证一致。详见 `docs/decisions.md` §11。

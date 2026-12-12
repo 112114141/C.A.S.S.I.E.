@@ -78,6 +78,12 @@ run_decision(run, emit)
 - 阻塞等待 300s，超时 `expired`；选择备选时按新方案重新生成广播与解释，并写入审计表；
 - 弹窗常挂载 + 隐藏态按钮 `disabled`，避免程序化点击导致 409（`event state is running, not awaiting_confirm`）。
 
+> **与官方 HITL 的关系**：openjiuwen 官方提供 `ConfirmInterruptRail` / `AskUserRail`（`openjiuwen.harness.rails`，
+> 基于 Rail 拦截器：`Runner.run_agent` 返回 `result_type="interrupt"` 后带 `InteractiveInput` 恢复执行）。
+> 其 `ConfirmPayload` 只有 `approved / feedback / auto_confirm`，无法表达本项目的「主方案 / 备选1 / 备选2」多方案选择，
+> 故运行时用自研 `ConfirmDialog`；官方 Rail 的**可接入性**已由 `backend/tests/test_confirm_rail.py` 验证（3 passed），
+> 后续若要给「广播下发」这类敏感工具加工具级确认，可直接 `register_rail(ConfirmInterruptRail(tool_names=[...]))`。
+
 ### 2.7 演练自演进（`core/drills.py` + `POST /api/drills`）
 
 - 3 轮人流（×1.0 / ×1.25 / ×1.5）各跑一遍完整算法，记录当轮最大出口利用率与拥堵出口；
@@ -91,6 +97,7 @@ run_decision(run, emit)
 SQLite（WAL）：`raw_logs`（L0）、`event_summaries`（L1）、`structured_decisions`（L2）、`venue_profiles`（L3）+ `audit`。
 **先落库再置终态**，保证前端看到 `dispatched` 时 `/api/history` 已可检索；L3 画像用于「历史参照」卡片。
 容器部署时用 `CASSIE_DB_PATH` 把库指到挂载卷（避免 volume 遮蔽镜像内的 `venue_school.json`）。
+- **官方对应**：`JiuwenMemory`（L0–L3 记忆）+ `Checkpointer`（Session 断点持久化）。本 DEMO 用 SQLite 等价实现，`memory.py` 预留替换点；未接官方记忆服务（理由见 §6 与 `ecosystem/ecosystem_report.md` §1.3）。
 
 ## 3. Agent 任务执行及协作机制
 
@@ -115,7 +122,8 @@ SQLite（WAL）：`raw_logs`（L0）、`event_summaries`（L1）、`structured_d
   「每步只调一个工具，先写一句目的」，实测一次事件 6 次工具、7 次模型调用，无补算。
 - **Agent ↔ Agent**：ReActAgent 失败即整段丢弃，转 WorkflowAgent；两者共用 `DecisionRun`，数值等价。
 - **Agent ↔ 人**：高风险必须人工确认才下发（规格 5.6），Agent 不越过人；HITL 分支在 orchestrator 线程，
-  Workflow 图里的分支节点只做判定（不长期挂起），UI 上如实标注两类组件。
+  Workflow 图里的分支节点只做判定（不长期挂起），UI 上如实标注两类组件。官方 HITL 为 Rail 拦截式
+  （`ConfirmInterruptRail` / `AskUserRail`）；本项目多方案选择用自研弹窗，边界见 §2.6。
 - **Agent ↔ 记忆**：决策完成后统一落库，下次同场所事件可在「历史参照」看到上次的最大利用率与疏散时长。
 
 ## 4. 多模态交互实现
@@ -143,7 +151,8 @@ SQLite（WAL）：`raw_logs`（L0）、`event_summaries`（L1）、`structured_d
 | WorkflowAgent | 固定图 + 条件边（high → await_confirm，low → auto_dispatch） | 降级时 8 步 component=`openjiuwen WorkflowAgent` |
 | ToolCard / LocalFunction | 9 张卡，refresh 注册，参数宽松 schema | `agents/tools.py` |
 | Runner | `run_agent` / `run_workflow` / `resource_mgr`（含 remove 释放） | `agents/{cdm,flow}.py` |
-| 生态贡献 | 三级降级 + buffer 范式、WorkflowComponent 节点范式、issue/PR 草案 | `ecosystem/`、`docs/decisions.md` §9 |
+| HITL（官方 Rail） | `ConfirmInterruptRail` / `AskUserRail` 可注册到 core ReActAgent；运行时高风险用自研多方案 ConfirmDialog（如实标注边界） | `backend/tests/test_confirm_rail.py` 3 passed |
+| 生态贡献 | 三级降级 + buffer 范式、WorkflowComponent 节点范式、官方 Rail 接入验证、issue/PR 草案（已对照 AtomGit `openJiuwen/agent-core` 0.1.22） | `ecosystem/`、`docs/decisions.md` §9/§11 |
 
 未使用 `JiuwenMemory`（自研 SQLite 四层替代，替换点已留）；19 Agent 全量为设计愿景，当前落地核心子集。
 

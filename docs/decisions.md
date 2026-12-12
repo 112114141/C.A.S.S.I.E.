@@ -166,3 +166,16 @@
    `/api/history` 有 L1+L3；`/api/drills` 3 轮 2 演进 `0.895→0.863`；
    CDP 浏览器实测：12 个楼层按钮、canvas 1848×649、场景 A 轨迹 11 步（WorkflowAgent/HITL/下发徽章）、
    广播与决策解释齐全、2D 视图 94 条路径、控制台零错误。
+
+## 11. Day9+：官方文档核对与 HITL Rail 接入验证（2026-12-12）
+
+- **来源核对**：克隆 AtomGit 官方仓 `openJiuwen/agent-core`（openjiuwen 0.1.22，HEAD `6b29a03`）核对 API，
+  与官方 `README.zh.md` 逐项一致（见 `docs/references.md` §5）。网页正面被 WAF 拦（HTTP 418），改走 git 协议访问。
+- **术语对齐**：HITL = 官方 `ConfirmInterruptRail` / `AskUserRail`（`openjiuwen.harness.rails`，Rail 拦截器）；
+  轨迹 = `AgentCallbackEvent.AFTER_MODEL_CALL` / `AFTER_TOOL_CALL` 异步回调；断点续跑 = `Checkpointer` / `Session`。
+- **HITL 落地边界（承接 §1 微调2）**：运行时高风险确认**仍用自研 `ConfirmDialog`**——官方 `ConfirmPayload` 只有
+  `approved / feedback / auto_confirm`，表达不了「主方案 / 备选1 / 备选2」多方案选择；文档与答辩如实标注
+  「官方 Rail 映射 + 自研运行时实现」，不把自研说成官方组件。
+- **接入验证（C 层，代码证据）**：新增 `backend/tests/test_confirm_rail.py`，证明官方 `ConfirmInterruptRail`
+  能注册到本项目 core `ReActAgent`（`register_rail` 不报错），并按 interrupt / approve / reject 三种决策工作；
+  **3 passed**。依赖 `opentelemetry-exporter-otlp-proto-common`（`openjiuwen.harness.rails` 引入），仅测试用，未加入主依赖。

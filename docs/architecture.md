@@ -149,5 +149,6 @@ cassie-demo/
 | `Workflow` / `WorkflowCard` / `Start` / `End` / `WorkflowComponent` | `agents/flow.py:34` | 确定性编排图（含条件边） |
 | `WorkflowAgent` | `agents/flow.py:143` | 托管执行固定流程；失败回退 `Runner.run_workflow` |
 | `Runner.run_agent` / `resource_mgr` | `agents/cdm.py:58`、`flow.py:144` | 执行与资源注册（`refresh=True` + 唯一 id + 跑完释放） |
+| `ConfirmInterruptRail` / `AskUserRail`（官方 HITL） | `tests/test_confirm_rail.py` | 敏感工具执行前确认；已验证可注册到 core `ReActAgent`，运行时高风险用自研 `ConfirmDialog`（多方案选择） |
 
 详细的行号级调用链与效果数据见 `ecosystem/ecosystem_report.md`。
