@@ -93,6 +93,12 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
 
 ### 2.1 贡献的生态资产
 
+- **Skill `cassie-evacuation-router`（可独立运行的算法技能，规格 §9.1 必做）**：`ecosystem/skills/cassie-evacuation-router/`
+  （`SKILL.md` + 独立 CLI `skill.py` + `requirements.txt` + `tests/test_skill.py`）。不依赖 FastAPI/LLM，吃 `venue.json + 事件` 吐三方案 + 风险分级；
+  单测 **3 passed**。复用价值：任何「图上人群多出口分流」场景可用（商场 / 地铁 / 场馆应急疏散）。
+- **SwarmSkill `cassie-emergency-swarm`（多 Agent 协作流程，规格 §9.2 必做）**：`ecosystem/swarm-skill/cassie-emergency-swarm/`
+  （`SKILL.md` + `workflow.md` + `example_run.md`）。Leader(CDM) + Worker(感知/评估/规划/广播) + Human(HITL) 的分工与交接协议，
+  含阶段输入输出、失败重试、HITL 确认点定义，以及一次高风险运行的完整轨迹样例。
 - **9 张可复用 ToolCard 定义范式**（`backend/app/agents/tools.py`）：把「纯算法函数」封成模型可调工具时，参数 schema
   全部可省略（`_obj`、`tools.py:35`），工具名必须 ASCII（中文放 description），否则网关返回
   `Function name must contain only a-z, A-Z, 0-9, underscores and dashes`。
@@ -146,3 +152,20 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 | `branch_decision` | 按风险等级选择分支（高风险→人工确认） | `flow.py:79` 节点 |
 | `auto_dispatch` | 中/低风险自动下发 | `flow.py:85` 节点 |
 | `await_confirm` | 高风险置为待人工确认（阻塞等待仍在 orchestrator 线程） | `flow.py:89` 节点 |
+
+### 2.4 贡献资产使用说明
+
+```bash
+# Skill（独立 CLI，无需 Web / LLM；在本目录下运行）
+cd ecosystem/skills/cassie-evacuation-router
+python skill.py --floor 1 --x 34 --y 14 --severity 0.35 --pretty   # 低风险 → 三方案+风险
+python skill.py --floor 2 --x 20 --y 9  --severity 0.85 --crowd 1.4  # 高风险
+python -m pytest tests/test_skill.py -q                             # 3 passed
+
+# SwarmSkill（流程定义 + 轨迹样例，供团队协作/复用参考）
+cat ecosystem/swarm-skill/cassie-emergency-swarm/workflow.md
+cat ecosystem/swarm-skill/cassie-emergency-swarm/example_run.md
+```
+
+> 发布状态（如实说明）：Skill 与 SwarmSkill 均已在本仓**就绪并自测通过**（备稿）；尚未发布到 Swarm Skills Hub / 公开仓库
+> ——按团队安排「先只备稿」，发布需账号与审核，链接待发布后回填。

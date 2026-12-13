@@ -1,0 +1,4 @@
+# cassie-evacuation-router 无第三方依赖：仅用 Python 3.11+ 标准库，
+# 算法直接复用主仓 backend/app/core（纯标准库实现）。
+# 运行前请确保本目录位于 <repo>/ecosystem/skills/cassie-evacuation-router/ 下，
+# 以便自动定位同仓的 backend/app/core 与 backend/app/data/venue_school.json。
