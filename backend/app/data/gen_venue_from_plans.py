@@ -35,12 +35,14 @@ M1 = [("hall", "报告厅", "hall", 6.0, 240),
       ("central_lobby", "中央门厅", "corridor", 3.0, 80),
       ("wc_w", "女卫生间(西)", "restroom", 1.0, 8),
       ("wc_wn", "男卫生间(西)", "restroom", 1.0, 8),
+      ("elev_e", "电梯(东)", "elevator", 1.0, 0),
       ("monitor", "监控室", "office", 1.5, 6),
-      ("guard", "门卫值班室", "office", 1.5, 10),
-      ("east_lobby", "东门厅", "corridor", 2.0, 20)]
+      ("guard", "门卫值班室", "office", 1.5, 10)]
 S1 = [("he2", "合教二", "classroom", 3.0, 89),
       ("he1", "合教一", "classroom", 3.0, 72),
       ("south_lobby", "南门厅", "corridor", 2.5, 40),
+      ("wc_s_w", "女卫生间(南)", "restroom", 0.8, 4),
+      ("wc_s_m", "男卫生间(南)", "restroom", 0.8, 4),
       ("glass_door", "玻璃门(非出口)", "door_area", 2.0, 10),
       ("meeting", "会议室", "meeting", 2.5, 30)]
 
@@ -49,15 +51,17 @@ N2 = [("lt8", "第八阶梯教室", "lecture", 5.5, 120),
 M2 = [("wc_wn", "男卫生间(西)", "restroom", 1.0, 6),
       ("wc_ww", "女卫生间(西)", "restroom", 1.0, 6),
       ("elev_w", "电梯(西)", "elevator", 1.0, 0),
-      ("mm_room", "现代管理实验中心机房", "lab", 4.0, 30),
+      ("mm_center", "现代管理实验中心", "lab", 4.0, 40),
+      ("mm_room", "现代管理实验中心机房", "lab", 3.0, 30),
       ("wc_we", "女卫生间(东)", "restroom", 1.0, 6),
       ("wc_en", "男卫生间(东)", "restroom", 1.0, 6),
       ("elev_e", "电梯(东)", "elevator", 1.0, 0),
-      ("biz_office", "管理系工商管理教研室", "office", 3.5, 20)]
-S2 = [("mm_center", "现代管理实验中心", "lab", 5.0, 40),
-      ("lounge", "休息廊", "corridor", 3.0, 20),
+      ("biz_office", "管理系工商管理教研室", "office", 3.0, 20)]
+S2 = [("he4", "合四", "classroom", 3.0, 66),
+      ("he3", "合三", "classroom", 3.0, 44),
+      ("lounge", "休息廊", "corridor", 2.5, 20),
       ("void_porch", "室外门廊上空", "void", 2.0, 0),
-      ("erp", "ERP实验室", "lab", 5.0, 60)]
+      ("erp", "ERP实验室", "lab", 4.5, 60)]
 
 N3 = [("wc_wn", "男卫生间(西)", "restroom", 1.0, 6),
       ("wc_ww", "女卫生间(西)", "restroom", 1.0, 6),
@@ -98,7 +102,7 @@ S4 = [("r20406", "20406", "classroom", 3.0, 36),
 F11N = [("wc_wn", "男卫生间(西)", "restroom", 1.0, 4),
         ("wc_ww", "女卫生间(西)", "restroom", 1.0, 4),
         ("elev_w", "电梯(西)", "elevator", 1.0, 0),
-        ("r1105", "1105", "classroom", 3.0, 40),
+        ("r21105", "21105", "classroom", 3.0, 40),   # 按 2+楼层(2位)+房号 规则补全（原 Word 清单写 1105）
         ("director", "主任室", "office", 1.5, 5),
         ("lit_meeting", "文法系会议室", "meeting", 2.0, 15),
         ("lit_office", "文法系办公室", "office", 2.0, 10),
@@ -154,8 +158,27 @@ ROWS = {
     12: [("rooms", 18.5, 31.0, F12N), ("corr", 15.5, 18.5, None),
          ("rooms", 3.0, 15.5, F12S)],
 }
+def _renumber_4f_rows(lv):
+    """5–10 层与 4 层同构，但房间号要按楼层改：20408 → 20{lv}08（如 5F: 20508，10F: 21008）。"""
+    out = []
+    for kind, y0, y1, items in ROWS[4]:
+        if kind != "rooms" or not items:
+            out.append((kind, y0, y1, items))
+            continue
+        new_items = []
+        for key, name, typ, wgt, people in items:
+            if name.isdigit() and len(name) == 5 and name.startswith("204"):
+                suffix = name[-2:]
+                new_name = f"2{lv:02d}{suffix}"
+                new_items.append((f"r{new_name}", new_name, typ, wgt, people))
+            else:
+                new_items.append((key, name, typ, wgt, people))
+        out.append(("rooms", y0, y1, new_items))
+    return out
+
+
 for _lv in (5, 6, 7, 8, 9, 10):
-    ROWS[_lv] = ROWS[4]
+    ROWS[_lv] = _renumber_4f_rows(_lv)
 
 FIRE_LOAD = {1: 8810, 2: 5920, 3: 3360, 4: 4280, 5: 3830, 6: 4280, 7: 4280,
              8: 4360, 9: 4160, 10: 3440, 11: 3440, 12: 6640}

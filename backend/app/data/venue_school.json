@@ -254,133 +254,139 @@
         },
         {
           "id": "f1_d_hall",
-          "x": 11.48,
+          "x": 12.03,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d2_hall",
-          "x": 7.31,
+          "x": 7.62,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d_elev_w",
-          "x": 22.55,
+          "x": 23.73,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d_mgmt",
-          "x": 26.51,
+          "x": 27.91,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d_central_lobby",
-          "x": 33.62,
+          "x": 35.42,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d2_central_lobby",
-          "x": 31.53,
+          "x": 33.22,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d_wc_w",
-          "x": 39.95,
+          "x": 42.11,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d_wc_wn",
-          "x": 43.11,
+          "x": 45.46,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d_elev_e",
+          "x": 48.8,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d_monitor",
-          "x": 47.06,
+          "x": 52.98,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d_guard",
-          "x": 51.8,
-          "y": 22.0,
-          "type": "door"
-        },
-        {
-          "id": "f1_d_east_lobby",
-          "x": 57.34,
-          "y": 22.0,
-          "type": "door"
-        },
-        {
-          "id": "f1_d2_east_lobby",
-          "x": 55.95,
+          "x": 58.0,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f1_d_he2",
-          "x": 8.75,
+          "x": 8.01,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f1_d2_he2",
-          "x": 5.78,
+          "x": 5.37,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f1_d_he1",
-          "x": 22.25,
+          "x": 20.03,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f1_d2_he1",
-          "x": 19.28,
+          "x": 17.39,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f1_d_south_lobby",
-          "x": 34.62,
+          "x": 31.05,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f1_d2_south_lobby",
-          "x": 32.15,
+          "x": 28.85,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d_wc_s_w",
+          "x": 37.66,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f1_d_wc_s_m",
+          "x": 40.86,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f1_d_glass_door",
-          "x": 44.75,
+          "x": 46.47,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f1_d2_glass_door",
-          "x": 42.77,
+          "x": 44.71,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f1_d_meeting",
-          "x": 54.88,
+          "x": 55.49,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f1_d2_meeting",
-          "x": 52.4,
+          "x": 53.29,
           "y": 13.0,
           "type": "door"
         },
@@ -676,154 +682,161 @@
         {
           "from": "f1_d_hall",
           "to": "f1_r1_c2",
-          "length_m": 1.59,
+          "length_m": 1.5,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d2_hall",
           "to": "f1_r1_c1",
-          "length_m": 1.7,
+          "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_elev_w",
           "to": "f1_r1_c4",
-          "length_m": 1.57,
+          "length_m": 1.67,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_mgmt",
           "to": "f1_r1_c5",
-          "length_m": 2.11,
+          "length_m": 1.5,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_central_lobby",
           "to": "f1_r1_c7",
-          "length_m": 2.04,
+          "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d2_central_lobby",
           "to": "f1_r1_c6",
-          "length_m": 1.5,
+          "length_m": 2.28,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_wc_w",
           "to": "f1_r1_c8",
-          "length_m": 1.5,
+          "length_m": 2.59,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_wc_wn",
           "to": "f1_r1_c9",
-          "length_m": 2.82,
+          "length_m": 1.5,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_elev_e",
+          "to": "f1_r1_c10",
+          "length_m": 1.7,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_monitor",
-          "to": "f1_r1_c10",
-          "length_m": 1.77,
+          "to": "f1_r1_c11",
+          "length_m": 2.52,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_guard",
-          "to": "f1_r1_c11",
-          "length_m": 3.53,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f1_d_east_lobby",
           "to": "f1_r1_c12",
-          "length_m": 2.63,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f1_d2_east_lobby",
-          "to": "f1_r1_c11",
-          "length_m": 1.78,
+          "length_m": 2.12,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_he2",
           "to": "f1_r1_c1",
-          "length_m": 10.74,
+          "length_m": 10.61,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d2_he2",
           "to": "f1_r1_c1",
-          "length_m": 10.52,
+          "length_m": 10.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_he1",
-          "to": "f1_r1_c4",
-          "length_m": 10.53,
+          "to": "f1_r1_c3",
+          "length_m": 10.69,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d2_he1",
           "to": "f1_r1_c3",
-          "length_m": 10.58,
+          "length_m": 10.52,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_south_lobby",
-          "to": "f1_r1_c7",
+          "to": "f1_r1_c6",
           "length_m": 10.51,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d2_south_lobby",
-          "to": "f1_r1_c6",
-          "length_m": 10.52,
+          "to": "f1_r1_c5",
+          "length_m": 10.53,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_wc_s_w",
+          "to": "f1_r1_c8",
+          "length_m": 10.76,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f1_d_wc_s_m",
+          "to": "f1_r1_c8",
+          "length_m": 10.54,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_glass_door",
           "to": "f1_r1_c9",
-          "length_m": 10.53,
+          "length_m": 10.54,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d2_glass_door",
           "to": "f1_r1_c9",
-          "length_m": 10.85,
+          "length_m": 10.53,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d_meeting",
           "to": "f1_r1_c11",
-          "length_m": 10.5,
+          "length_m": 10.51,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f1_d2_meeting",
           "to": "f1_r1_c11",
-          "length_m": 10.82,
+          "length_m": 10.64,
           "width_m": 0.9,
           "capacity": 90
         },
@@ -911,13 +924,13 @@
           "type": "hall",
           "people": 240,
           "anchor": {
-            "x": 11.48,
+            "x": 12.03,
             "y": 19.0
           },
           "box": {
             "x0": 2.0,
             "y0": 16.0,
-            "x1": 20.97,
+            "x1": 22.06,
             "y1": 22.0
           }
         },
@@ -927,13 +940,13 @@
           "type": "elevator",
           "people": 0,
           "anchor": {
-            "x": 22.55,
+            "x": 23.73,
             "y": 19.0
           },
           "box": {
-            "x0": 20.97,
+            "x0": 22.06,
             "y0": 16.0,
-            "x1": 24.14,
+            "x1": 25.4,
             "y1": 22.0
           }
         },
@@ -943,13 +956,13 @@
           "type": "office",
           "people": 10,
           "anchor": {
-            "x": 26.51,
+            "x": 27.91,
             "y": 19.0
           },
           "box": {
-            "x0": 24.14,
+            "x0": 25.4,
             "y0": 16.0,
-            "x1": 28.88,
+            "x1": 30.41,
             "y1": 22.0
           }
         },
@@ -959,13 +972,13 @@
           "type": "corridor",
           "people": 80,
           "anchor": {
-            "x": 33.62,
+            "x": 35.42,
             "y": 19.0
           },
           "box": {
-            "x0": 28.88,
+            "x0": 30.41,
             "y0": 16.0,
-            "x1": 38.36,
+            "x1": 40.44,
             "y1": 22.0
           }
         },
@@ -975,13 +988,13 @@
           "type": "restroom",
           "people": 8,
           "anchor": {
-            "x": 39.95,
+            "x": 42.11,
             "y": 19.0
           },
           "box": {
-            "x0": 38.36,
+            "x0": 40.44,
             "y0": 16.0,
-            "x1": 41.53,
+            "x1": 43.79,
             "y1": 22.0
           }
         },
@@ -991,13 +1004,29 @@
           "type": "restroom",
           "people": 8,
           "anchor": {
-            "x": 43.11,
+            "x": 45.46,
             "y": 19.0
           },
           "box": {
-            "x0": 41.53,
+            "x0": 43.79,
             "y0": 16.0,
-            "x1": 44.69,
+            "x1": 47.13,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f1_elev_e",
+          "name": "电梯(东)",
+          "type": "elevator",
+          "people": 0,
+          "anchor": {
+            "x": 48.8,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 47.13,
+            "y0": 16.0,
+            "x1": 50.47,
             "y1": 22.0
           }
         },
@@ -1007,13 +1036,13 @@
           "type": "office",
           "people": 6,
           "anchor": {
-            "x": 47.06,
+            "x": 52.98,
             "y": 19.0
           },
           "box": {
-            "x0": 44.69,
+            "x0": 50.47,
             "y0": 16.0,
-            "x1": 49.43,
+            "x1": 55.49,
             "y1": 22.0
           }
         },
@@ -1023,27 +1052,11 @@
           "type": "office",
           "people": 10,
           "anchor": {
-            "x": 51.8,
+            "x": 58.0,
             "y": 19.0
           },
           "box": {
-            "x0": 49.43,
-            "y0": 16.0,
-            "x1": 54.18,
-            "y1": 22.0
-          }
-        },
-        {
-          "id": "f1_east_lobby",
-          "name": "东门厅",
-          "type": "corridor",
-          "people": 20,
-          "anchor": {
-            "x": 57.34,
-            "y": 19.0
-          },
-          "box": {
-            "x0": 54.18,
+            "x0": 55.49,
             "y0": 16.0,
             "x1": 60.5,
             "y1": 22.0
@@ -1055,13 +1068,13 @@
           "type": "classroom",
           "people": 89,
           "anchor": {
-            "x": 8.75,
+            "x": 8.01,
             "y": 9.5
           },
           "box": {
             "x0": 2.0,
             "y0": 6.0,
-            "x1": 15.5,
+            "x1": 14.02,
             "y1": 13.0
           }
         },
@@ -1071,13 +1084,13 @@
           "type": "classroom",
           "people": 72,
           "anchor": {
-            "x": 22.25,
+            "x": 20.03,
             "y": 9.5
           },
           "box": {
-            "x0": 15.5,
+            "x0": 14.02,
             "y0": 6.0,
-            "x1": 29.0,
+            "x1": 26.04,
             "y1": 13.0
           }
         },
@@ -1087,13 +1100,45 @@
           "type": "corridor",
           "people": 40,
           "anchor": {
-            "x": 34.62,
+            "x": 31.05,
             "y": 9.5
           },
           "box": {
-            "x0": 29.0,
+            "x0": 26.04,
             "y0": 6.0,
-            "x1": 40.25,
+            "x1": 36.06,
+            "y1": 13.0
+          }
+        },
+        {
+          "id": "f1_wc_s_w",
+          "name": "女卫生间(南)",
+          "type": "restroom",
+          "people": 4,
+          "anchor": {
+            "x": 37.66,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 36.06,
+            "y0": 6.0,
+            "x1": 39.26,
+            "y1": 13.0
+          }
+        },
+        {
+          "id": "f1_wc_s_m",
+          "name": "男卫生间(南)",
+          "type": "restroom",
+          "people": 4,
+          "anchor": {
+            "x": 40.86,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 39.26,
+            "y0": 6.0,
+            "x1": 42.47,
             "y1": 13.0
           }
         },
@@ -1103,13 +1148,13 @@
           "type": "door_area",
           "people": 10,
           "anchor": {
-            "x": 44.75,
+            "x": 46.47,
             "y": 9.5
           },
           "box": {
-            "x0": 40.25,
+            "x0": 42.47,
             "y0": 6.0,
-            "x1": 49.25,
+            "x1": 50.48,
             "y1": 13.0
           }
         },
@@ -1119,11 +1164,11 @@
           "type": "meeting",
           "people": 30,
           "anchor": {
-            "x": 54.88,
+            "x": 55.49,
             "y": 9.5
           },
           "box": {
-            "x0": 49.25,
+            "x0": 50.48,
             "y0": 6.0,
             "x1": 60.5,
             "y1": 13.0
@@ -1354,97 +1399,121 @@
         },
         {
           "id": "f2_d_wc_wn",
-          "x": 4.17,
+          "x": 3.83,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f2_d_wc_ww",
-          "x": 8.5,
+          "x": 7.49,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f2_d_elev_w",
-          "x": 12.84,
-          "y": 22.0,
-          "type": "door"
-        },
-        {
-          "id": "f2_d_mm_room",
-          "x": 23.66,
-          "y": 22.0,
-          "type": "door"
-        },
-        {
-          "id": "f2_d2_mm_room",
-          "x": 19.85,
-          "y": 22.0,
-          "type": "door"
-        },
-        {
-          "id": "f2_d_wc_we",
-          "x": 34.5,
-          "y": 22.0,
-          "type": "door"
-        },
-        {
-          "id": "f2_d_wc_en",
-          "x": 38.84,
-          "y": 22.0,
-          "type": "door"
-        },
-        {
-          "id": "f2_d_elev_e",
-          "x": 43.16,
-          "y": 22.0,
-          "type": "door"
-        },
-        {
-          "id": "f2_d_biz_office",
-          "x": 52.91,
-          "y": 22.0,
-          "type": "door"
-        },
-        {
-          "id": "f2_d2_biz_office",
-          "x": 49.58,
+          "x": 11.14,
           "y": 22.0,
           "type": "door"
         },
         {
           "id": "f2_d_mm_center",
-          "x": 11.75,
-          "y": 13.0,
+          "x": 20.28,
+          "y": 22.0,
           "type": "door"
         },
         {
           "id": "f2_d2_mm_center",
-          "x": 7.46,
+          "x": 17.06,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_mm_room",
+          "x": 33.08,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d2_mm_room",
+          "x": 30.66,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_wc_we",
+          "x": 40.39,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_wc_en",
+          "x": 44.05,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_elev_e",
+          "x": 47.7,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_biz_office",
+          "x": 55.02,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d2_biz_office",
+          "x": 52.6,
+          "y": 22.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_he4",
+          "x": 7.85,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d2_he4",
+          "x": 5.28,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d_he3",
+          "x": 19.55,
+          "y": 13.0,
+          "type": "door"
+        },
+        {
+          "id": "f2_d2_he3",
+          "x": 16.98,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f2_d_lounge",
-          "x": 27.35,
+          "x": 30.27,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f2_d2_lounge",
-          "x": 24.78,
+          "x": 28.13,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f2_d_erp",
-          "x": 50.75,
+          "x": 51.73,
           "y": 13.0,
           "type": "door"
         },
         {
           "id": "f2_d2_erp",
-          "x": 46.46,
+          "x": 47.86,
           "y": 13.0,
           "type": "door"
         }
@@ -1694,112 +1763,140 @@
         {
           "from": "f2_d_wc_wn",
           "to": "f2_r1_c0",
-          "length_m": 1.9,
+          "length_m": 1.71,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_wc_ww",
           "to": "f2_r1_c1",
-          "length_m": 2.5,
+          "length_m": 1.8,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_elev_w",
           "to": "f2_r1_c2",
-          "length_m": 1.72,
+          "length_m": 1.73,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d_mm_center",
+          "to": "f2_r1_c3",
+          "length_m": 2.73,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d2_mm_center",
+          "to": "f2_r1_c3",
+          "length_m": 1.77,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_mm_room",
-          "to": "f2_r1_c4",
-          "length_m": 1.64,
+          "to": "f2_r1_c6",
+          "length_m": 2.18,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d2_mm_room",
-          "to": "f2_r1_c3",
-          "length_m": 2.38,
+          "to": "f2_r1_c6",
+          "length_m": 1.72,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_wc_we",
-          "to": "f2_r1_c7",
-          "length_m": 1.58,
+          "to": "f2_r1_c8",
+          "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_wc_en",
-          "to": "f2_r1_c8",
-          "length_m": 1.9,
+          "to": "f2_r1_c9",
+          "length_m": 2.09,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_elev_e",
-          "to": "f2_r1_c9",
-          "length_m": 2.78,
+          "to": "f2_r1_c10",
+          "length_m": 1.53,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_biz_office",
           "to": "f2_r1_c11",
-          "length_m": 2.57,
+          "length_m": 1.5,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d2_biz_office",
-          "to": "f2_r1_c10",
-          "length_m": 2.18,
+          "to": "f2_r1_c11",
+          "length_m": 2.83,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f2_d_mm_center",
-          "to": "f2_r1_c2",
-          "length_m": 10.5,
-          "width_m": 0.9,
-          "capacity": 90
-        },
-        {
-          "from": "f2_d2_mm_center",
+          "from": "f2_d_he4",
           "to": "f2_r1_c1",
-          "length_m": 10.54,
+          "length_m": 10.59,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d2_he4",
+          "to": "f2_r1_c1",
+          "length_m": 10.57,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d_he3",
+          "to": "f2_r1_c3",
+          "length_m": 10.61,
+          "width_m": 0.9,
+          "capacity": 90
+        },
+        {
+          "from": "f2_d2_he3",
+          "to": "f2_r1_c3",
+          "length_m": 10.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_lounge",
-          "to": "f2_r1_c5",
-          "length_m": 10.52,
+          "to": "f2_r1_c6",
+          "length_m": 10.57,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d2_lounge",
-          "to": "f2_r1_c4",
-          "length_m": 10.65,
+          "to": "f2_r1_c5",
+          "length_m": 10.5,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d_erp",
-          "to": "f2_r1_c10",
-          "length_m": 10.85,
+          "to": "f2_r1_c11",
+          "length_m": 11.0,
           "width_m": 0.9,
           "capacity": 90
         },
         {
           "from": "f2_d2_erp",
-          "to": "f2_r1_c9",
-          "length_m": 10.54,
+          "to": "f2_r1_c10",
+          "length_m": 10.5,
           "width_m": 0.9,
           "capacity": 90
         }
@@ -1843,13 +1940,13 @@
           "type": "restroom",
           "people": 6,
           "anchor": {
-            "x": 4.17,
+            "x": 3.83,
             "y": 19.0
           },
           "box": {
             "x0": 2.0,
             "y0": 16.0,
-            "x1": 6.33,
+            "x1": 5.66,
             "y1": 22.0
           }
         },
@@ -1859,13 +1956,13 @@
           "type": "restroom",
           "people": 6,
           "anchor": {
-            "x": 8.5,
+            "x": 7.49,
             "y": 19.0
           },
           "box": {
-            "x0": 6.33,
+            "x0": 5.66,
             "y0": 16.0,
-            "x1": 10.67,
+            "x1": 9.31,
             "y1": 22.0
           }
         },
@@ -1875,93 +1972,13 @@
           "type": "elevator",
           "people": 0,
           "anchor": {
-            "x": 12.84,
+            "x": 11.14,
             "y": 19.0
           },
           "box": {
-            "x0": 10.67,
+            "x0": 9.31,
             "y0": 16.0,
-            "x1": 15.0,
-            "y1": 22.0
-          }
-        },
-        {
-          "id": "f2_mm_room",
-          "name": "现代管理实验中心机房",
-          "type": "lab",
-          "people": 30,
-          "anchor": {
-            "x": 23.66,
-            "y": 19.0
-          },
-          "box": {
-            "x0": 15.0,
-            "y0": 16.0,
-            "x1": 32.33,
-            "y1": 22.0
-          }
-        },
-        {
-          "id": "f2_wc_we",
-          "name": "女卫生间(东)",
-          "type": "restroom",
-          "people": 6,
-          "anchor": {
-            "x": 34.5,
-            "y": 19.0
-          },
-          "box": {
-            "x0": 32.33,
-            "y0": 16.0,
-            "x1": 36.67,
-            "y1": 22.0
-          }
-        },
-        {
-          "id": "f2_wc_en",
-          "name": "男卫生间(东)",
-          "type": "restroom",
-          "people": 6,
-          "anchor": {
-            "x": 38.84,
-            "y": 19.0
-          },
-          "box": {
-            "x0": 36.67,
-            "y0": 16.0,
-            "x1": 41.0,
-            "y1": 22.0
-          }
-        },
-        {
-          "id": "f2_elev_e",
-          "name": "电梯(东)",
-          "type": "elevator",
-          "people": 0,
-          "anchor": {
-            "x": 43.16,
-            "y": 19.0
-          },
-          "box": {
-            "x0": 41.0,
-            "y0": 16.0,
-            "x1": 45.33,
-            "y1": 22.0
-          }
-        },
-        {
-          "id": "f2_biz_office",
-          "name": "管理系工商管理教研室",
-          "type": "office",
-          "people": 20,
-          "anchor": {
-            "x": 52.91,
-            "y": 19.0
-          },
-          "box": {
-            "x0": 45.33,
-            "y0": 16.0,
-            "x1": 60.5,
+            "x1": 12.97,
             "y1": 22.0
           }
         },
@@ -1971,13 +1988,125 @@
           "type": "lab",
           "people": 40,
           "anchor": {
-            "x": 11.75,
+            "x": 20.28,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 12.97,
+            "y0": 16.0,
+            "x1": 27.59,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_mm_room",
+          "name": "现代管理实验中心机房",
+          "type": "lab",
+          "people": 30,
+          "anchor": {
+            "x": 33.08,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 27.59,
+            "y0": 16.0,
+            "x1": 38.56,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_wc_we",
+          "name": "女卫生间(东)",
+          "type": "restroom",
+          "people": 6,
+          "anchor": {
+            "x": 40.39,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 38.56,
+            "y0": 16.0,
+            "x1": 42.22,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_wc_en",
+          "name": "男卫生间(东)",
+          "type": "restroom",
+          "people": 6,
+          "anchor": {
+            "x": 44.05,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 42.22,
+            "y0": 16.0,
+            "x1": 45.88,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_elev_e",
+          "name": "电梯(东)",
+          "type": "elevator",
+          "people": 0,
+          "anchor": {
+            "x": 47.7,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 45.88,
+            "y0": 16.0,
+            "x1": 49.53,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_biz_office",
+          "name": "管理系工商管理教研室",
+          "type": "office",
+          "people": 20,
+          "anchor": {
+            "x": 55.02,
+            "y": 19.0
+          },
+          "box": {
+            "x0": 49.53,
+            "y0": 16.0,
+            "x1": 60.5,
+            "y1": 22.0
+          }
+        },
+        {
+          "id": "f2_he4",
+          "name": "合四",
+          "type": "classroom",
+          "people": 66,
+          "anchor": {
+            "x": 7.85,
             "y": 9.5
           },
           "box": {
             "x0": 2.0,
             "y0": 6.0,
-            "x1": 21.5,
+            "x1": 13.7,
+            "y1": 13.0
+          }
+        },
+        {
+          "id": "f2_he3",
+          "name": "合三",
+          "type": "classroom",
+          "people": 44,
+          "anchor": {
+            "x": 19.55,
+            "y": 9.5
+          },
+          "box": {
+            "x0": 13.7,
+            "y0": 6.0,
+            "x1": 25.4,
             "y1": 13.0
           }
         },
@@ -1987,13 +2116,13 @@
           "type": "corridor",
           "people": 20,
           "anchor": {
-            "x": 27.35,
+            "x": 30.27,
             "y": 9.5
           },
           "box": {
-            "x0": 21.5,
+            "x0": 25.4,
             "y0": 6.0,
-            "x1": 33.2,
+            "x1": 35.15,
             "y1": 13.0
           }
         },
@@ -2003,13 +2132,13 @@
           "type": "void",
           "people": 0,
           "anchor": {
-            "x": 37.1,
+            "x": 39.05,
             "y": 9.5
           },
           "box": {
-            "x0": 33.2,
+            "x0": 35.15,
             "y0": 6.0,
-            "x1": 41.0,
+            "x1": 42.95,
             "y1": 13.0
           }
         },
@@ -2019,11 +2148,11 @@
           "type": "lab",
           "people": 60,
           "anchor": {
-            "x": 50.75,
+            "x": 51.73,
             "y": 9.5
           },
           "box": {
-            "x0": 41.0,
+            "x0": 42.95,
             "y0": 6.0,
             "x1": 60.5,
             "y1": 13.0
@@ -4025,13 +4154,13 @@
           "type": "door"
         },
         {
-          "id": "f5_d_r20408",
+          "id": "f5_d_r20508",
           "x": 17.44,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f5_d2_r20408",
+          "id": "f5_d2_r20508",
           "x": 14.93,
           "y": 18.5,
           "type": "door"
@@ -4055,13 +4184,13 @@
           "type": "door"
         },
         {
-          "id": "f5_d_r20407",
+          "id": "f5_d_r20507",
           "x": 45.06,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f5_d2_r20407",
+          "id": "f5_d2_r20507",
           "x": 42.56,
           "y": 18.5,
           "type": "door"
@@ -4085,73 +4214,73 @@
           "type": "door"
         },
         {
-          "id": "f5_d_r20406",
+          "id": "f5_d_r20506",
           "x": 6.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d2_r20406",
+          "id": "f5_d2_r20506",
           "x": 4.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d_r20405",
+          "id": "f5_d_r20505",
           "x": 16.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d2_r20405",
+          "id": "f5_d2_r20505",
           "x": 14.48,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d_r20404",
+          "id": "f5_d_r20504",
           "x": 26.38,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d2_r20404",
+          "id": "f5_d2_r20504",
           "x": 24.23,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d_r20403",
+          "id": "f5_d_r20503",
           "x": 36.12,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d2_r20403",
+          "id": "f5_d2_r20503",
           "x": 33.98,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d_r20402",
+          "id": "f5_d_r20502",
           "x": 45.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d2_r20402",
+          "id": "f5_d2_r20502",
           "x": 43.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d_r20401",
+          "id": "f5_d_r20501",
           "x": 55.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f5_d2_r20401",
+          "id": "f5_d2_r20501",
           "x": 53.48,
           "y": 15.5,
           "type": "door"
@@ -4288,14 +4417,14 @@
           "capacity": 90
         },
         {
-          "from": "f5_d_r20408",
+          "from": "f5_d_r20508",
           "to": "f5_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d2_r20408",
+          "from": "f5_d2_r20508",
           "to": "f5_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
@@ -4323,14 +4452,14 @@
           "capacity": 90
         },
         {
-          "from": "f5_d_r20407",
+          "from": "f5_d_r20507",
           "to": "f5_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d2_r20407",
+          "from": "f5_d2_r20507",
           "to": "f5_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
@@ -4358,84 +4487,84 @@
           "capacity": 90
         },
         {
-          "from": "f5_d_r20406",
+          "from": "f5_d_r20506",
           "to": "f5_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d2_r20406",
+          "from": "f5_d2_r20506",
           "to": "f5_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d_r20405",
+          "from": "f5_d_r20505",
           "to": "f5_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d2_r20405",
+          "from": "f5_d2_r20505",
           "to": "f5_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d_r20404",
+          "from": "f5_d_r20504",
           "to": "f5_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d2_r20404",
+          "from": "f5_d2_r20504",
           "to": "f5_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d_r20403",
+          "from": "f5_d_r20503",
           "to": "f5_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d2_r20403",
+          "from": "f5_d2_r20503",
           "to": "f5_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d_r20402",
+          "from": "f5_d_r20502",
           "to": "f5_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d2_r20402",
+          "from": "f5_d2_r20502",
           "to": "f5_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d_r20401",
+          "from": "f5_d_r20501",
           "to": "f5_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f5_d2_r20401",
+          "from": "f5_d2_r20501",
           "to": "f5_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
@@ -4492,8 +4621,8 @@
           }
         },
         {
-          "id": "f5_r20408",
-          "name": "20408",
+          "id": "f5_r20508",
+          "name": "20508",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -4540,8 +4669,8 @@
           }
         },
         {
-          "id": "f5_r20407",
-          "name": "20407",
+          "id": "f5_r20507",
+          "name": "20507",
           "type": "classroom",
           "people": 44,
           "anchor": {
@@ -4604,8 +4733,8 @@
           }
         },
         {
-          "id": "f5_r20406",
-          "name": "20406",
+          "id": "f5_r20506",
+          "name": "20506",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -4620,8 +4749,8 @@
           }
         },
         {
-          "id": "f5_r20405",
-          "name": "20405",
+          "id": "f5_r20505",
+          "name": "20505",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -4636,8 +4765,8 @@
           }
         },
         {
-          "id": "f5_r20404",
-          "name": "20404",
+          "id": "f5_r20504",
+          "name": "20504",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -4652,8 +4781,8 @@
           }
         },
         {
-          "id": "f5_r20403",
-          "name": "20403",
+          "id": "f5_r20503",
+          "name": "20503",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -4668,8 +4797,8 @@
           }
         },
         {
-          "id": "f5_r20402",
-          "name": "20402",
+          "id": "f5_r20502",
+          "name": "20502",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -4684,8 +4813,8 @@
           }
         },
         {
-          "id": "f5_r20401",
-          "name": "20401",
+          "id": "f5_r20501",
+          "name": "20501",
           "type": "classroom",
           "people": 32,
           "anchor": {
@@ -4826,13 +4955,13 @@
           "type": "door"
         },
         {
-          "id": "f6_d_r20408",
+          "id": "f6_d_r20608",
           "x": 17.44,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f6_d2_r20408",
+          "id": "f6_d2_r20608",
           "x": 14.93,
           "y": 18.5,
           "type": "door"
@@ -4856,13 +4985,13 @@
           "type": "door"
         },
         {
-          "id": "f6_d_r20407",
+          "id": "f6_d_r20607",
           "x": 45.06,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f6_d2_r20407",
+          "id": "f6_d2_r20607",
           "x": 42.56,
           "y": 18.5,
           "type": "door"
@@ -4886,73 +5015,73 @@
           "type": "door"
         },
         {
-          "id": "f6_d_r20406",
+          "id": "f6_d_r20606",
           "x": 6.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d2_r20406",
+          "id": "f6_d2_r20606",
           "x": 4.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d_r20405",
+          "id": "f6_d_r20605",
           "x": 16.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d2_r20405",
+          "id": "f6_d2_r20605",
           "x": 14.48,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d_r20404",
+          "id": "f6_d_r20604",
           "x": 26.38,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d2_r20404",
+          "id": "f6_d2_r20604",
           "x": 24.23,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d_r20403",
+          "id": "f6_d_r20603",
           "x": 36.12,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d2_r20403",
+          "id": "f6_d2_r20603",
           "x": 33.98,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d_r20402",
+          "id": "f6_d_r20602",
           "x": 45.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d2_r20402",
+          "id": "f6_d2_r20602",
           "x": 43.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d_r20401",
+          "id": "f6_d_r20601",
           "x": 55.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f6_d2_r20401",
+          "id": "f6_d2_r20601",
           "x": 53.48,
           "y": 15.5,
           "type": "door"
@@ -5089,14 +5218,14 @@
           "capacity": 90
         },
         {
-          "from": "f6_d_r20408",
+          "from": "f6_d_r20608",
           "to": "f6_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d2_r20408",
+          "from": "f6_d2_r20608",
           "to": "f6_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
@@ -5124,14 +5253,14 @@
           "capacity": 90
         },
         {
-          "from": "f6_d_r20407",
+          "from": "f6_d_r20607",
           "to": "f6_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d2_r20407",
+          "from": "f6_d2_r20607",
           "to": "f6_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
@@ -5159,84 +5288,84 @@
           "capacity": 90
         },
         {
-          "from": "f6_d_r20406",
+          "from": "f6_d_r20606",
           "to": "f6_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d2_r20406",
+          "from": "f6_d2_r20606",
           "to": "f6_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d_r20405",
+          "from": "f6_d_r20605",
           "to": "f6_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d2_r20405",
+          "from": "f6_d2_r20605",
           "to": "f6_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d_r20404",
+          "from": "f6_d_r20604",
           "to": "f6_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d2_r20404",
+          "from": "f6_d2_r20604",
           "to": "f6_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d_r20403",
+          "from": "f6_d_r20603",
           "to": "f6_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d2_r20403",
+          "from": "f6_d2_r20603",
           "to": "f6_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d_r20402",
+          "from": "f6_d_r20602",
           "to": "f6_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d2_r20402",
+          "from": "f6_d2_r20602",
           "to": "f6_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d_r20401",
+          "from": "f6_d_r20601",
           "to": "f6_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f6_d2_r20401",
+          "from": "f6_d2_r20601",
           "to": "f6_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
@@ -5293,8 +5422,8 @@
           }
         },
         {
-          "id": "f6_r20408",
-          "name": "20408",
+          "id": "f6_r20608",
+          "name": "20608",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -5341,8 +5470,8 @@
           }
         },
         {
-          "id": "f6_r20407",
-          "name": "20407",
+          "id": "f6_r20607",
+          "name": "20607",
           "type": "classroom",
           "people": 44,
           "anchor": {
@@ -5405,8 +5534,8 @@
           }
         },
         {
-          "id": "f6_r20406",
-          "name": "20406",
+          "id": "f6_r20606",
+          "name": "20606",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -5421,8 +5550,8 @@
           }
         },
         {
-          "id": "f6_r20405",
-          "name": "20405",
+          "id": "f6_r20605",
+          "name": "20605",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -5437,8 +5566,8 @@
           }
         },
         {
-          "id": "f6_r20404",
-          "name": "20404",
+          "id": "f6_r20604",
+          "name": "20604",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -5453,8 +5582,8 @@
           }
         },
         {
-          "id": "f6_r20403",
-          "name": "20403",
+          "id": "f6_r20603",
+          "name": "20603",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -5469,8 +5598,8 @@
           }
         },
         {
-          "id": "f6_r20402",
-          "name": "20402",
+          "id": "f6_r20602",
+          "name": "20602",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -5485,8 +5614,8 @@
           }
         },
         {
-          "id": "f6_r20401",
-          "name": "20401",
+          "id": "f6_r20601",
+          "name": "20601",
           "type": "classroom",
           "people": 32,
           "anchor": {
@@ -5627,13 +5756,13 @@
           "type": "door"
         },
         {
-          "id": "f7_d_r20408",
+          "id": "f7_d_r20708",
           "x": 17.44,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f7_d2_r20408",
+          "id": "f7_d2_r20708",
           "x": 14.93,
           "y": 18.5,
           "type": "door"
@@ -5657,13 +5786,13 @@
           "type": "door"
         },
         {
-          "id": "f7_d_r20407",
+          "id": "f7_d_r20707",
           "x": 45.06,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f7_d2_r20407",
+          "id": "f7_d2_r20707",
           "x": 42.56,
           "y": 18.5,
           "type": "door"
@@ -5687,73 +5816,73 @@
           "type": "door"
         },
         {
-          "id": "f7_d_r20406",
+          "id": "f7_d_r20706",
           "x": 6.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d2_r20406",
+          "id": "f7_d2_r20706",
           "x": 4.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d_r20405",
+          "id": "f7_d_r20705",
           "x": 16.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d2_r20405",
+          "id": "f7_d2_r20705",
           "x": 14.48,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d_r20404",
+          "id": "f7_d_r20704",
           "x": 26.38,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d2_r20404",
+          "id": "f7_d2_r20704",
           "x": 24.23,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d_r20403",
+          "id": "f7_d_r20703",
           "x": 36.12,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d2_r20403",
+          "id": "f7_d2_r20703",
           "x": 33.98,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d_r20402",
+          "id": "f7_d_r20702",
           "x": 45.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d2_r20402",
+          "id": "f7_d2_r20702",
           "x": 43.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d_r20401",
+          "id": "f7_d_r20701",
           "x": 55.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f7_d2_r20401",
+          "id": "f7_d2_r20701",
           "x": 53.48,
           "y": 15.5,
           "type": "door"
@@ -5890,14 +6019,14 @@
           "capacity": 90
         },
         {
-          "from": "f7_d_r20408",
+          "from": "f7_d_r20708",
           "to": "f7_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d2_r20408",
+          "from": "f7_d2_r20708",
           "to": "f7_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
@@ -5925,14 +6054,14 @@
           "capacity": 90
         },
         {
-          "from": "f7_d_r20407",
+          "from": "f7_d_r20707",
           "to": "f7_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d2_r20407",
+          "from": "f7_d2_r20707",
           "to": "f7_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
@@ -5960,84 +6089,84 @@
           "capacity": 90
         },
         {
-          "from": "f7_d_r20406",
+          "from": "f7_d_r20706",
           "to": "f7_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d2_r20406",
+          "from": "f7_d2_r20706",
           "to": "f7_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d_r20405",
+          "from": "f7_d_r20705",
           "to": "f7_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d2_r20405",
+          "from": "f7_d2_r20705",
           "to": "f7_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d_r20404",
+          "from": "f7_d_r20704",
           "to": "f7_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d2_r20404",
+          "from": "f7_d2_r20704",
           "to": "f7_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d_r20403",
+          "from": "f7_d_r20703",
           "to": "f7_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d2_r20403",
+          "from": "f7_d2_r20703",
           "to": "f7_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d_r20402",
+          "from": "f7_d_r20702",
           "to": "f7_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d2_r20402",
+          "from": "f7_d2_r20702",
           "to": "f7_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d_r20401",
+          "from": "f7_d_r20701",
           "to": "f7_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f7_d2_r20401",
+          "from": "f7_d2_r20701",
           "to": "f7_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
@@ -6094,8 +6223,8 @@
           }
         },
         {
-          "id": "f7_r20408",
-          "name": "20408",
+          "id": "f7_r20708",
+          "name": "20708",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -6142,8 +6271,8 @@
           }
         },
         {
-          "id": "f7_r20407",
-          "name": "20407",
+          "id": "f7_r20707",
+          "name": "20707",
           "type": "classroom",
           "people": 44,
           "anchor": {
@@ -6206,8 +6335,8 @@
           }
         },
         {
-          "id": "f7_r20406",
-          "name": "20406",
+          "id": "f7_r20706",
+          "name": "20706",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -6222,8 +6351,8 @@
           }
         },
         {
-          "id": "f7_r20405",
-          "name": "20405",
+          "id": "f7_r20705",
+          "name": "20705",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -6238,8 +6367,8 @@
           }
         },
         {
-          "id": "f7_r20404",
-          "name": "20404",
+          "id": "f7_r20704",
+          "name": "20704",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -6254,8 +6383,8 @@
           }
         },
         {
-          "id": "f7_r20403",
-          "name": "20403",
+          "id": "f7_r20703",
+          "name": "20703",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -6270,8 +6399,8 @@
           }
         },
         {
-          "id": "f7_r20402",
-          "name": "20402",
+          "id": "f7_r20702",
+          "name": "20702",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -6286,8 +6415,8 @@
           }
         },
         {
-          "id": "f7_r20401",
-          "name": "20401",
+          "id": "f7_r20701",
+          "name": "20701",
           "type": "classroom",
           "people": 32,
           "anchor": {
@@ -6428,13 +6557,13 @@
           "type": "door"
         },
         {
-          "id": "f8_d_r20408",
+          "id": "f8_d_r20808",
           "x": 17.44,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f8_d2_r20408",
+          "id": "f8_d2_r20808",
           "x": 14.93,
           "y": 18.5,
           "type": "door"
@@ -6458,13 +6587,13 @@
           "type": "door"
         },
         {
-          "id": "f8_d_r20407",
+          "id": "f8_d_r20807",
           "x": 45.06,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f8_d2_r20407",
+          "id": "f8_d2_r20807",
           "x": 42.56,
           "y": 18.5,
           "type": "door"
@@ -6488,73 +6617,73 @@
           "type": "door"
         },
         {
-          "id": "f8_d_r20406",
+          "id": "f8_d_r20806",
           "x": 6.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d2_r20406",
+          "id": "f8_d2_r20806",
           "x": 4.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d_r20405",
+          "id": "f8_d_r20805",
           "x": 16.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d2_r20405",
+          "id": "f8_d2_r20805",
           "x": 14.48,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d_r20404",
+          "id": "f8_d_r20804",
           "x": 26.38,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d2_r20404",
+          "id": "f8_d2_r20804",
           "x": 24.23,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d_r20403",
+          "id": "f8_d_r20803",
           "x": 36.12,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d2_r20403",
+          "id": "f8_d2_r20803",
           "x": 33.98,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d_r20402",
+          "id": "f8_d_r20802",
           "x": 45.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d2_r20402",
+          "id": "f8_d2_r20802",
           "x": 43.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d_r20401",
+          "id": "f8_d_r20801",
           "x": 55.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f8_d2_r20401",
+          "id": "f8_d2_r20801",
           "x": 53.48,
           "y": 15.5,
           "type": "door"
@@ -6691,14 +6820,14 @@
           "capacity": 90
         },
         {
-          "from": "f8_d_r20408",
+          "from": "f8_d_r20808",
           "to": "f8_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d2_r20408",
+          "from": "f8_d2_r20808",
           "to": "f8_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
@@ -6726,14 +6855,14 @@
           "capacity": 90
         },
         {
-          "from": "f8_d_r20407",
+          "from": "f8_d_r20807",
           "to": "f8_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d2_r20407",
+          "from": "f8_d2_r20807",
           "to": "f8_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
@@ -6761,84 +6890,84 @@
           "capacity": 90
         },
         {
-          "from": "f8_d_r20406",
+          "from": "f8_d_r20806",
           "to": "f8_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d2_r20406",
+          "from": "f8_d2_r20806",
           "to": "f8_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d_r20405",
+          "from": "f8_d_r20805",
           "to": "f8_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d2_r20405",
+          "from": "f8_d2_r20805",
           "to": "f8_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d_r20404",
+          "from": "f8_d_r20804",
           "to": "f8_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d2_r20404",
+          "from": "f8_d2_r20804",
           "to": "f8_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d_r20403",
+          "from": "f8_d_r20803",
           "to": "f8_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d2_r20403",
+          "from": "f8_d2_r20803",
           "to": "f8_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d_r20402",
+          "from": "f8_d_r20802",
           "to": "f8_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d2_r20402",
+          "from": "f8_d2_r20802",
           "to": "f8_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d_r20401",
+          "from": "f8_d_r20801",
           "to": "f8_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f8_d2_r20401",
+          "from": "f8_d2_r20801",
           "to": "f8_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
@@ -6895,8 +7024,8 @@
           }
         },
         {
-          "id": "f8_r20408",
-          "name": "20408",
+          "id": "f8_r20808",
+          "name": "20808",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -6943,8 +7072,8 @@
           }
         },
         {
-          "id": "f8_r20407",
-          "name": "20407",
+          "id": "f8_r20807",
+          "name": "20807",
           "type": "classroom",
           "people": 44,
           "anchor": {
@@ -7007,8 +7136,8 @@
           }
         },
         {
-          "id": "f8_r20406",
-          "name": "20406",
+          "id": "f8_r20806",
+          "name": "20806",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -7023,8 +7152,8 @@
           }
         },
         {
-          "id": "f8_r20405",
-          "name": "20405",
+          "id": "f8_r20805",
+          "name": "20805",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -7039,8 +7168,8 @@
           }
         },
         {
-          "id": "f8_r20404",
-          "name": "20404",
+          "id": "f8_r20804",
+          "name": "20804",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -7055,8 +7184,8 @@
           }
         },
         {
-          "id": "f8_r20403",
-          "name": "20403",
+          "id": "f8_r20803",
+          "name": "20803",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -7071,8 +7200,8 @@
           }
         },
         {
-          "id": "f8_r20402",
-          "name": "20402",
+          "id": "f8_r20802",
+          "name": "20802",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -7087,8 +7216,8 @@
           }
         },
         {
-          "id": "f8_r20401",
-          "name": "20401",
+          "id": "f8_r20801",
+          "name": "20801",
           "type": "classroom",
           "people": 32,
           "anchor": {
@@ -7229,13 +7358,13 @@
           "type": "door"
         },
         {
-          "id": "f9_d_r20408",
+          "id": "f9_d_r20908",
           "x": 17.44,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f9_d2_r20408",
+          "id": "f9_d2_r20908",
           "x": 14.93,
           "y": 18.5,
           "type": "door"
@@ -7259,13 +7388,13 @@
           "type": "door"
         },
         {
-          "id": "f9_d_r20407",
+          "id": "f9_d_r20907",
           "x": 45.06,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f9_d2_r20407",
+          "id": "f9_d2_r20907",
           "x": 42.56,
           "y": 18.5,
           "type": "door"
@@ -7289,73 +7418,73 @@
           "type": "door"
         },
         {
-          "id": "f9_d_r20406",
+          "id": "f9_d_r20906",
           "x": 6.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d2_r20406",
+          "id": "f9_d2_r20906",
           "x": 4.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d_r20405",
+          "id": "f9_d_r20905",
           "x": 16.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d2_r20405",
+          "id": "f9_d2_r20905",
           "x": 14.48,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d_r20404",
+          "id": "f9_d_r20904",
           "x": 26.38,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d2_r20404",
+          "id": "f9_d2_r20904",
           "x": 24.23,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d_r20403",
+          "id": "f9_d_r20903",
           "x": 36.12,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d2_r20403",
+          "id": "f9_d2_r20903",
           "x": 33.98,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d_r20402",
+          "id": "f9_d_r20902",
           "x": 45.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d2_r20402",
+          "id": "f9_d2_r20902",
           "x": 43.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d_r20401",
+          "id": "f9_d_r20901",
           "x": 55.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f9_d2_r20401",
+          "id": "f9_d2_r20901",
           "x": 53.48,
           "y": 15.5,
           "type": "door"
@@ -7492,14 +7621,14 @@
           "capacity": 90
         },
         {
-          "from": "f9_d_r20408",
+          "from": "f9_d_r20908",
           "to": "f9_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d2_r20408",
+          "from": "f9_d2_r20908",
           "to": "f9_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
@@ -7527,14 +7656,14 @@
           "capacity": 90
         },
         {
-          "from": "f9_d_r20407",
+          "from": "f9_d_r20907",
           "to": "f9_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d2_r20407",
+          "from": "f9_d2_r20907",
           "to": "f9_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
@@ -7562,84 +7691,84 @@
           "capacity": 90
         },
         {
-          "from": "f9_d_r20406",
+          "from": "f9_d_r20906",
           "to": "f9_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d2_r20406",
+          "from": "f9_d2_r20906",
           "to": "f9_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d_r20405",
+          "from": "f9_d_r20905",
           "to": "f9_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d2_r20405",
+          "from": "f9_d2_r20905",
           "to": "f9_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d_r20404",
+          "from": "f9_d_r20904",
           "to": "f9_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d2_r20404",
+          "from": "f9_d2_r20904",
           "to": "f9_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d_r20403",
+          "from": "f9_d_r20903",
           "to": "f9_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d2_r20403",
+          "from": "f9_d2_r20903",
           "to": "f9_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d_r20402",
+          "from": "f9_d_r20902",
           "to": "f9_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d2_r20402",
+          "from": "f9_d2_r20902",
           "to": "f9_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d_r20401",
+          "from": "f9_d_r20901",
           "to": "f9_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f9_d2_r20401",
+          "from": "f9_d2_r20901",
           "to": "f9_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
@@ -7696,8 +7825,8 @@
           }
         },
         {
-          "id": "f9_r20408",
-          "name": "20408",
+          "id": "f9_r20908",
+          "name": "20908",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -7744,8 +7873,8 @@
           }
         },
         {
-          "id": "f9_r20407",
-          "name": "20407",
+          "id": "f9_r20907",
+          "name": "20907",
           "type": "classroom",
           "people": 44,
           "anchor": {
@@ -7808,8 +7937,8 @@
           }
         },
         {
-          "id": "f9_r20406",
-          "name": "20406",
+          "id": "f9_r20906",
+          "name": "20906",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -7824,8 +7953,8 @@
           }
         },
         {
-          "id": "f9_r20405",
-          "name": "20405",
+          "id": "f9_r20905",
+          "name": "20905",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -7840,8 +7969,8 @@
           }
         },
         {
-          "id": "f9_r20404",
-          "name": "20404",
+          "id": "f9_r20904",
+          "name": "20904",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -7856,8 +7985,8 @@
           }
         },
         {
-          "id": "f9_r20403",
-          "name": "20403",
+          "id": "f9_r20903",
+          "name": "20903",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -7872,8 +8001,8 @@
           }
         },
         {
-          "id": "f9_r20402",
-          "name": "20402",
+          "id": "f9_r20902",
+          "name": "20902",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -7888,8 +8017,8 @@
           }
         },
         {
-          "id": "f9_r20401",
-          "name": "20401",
+          "id": "f9_r20901",
+          "name": "20901",
           "type": "classroom",
           "people": 32,
           "anchor": {
@@ -8030,13 +8159,13 @@
           "type": "door"
         },
         {
-          "id": "f10_d_r20408",
+          "id": "f10_d_r21008",
           "x": 17.44,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f10_d2_r20408",
+          "id": "f10_d2_r21008",
           "x": 14.93,
           "y": 18.5,
           "type": "door"
@@ -8060,13 +8189,13 @@
           "type": "door"
         },
         {
-          "id": "f10_d_r20407",
+          "id": "f10_d_r21007",
           "x": 45.06,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f10_d2_r20407",
+          "id": "f10_d2_r21007",
           "x": 42.56,
           "y": 18.5,
           "type": "door"
@@ -8090,73 +8219,73 @@
           "type": "door"
         },
         {
-          "id": "f10_d_r20406",
+          "id": "f10_d_r21006",
           "x": 6.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d2_r20406",
+          "id": "f10_d2_r21006",
           "x": 4.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d_r20405",
+          "id": "f10_d_r21005",
           "x": 16.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d2_r20405",
+          "id": "f10_d2_r21005",
           "x": 14.48,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d_r20404",
+          "id": "f10_d_r21004",
           "x": 26.38,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d2_r20404",
+          "id": "f10_d2_r21004",
           "x": 24.23,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d_r20403",
+          "id": "f10_d_r21003",
           "x": 36.12,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d2_r20403",
+          "id": "f10_d2_r21003",
           "x": 33.98,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d_r20402",
+          "id": "f10_d_r21002",
           "x": 45.88,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d2_r20402",
+          "id": "f10_d2_r21002",
           "x": 43.73,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d_r20401",
+          "id": "f10_d_r21001",
           "x": 55.62,
           "y": 15.5,
           "type": "door"
         },
         {
-          "id": "f10_d2_r20401",
+          "id": "f10_d2_r21001",
           "x": 53.48,
           "y": 15.5,
           "type": "door"
@@ -8293,14 +8422,14 @@
           "capacity": 90
         },
         {
-          "from": "f10_d_r20408",
+          "from": "f10_d_r21008",
           "to": "f10_r1_c3",
           "length_m": 1.6,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d2_r20408",
+          "from": "f10_d2_r21008",
           "to": "f10_r1_c2",
           "length_m": 3.29,
           "width_m": 0.9,
@@ -8328,14 +8457,14 @@
           "capacity": 90
         },
         {
-          "from": "f10_d_r20407",
+          "from": "f10_d_r21007",
           "to": "f10_r1_c9",
           "length_m": 1.56,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d2_r20407",
+          "from": "f10_d2_r21007",
           "to": "f10_r1_c8",
           "length_m": 2.97,
           "width_m": 0.9,
@@ -8363,84 +8492,84 @@
           "capacity": 90
         },
         {
-          "from": "f10_d_r20406",
+          "from": "f10_d_r21006",
           "to": "f10_r1_c1",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d2_r20406",
+          "from": "f10_d2_r21006",
           "to": "f10_r1_c0",
           "length_m": 2.29,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d_r20405",
+          "from": "f10_d_r21005",
           "to": "f10_r1_c3",
           "length_m": 2.04,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d2_r20405",
+          "from": "f10_d2_r21005",
           "to": "f10_r1_c2",
           "length_m": 2.9,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d_r20404",
+          "from": "f10_d_r21004",
           "to": "f10_r1_c5",
           "length_m": 2.21,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d2_r20404",
+          "from": "f10_d2_r21004",
           "to": "f10_r1_c4",
           "length_m": 1.94,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d_r20403",
+          "from": "f10_d_r21003",
           "to": "f10_r1_c7",
           "length_m": 1.87,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d2_r20403",
+          "from": "f10_d2_r21003",
           "to": "f10_r1_c7",
           "length_m": 1.81,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d_r20402",
+          "from": "f10_d_r21002",
           "to": "f10_r1_c9",
           "length_m": 1.55,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d2_r20402",
+          "from": "f10_d2_r21002",
           "to": "f10_r1_c9",
           "length_m": 2.32,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d_r20401",
+          "from": "f10_d_r21001",
           "to": "f10_r1_c11",
           "length_m": 1.62,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f10_d2_r20401",
+          "from": "f10_d2_r21001",
           "to": "f10_r1_c11",
           "length_m": 2.14,
           "width_m": 0.9,
@@ -8497,8 +8626,8 @@
           }
         },
         {
-          "id": "f10_r20408",
-          "name": "20408",
+          "id": "f10_r21008",
+          "name": "21008",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -8545,8 +8674,8 @@
           }
         },
         {
-          "id": "f10_r20407",
-          "name": "20407",
+          "id": "f10_r21007",
+          "name": "21007",
           "type": "classroom",
           "people": 44,
           "anchor": {
@@ -8609,8 +8738,8 @@
           }
         },
         {
-          "id": "f10_r20406",
-          "name": "20406",
+          "id": "f10_r21006",
+          "name": "21006",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -8625,8 +8754,8 @@
           }
         },
         {
-          "id": "f10_r20405",
-          "name": "20405",
+          "id": "f10_r21005",
+          "name": "21005",
           "type": "classroom",
           "people": 40,
           "anchor": {
@@ -8641,8 +8770,8 @@
           }
         },
         {
-          "id": "f10_r20404",
-          "name": "20404",
+          "id": "f10_r21004",
+          "name": "21004",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -8657,8 +8786,8 @@
           }
         },
         {
-          "id": "f10_r20403",
-          "name": "20403",
+          "id": "f10_r21003",
+          "name": "21003",
           "type": "classroom",
           "people": 48,
           "anchor": {
@@ -8673,8 +8802,8 @@
           }
         },
         {
-          "id": "f10_r20402",
-          "name": "20402",
+          "id": "f10_r21002",
+          "name": "21002",
           "type": "classroom",
           "people": 36,
           "anchor": {
@@ -8689,8 +8818,8 @@
           }
         },
         {
-          "id": "f10_r20401",
-          "name": "20401",
+          "id": "f10_r21001",
+          "name": "21001",
           "type": "classroom",
           "people": 32,
           "anchor": {
@@ -8831,13 +8960,13 @@
           "type": "door"
         },
         {
-          "id": "f11_d_r1105",
+          "id": "f11_d_r21105",
           "x": 20.16,
           "y": 18.5,
           "type": "door"
         },
         {
-          "id": "f11_d2_r1105",
+          "id": "f11_d2_r21105",
           "x": 17.49,
           "y": 18.5,
           "type": "door"
@@ -9070,14 +9199,14 @@
           "capacity": 90
         },
         {
-          "from": "f11_d_r1105",
+          "from": "f11_d_r21105",
           "to": "f11_r1_c3",
           "length_m": 2.63,
           "width_m": 0.9,
           "capacity": 90
         },
         {
-          "from": "f11_d2_r1105",
+          "from": "f11_d2_r21105",
           "to": "f11_r1_c3",
           "length_m": 1.58,
           "width_m": 0.9,
@@ -9246,8 +9375,8 @@
           }
         },
         {
-          "id": "f11_r1105",
-          "name": "1105",
+          "id": "f11_r21105",
+          "name": "21105",
           "type": "classroom",
           "people": 40,
           "anchor": {

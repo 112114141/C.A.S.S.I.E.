@@ -179,3 +179,11 @@
 - **接入验证（C 层，代码证据）**：新增 `backend/tests/test_confirm_rail.py`，证明官方 `ConfirmInterruptRail`
   能注册到本项目 core `ReActAgent`（`register_rail` 不报错），并按 interrupt / approve / reject 三种决策工作；
   **3 passed**。依赖 `opentelemetry-exporter-otlp-proto-common`（`openjiuwen.harness.rails` 引入），仅测试用，未加入主依赖。
+
+
+## 12. 2026-12-15：全楼层 3D 建模重做（数据 + 视图）
+
+- 2F 按图补正（现代管理实验中心回到中带，南带补 合四/合三）；1F 补 电梯(东) 与 南侧女/男卫生间；
+- 5–10F 房间号逐层改号（20508…21008）；11F 1105→21105（按 2+楼层+房号 规则，待 Word 复核）；
+- 3D：单层聚焦正俯视相机（文字横平竖直）；叠层保留斜俯视；全楼层画墙（当前 2.4m、其余 0.9m）；加楼层号标牌；房间号单行不拆；窄房间省略人数行；
+- 新规模 500 节点 / 527 边 / 204 区域 / 4771 人；A 1.012→0.654 low、B 1.188→0.797 high；pytest 37 passed 1 skipped；前端 build 通过；CDP 截图复核 1F/2F/5F/叠层。

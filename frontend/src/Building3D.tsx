@@ -87,7 +87,7 @@ const TYPE_CN: Record<string, string> = {
 }
 
 /** 房间文字直接铺在地面：每个房间都写全名 + 人数 + 类型，俯视即可读，不互相遮挡 */
-function makeFloorTextTexture(name: string, people: number, typeCn: string, aspect: number) {
+function makeFloorTextTexture(name: string, people: number, typeCn: string, aspect: number, compact = false) {
   const w = 512
   const h = Math.max(96, Math.min(900, Math.round(w * aspect)))
   const cv = document.createElement('canvas')
@@ -99,15 +99,16 @@ function makeFloorTextTexture(name: string, people: number, typeCn: string, aspe
     g.textAlign = 'center'
     g.textBaseline = 'middle'
     g.lineJoin = 'round'
-    const per = name.length <= 4 ? name.length : Math.ceil(name.length / (name.length <= 8 ? 2 : 3))
+    const isNum = /^[0-9]+$/.test(name)              // 房间号不拆行（20508 保持一行）
+    const per = isNum ? name.length : (name.length <= 4 ? name.length : Math.ceil(name.length / (name.length <= 8 ? 2 : 3)))
     const lines: string[] = []
     for (let i = 0; i < name.length; i += per) lines.push(name.slice(i, i + per))
     const maxLen = Math.max(...lines.map((s) => s.length))
-    const rowsW = lines.length + 0.8                     // 名称行 + 人数行（含行距余量）
-    let fs = Math.min((h * 0.9) / (rowsW * 1.3), (w * 0.9) / maxLen, 132)
+    const rowsW = compact ? lines.length : lines.length + 0.8   // 窄房间省掉人数行，避免文字溢出
+    let fs = Math.min((h * (compact ? 0.82 : 0.9)) / (rowsW * 1.3), (w * (compact ? 0.86 : 0.9)) / maxLen, compact ? 104 : 132)
     fs = Math.max(12, fs)
     const lineH = fs * 1.3
-    const totalH = lines.length * lineH + lineH * 0.8
+    const totalH = lines.length * lineH + (compact ? 0 : lineH * 0.8)
     const top = h / 2 - totalH / 2 + lineH / 2
     lines.forEach((s, i) => {
       g.font = `700 ${Math.round(fs)}px "Microsoft YaHei", "PingFang SC", sans-serif`
@@ -117,26 +118,28 @@ function makeFloorTextTexture(name: string, people: number, typeCn: string, aspe
       g.fillStyle = '#0f172a'
       g.fillText(s, w / 2, top + i * lineH)
     })
-    const sub = people > 0 ? `${people} 人 · ${typeCn}` : typeCn
-    const fs2 = Math.max(18, fs * 0.6)
-    g.font = `600 ${Math.round(fs2)}px "Microsoft YaHei", "PingFang SC", sans-serif`
-    g.strokeStyle = 'rgba(255,255,255,.92)'
-    g.lineWidth = fs2 * 0.24
-    const subY = top + lines.length * lineH
-    g.strokeText(sub, w / 2, subY)
-    g.fillStyle = '#334155'
-    g.fillText(sub, w / 2, subY)
+    if (!compact) {
+      const sub = people > 0 ? `${people} 人 · ${typeCn}` : typeCn
+      const fs2 = Math.max(18, fs * 0.6)
+      g.font = `600 ${Math.round(fs2)}px "Microsoft YaHei", "PingFang SC", sans-serif`
+      g.strokeStyle = 'rgba(255,255,255,.92)'
+      g.lineWidth = fs2 * 0.24
+      const subY = top + lines.length * lineH
+      g.strokeText(sub, w / 2, subY)
+      g.fillStyle = '#334155'
+      g.fillText(sub, w / 2, subY)
+    }
   }
   const tex = new THREE.CanvasTexture(cv)
   tex.anisotropy = 8
   return tex
 }
 
-function FloorText({ name, people, typeCn, bw, bh }: {
-  name: string; people: number; typeCn: string; bw: number; bh: number
+function FloorText({ name, people, typeCn, bw, bh, compact }: {
+  name: string; people: number; typeCn: string; bw: number; bh: number; compact?: boolean
 }) {
-  const tex = useMemo(() => makeFloorTextTexture(name, people, typeCn, bh / bw),
-    [name, people, typeCn, bw, bh])
+  const tex = useMemo(() => makeFloorTextTexture(name, people, typeCn, bh / bw, !!compact),
+    [name, people, typeCn, bw, bh, compact])
   useEffect(() => () => tex.dispose(), [tex])
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.155, 0]}>
@@ -252,8 +255,8 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
       {/* 楼板 */}
       <mesh position={[0, -0.15, 0]}>
         <boxGeometry args={[w, 0.3, h]} />
-        <meshStandardMaterial color={active ? '#dbe4ee' : '#eef2f7'} roughness={0.9}
-                              transparent opacity={active ? 1 : 0.55} />
+        <meshStandardMaterial color={active ? '#dbe4ee' : '#e8eef6'} roughness={0.9}
+                              transparent opacity={active ? 1 : 0.92} />
       </mesh>
       {/* 当前层：四条亮蓝实体边框，整栋缩小视图里也一眼可辨 */}
       {active && (
@@ -282,25 +285,32 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
             <mesh position={[(b.x0 + b.x1) / 2 - cx, 0.06, Z((b.y0 + b.y1) / 2)]}>
               <boxGeometry args={[bw, 0.12, bh]} />
               <meshStandardMaterial color={fillOf(a.type)} roughness={0.7}
-                                    transparent opacity={active ? 1 : 0.35} />
+                                    transparent opacity={active ? 1 : 0.78} />
             </mesh>
             {active && (
               <group position={[(b.x0 + b.x1) / 2 - cx, 0, Z((b.y0 + b.y1) / 2)]}>
                 <FloorText name={dispName(a.name)} people={a.people} typeCn={TYPE_CN[a.type] || a.type}
-                           bw={bw} bh={bh} />
+                           bw={bw} bh={bh} compact={bw < 3.4 || bh < 3.4} />
               </group>
             )}
           </group>
         )
       })}
 
-      {/* 墙体（仅当前层，去重后的矮墙） */}
-      {active && walls.map((wl, i) => (
-        <mesh key={i} position={[wl.x - cx, 1.0, Z(wl.z)]} rotation={[0, -wl.rot, 0]}>
-          <boxGeometry args={[wl.len, 2.4, 0.18]} />
-          <meshStandardMaterial color="#7d92ad" roughness={0.8} />
+      {/* 墙体：当前层用高墙（2.4m），其余层用浅矮墙（0.9m）——叠层时每层格局都能对上 */}
+      {walls.map((wl, i) => (
+        <mesh key={i} position={[wl.x - cx, active ? 1.0 : 0.45, Z(wl.z)]} rotation={[0, -wl.rot, 0]}>
+          <boxGeometry args={[wl.len, active ? 2.4 : 0.9, active ? 0.18 : 0.14]} />
+          <meshStandardMaterial color={active ? '#7d92ad' : '#b8c4d4'} roughness={0.8}
+                                transparent={!active} opacity={active ? 1 : 0.55} />
         </mesh>
       ))}
+
+      {/* 楼层号标牌：每层一个，整栋叠层时一眼对上 */}
+      <group position={[-w / 2 + 5.2, 0, h / 2 - 3.0]}>
+        <Label text={`${floor.level}F${floor.simplified ? ' *' : ''}`} color="#1e3a8a"
+               bg="rgba(255,255,255,.96)" height={2.4} y={2.9} />
+      </group>
 
       {/* 楼梯 */}
       {stairXs.map((sx) => (
@@ -368,7 +378,9 @@ function FitView({ mode, floors, w, h }: { mode: ViewMode; floors: number; w: nu
     const contentW = stack ? w * 3.0 : w * 1.12
     const contentH = stack ? rows * 7 + h * 1.6 : h * 1.25
     const zoom = Math.max(2, Math.min(size.width / contentW, size.height / contentH))
-    camera.position.set(64, targetY + 152, 64)
+    // 单层聚焦：正俯视（南侧微倾）文字横平竖直最好读；叠层展开：斜俯视以看清层间分离
+    if (stack) camera.position.set(64, targetY + 152, 64)
+    else camera.position.set(0, 150, 34)
     camera.zoom = zoom
     camera.near = -1000
     camera.far = 2000
@@ -416,7 +428,7 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard, p
     <div className="scene3d-host" ref={host}>
       <Canvas
         orthographic
-        camera={{ position: [64, 152, 64], zoom: 6, near: -1000, far: 2000 }}
+        camera={{ position: [0, 150, 34], zoom: 6, near: -1000, far: 2000 }}
         style={{ width: '100%', height: '100%', display: 'block', background: BG }}
         gl={{ antialias: true }}
         dpr={[1, 1.8]}
