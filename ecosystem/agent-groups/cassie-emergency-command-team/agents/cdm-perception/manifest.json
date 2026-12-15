@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-CDM·环境感知融合",
+  "description": "汇总建筑图层、人流、出口容量与危险源，输出统一的事件态势",
+  "persona": {
+    "dir": "./persona"
+  }
+}

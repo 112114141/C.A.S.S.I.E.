@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-PAS·文案生成",
+  "description": "按选定方案生成中文应急广播文案",
+  "persona": {
+    "dir": "./persona"
+  }
+}

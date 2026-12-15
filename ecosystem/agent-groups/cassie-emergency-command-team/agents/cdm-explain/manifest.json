@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-CDM·决策解释",
+  "description": "把数值结论转成人类可读的决策解释（含历史参照）",
+  "persona": {
+    "dir": "./persona"
+  }
+}

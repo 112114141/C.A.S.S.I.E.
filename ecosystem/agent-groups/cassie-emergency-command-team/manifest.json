@@ -1,0 +1,56 @@
+{
+  "name": "cassie-emergency-command-team",
+  "package_type": "agent_group",
+  "description": "CASSIE 应急疏散指挥团：四模块 19 个 Agent（CDM 7 / DSM 4 / PAS 5 / SMH 3）按创意 PPT 分工协作，完成 感知→评估→路线→分流→分级→人工确认→广播→记忆 全链路。",
+  "display_name": {
+    "zh": "CASSIE 应急疏散指挥团",
+    "en": "CASSIE Emergency Command Team"
+  },
+  "display_description": {
+    "zh": "四模块 19 角色协同的应急疏散决策专家团（Leader=CDM·风险分级兼总控）",
+    "en": "19-role emergency evacuation command team (CDM/DSM/PAS/SMH) led by CDM risk grading"
+  },
+  "instruction": "本团按创意 PPT 四模块 19 Agent 分工协作：leader（CDM·风险分级兼总控）澄清事件并分派；CDM 角色完成 环境感知融合→路线规划→方案生成/比选/冲突消解→风险分级→决策解释；DSM 角色记录日志、生成事件摘要、历史学习与自演进；PAS 角色按选定方案生成文案并多通道下发（语音播报/模拟通道）；SMH 角色负责待机/唤醒/互诊断（部署形态）。所有结论只依据算法/工具结果，禁止编造数值；高风险必须挂起等值班员确认，不自动下发。",
+  "agents": [
+    "leader",
+    "cdm-perception",
+    "cdm-routing",
+    "cdm-plan-gen",
+    "cdm-plan-compare",
+    "cdm-conflict",
+    "cdm-explain",
+    "dsm-log",
+    "dsm-summary",
+    "dsm-evolution",
+    "dsm-history",
+    "pas-copy",
+    "pas-broadcast",
+    "pas-community",
+    "pas-device",
+    "pas-rescue-comm",
+    "smh-standby",
+    "smh-wake",
+    "smh-diag"
+  ],
+  "skills": [],
+  "tags": [
+    {
+      "zh": "应急疏散",
+      "en": "Emergency Evacuation"
+    },
+    {
+      "zh": "多智能体",
+      "en": "Multi-Agent"
+    }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "1F 合教二火灾（低风险）：请指挥团完成一次疏散决策",
+      "en": "1F lecture-room fire (low risk): run an evacuation decision"
+    },
+    {
+      "zh": "2F 机房火灾（高风险）：请指挥团出方案并等待人工确认",
+      "en": "2F server-room fire (high risk): plan and wait for human confirmation"
+    }
+  ]
+}

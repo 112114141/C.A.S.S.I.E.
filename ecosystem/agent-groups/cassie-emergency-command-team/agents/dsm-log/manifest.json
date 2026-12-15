@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-DSM·日志管理",
+  "description": "记录事件全过程原始轨迹（L0）",
+  "persona": {
+    "dir": "./persona"
+  }
+}

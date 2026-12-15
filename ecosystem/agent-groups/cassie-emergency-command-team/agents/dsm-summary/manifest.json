@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-DSM·事件摘要",
+  "description": "事件完成后生成结构化摘要（L1）",
+  "persona": {
+    "dir": "./persona"
+  }
+}

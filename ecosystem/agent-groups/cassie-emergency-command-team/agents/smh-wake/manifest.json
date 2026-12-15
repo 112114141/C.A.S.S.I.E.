@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-SMH·唤醒",
+  "description": "事件触发后唤醒主系统并切换状态",
+  "persona": {
+    "dir": "./persona"
+  }
+}

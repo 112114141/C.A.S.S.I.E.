@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-CDM·方案生成",
+  "description": "min-max 出口分流优化，生成主方案与两套备选",
+  "persona": {
+    "dir": "./persona"
+  }
+}

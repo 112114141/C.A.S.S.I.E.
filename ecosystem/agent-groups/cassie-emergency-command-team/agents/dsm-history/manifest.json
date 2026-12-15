@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-DSM·历史学习",
+  "description": "维护场所画像（L3）并提供历史参照",
+  "persona": {
+    "dir": "./persona"
+  }
+}

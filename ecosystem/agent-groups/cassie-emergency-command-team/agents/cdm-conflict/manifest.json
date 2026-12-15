@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-CDM·冲突消解",
+  "description": "识别出口/路径争用冲突并消解，保证分配可执行",
+  "persona": {
+    "dir": "./persona"
+  }
+}

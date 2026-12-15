@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-PAS·广播播报",
+  "description": "设施广播语音播报（Web Speech API）",
+  "persona": {
+    "dir": "./persona"
+  }
+}

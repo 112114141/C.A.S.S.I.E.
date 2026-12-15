@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-PAS·设备发布",
+  "description": "设备路线发布（指示灯/屏幕等硬件）",
+  "persona": {
+    "dir": "./persona"
+  }
+}

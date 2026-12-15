@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-PAS·救援通信",
+  "description": "向救援人员同步事件与方案",
+  "persona": {
+    "dir": "./persona"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-DSM·自演进",
+  "description": "演习后对比多轮利用率，演进参数并复跑校验，无改善即回滚",
+  "persona": {
+    "dir": "./persona"
+  }
+}

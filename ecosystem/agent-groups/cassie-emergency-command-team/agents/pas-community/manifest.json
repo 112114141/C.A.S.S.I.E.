@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-PAS·小区广播",
+  "description": "楼宇/小区广播通道（短信/App 模拟）",
+  "persona": {
+    "dir": "./persona"
+  }
+}

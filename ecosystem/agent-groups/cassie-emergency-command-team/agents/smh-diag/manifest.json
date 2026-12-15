@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-SMH·互诊断",
+  "description": "双模块互诊断（部署形态）",
+  "persona": {
+    "dir": "./persona"
+  }
+}

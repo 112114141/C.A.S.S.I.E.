@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-CDM·风险分级（总控）",
+  "description": "专家团总控：汇总各角色结果、完成风险分级与分支决策（自动下发 / 人工确认）",
+  "persona": {
+    "dir": "./persona"
+  }
+}

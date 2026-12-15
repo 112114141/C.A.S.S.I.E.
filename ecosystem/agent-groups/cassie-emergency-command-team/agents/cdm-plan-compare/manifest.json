@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-CDM·方案比选",
+  "description": "对比主方案与备选的最大利用率、预计时长与出口分布，给出推荐",
+  "persona": {
+    "dir": "./persona"
+  }
+}

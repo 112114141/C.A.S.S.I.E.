@@ -1,0 +1,8 @@
+{
+  "package_type": "agent_template",
+  "name": "CASSIE-CDM·路线规划",
+  "description": "多源 Dijkstra 求各区到出口的最短可用路径",
+  "persona": {
+    "dir": "./persona"
+  }
+}
