@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "package_type": "agent_template",
+  "name": "cassie-evacuation-expert",
+  "description": "应急疏散研判专家：基于 GB 50016 与 CASSIE 算法口径做威胁评估、风险分级与疏散方案建议。",
+  "persona": {
+    "dir": "./persona"
+  },
+  "display_name": {
+    "en": "CASSIE Evacuation Expert",
+    "zh": "CASSIE 应急疏散专家"
+  },
+  "display_description": {
+    "en": "Evacuation assessment expert: danger radius, risk grading, multi-plan advice based on GB 50016 and CASSIE algorithms.",
+    "zh": "面向校园与楼宇的应急疏散研判专家，计算危险半径、判定风险等级并给出多套疏散方案建议。"
+  },
+  "category": "IndustryConsultant",
+  "avatar": "",
+  "source": "local",
+  "default_init_input": {
+    "zh": "1F 合教二发生火灾（严重度 0.35），请评估危险半径与风险等级，并给出疏散建议。",
+    "en": "A fire broke out in 1F lecture room (severity 0.35). Assess danger radius, risk level and give evacuation advice."
+  },
+  "tags": [
+    { "en": "Emergency Evacuation", "zh": "应急疏散" },
+    { "en": "Risk Grading", "zh": "风险分级" },
+    { "en": "GB 50016", "zh": "疏散规范" }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "1F 合教二发生火灾（严重度 0.35），请评估危险半径与风险等级，并给出疏散建议。",
+      "en": "A fire broke out in 1F lecture room (severity 0.35). Assess danger radius, risk level and give evacuation advice."
+    },
+    {
+      "zh": "2F 机房火灾（严重度 0.85、人流 1.4 倍）是否需要人工确认？请说明依据。",
+      "en": "2F server room fire (severity 0.85, crowd 1.4x): does it need human confirmation? Explain the basis."
+    },
+    {
+      "zh": "解释 CASSIE 的风险分级规则与 GB 50016 疏散条款的对应关系。",
+      "en": "Explain how CASSIE risk-grading rules map to GB 50016 evacuation clauses."
+    }
+  ]
+}

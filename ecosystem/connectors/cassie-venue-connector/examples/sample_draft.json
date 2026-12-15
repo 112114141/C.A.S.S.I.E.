@@ -1,0 +1,41 @@
+{
+  "id": "venue_mini",
+  "name": "示例两层小楼",
+  "size_m": { "w": 40.0, "h": 20.0 },
+  "floors": [
+    {
+      "level": 1,
+      "name": "1F",
+      "nodes": [
+        { "id": "f1_n1", "x": 5, "y": 10, "type": "corridor" },
+        { "id": "f1_n2", "x": 20, "y": 10, "type": "corridor" },
+        { "id": "exit_north", "x": 20, "y": 19, "type": "exit", "capacity_per_min": 240 },
+        { "id": "f1_stair", "x": 35, "y": 10, "type": "stair", "to_level": 2 }
+      ],
+      "edges": [
+        { "from": "f1_n1", "to": "f1_n2", "length_m": 15.0 },
+        { "from": "f1_n2", "to": "exit_north", "length_m": 9.0, "capacity": 240 },
+        { "from": "f1_n2", "to": "f1_stair", "length_m": 15.0 }
+      ],
+      "areas": [
+        { "id": "f1_room_a", "name": "101教室", "type": "classroom", "people": 40, "anchor": { "x": 5, "y": 10 } },
+        { "id": "f1_room_b", "name": "102教室", "type": "classroom", "people": 40, "anchor": { "x": 20, "y": 10 } }
+      ]
+    },
+    {
+      "level": 2,
+      "name": "2F",
+      "nodes": [
+        { "id": "f2_n1", "x": 5, "y": 10, "type": "corridor" },
+        { "id": "f2_stair", "x": 35, "y": 10, "type": "stair", "to_level": 1 }
+      ],
+      "edges": [
+        { "from": "f2_n1", "to": "f2_stair", "length_m": 30.0 },
+        { "from": "f2_stair", "to": "f1_stair", "length_m": 7.0, "cross_floor": true }
+      ],
+      "areas": [
+        { "id": "f2_room_a", "name": "201教室", "type": "classroom", "people": 40, "anchor": { "x": 20, "y": 10 } }
+      ]
+    }
+  ]
+}

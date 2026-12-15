@@ -107,6 +107,11 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
   —— 7 个 Tool（read_venue / assess_threat / plan_routes / optimize_flow / grade_risk / draft_broadcast / venue_connector），全部继承
   `openjiuwen.core.foundation.tool.Tool`、算法复用 `backend/core`；官方 `validate_plugin.py` **L0/L1/L2 全 PASS（7 tools 热加载）**；
   `tests/test_toolkit.py` **4 passed**；`examples/run_toolkit.py` 无 LLM 串联跑通，数值与 Skill 同源。
+- **专家 `cassie-evacuation-expert`（评分维度“专家”，单 agent_template）**：`ecosystem/experts/cassie-evacuation-expert/`
+  —— persona 四段式（威胁评估 / 风险分级 / GB 50016 条款对照 / 输出规范与边界）；官方 `validate_template.py` **L0/L1/L2 全 PASS**；可被专家团复用。
+- **连接器 `cassie-venue-connector`（规格 §9.4 可选加分）**：`ecosystem/connectors/cassie-venue-connector/`
+  —— `convert.py` 草稿 JSON → CASSIE 标准 venue（校验节点唯一/边端点/楼层/人数并补默认值）；**2 passed**，产出可被 `load_venue` 直接加载。
+- **资产登记表**：`ecosystem/ASSETS.md`（每个资产的路径/规范校验/自测/集成点/发布状态一览）。
 - **9 张可复用 ToolCard 定义范式**（`backend/app/agents/tools.py`）：把「纯算法函数」封成模型可调工具时，参数 schema
   全部可省略（`_obj`、`tools.py:35`），工具名必须 ASCII（中文放 description），否则网关返回
   `Function name must contain only a-z, A-Z, 0-9, underscores and dashes`。

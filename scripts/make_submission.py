@@ -23,6 +23,20 @@ MIN_DOC_BYTES = 2000
 MAX_VIDEO_BYTES = 500 * 1024 * 1024
 PPT_MIN_SLIDES, PPT_MAX_SLIDES = 10, 25
 
+# 生态资产哨兵：缺一项就报 MISSING_ASSET（资产备稿随提交包一起交付）
+ASSET_SENTINELS = [
+    "ecosystem/ASSETS.md",
+    "ecosystem/skills/cassie-evacuation-router/SKILL.md",
+    "ecosystem/skills/cassie-evacuation-router/skill.py",
+    "ecosystem/swarm-skill/cassie-emergency-swarm/SKILL.md",
+    "ecosystem/agent-groups/cassie-emergency-command-team/manifest.json",
+    "ecosystem/agent-groups/cassie-emergency-command-team/run_team.py",
+    "ecosystem/plugins/cassie-emergency-toolkit/manifest.json",
+    "ecosystem/experts/cassie-evacuation-expert/manifest.json",
+    "ecosystem/experts/cassie-evacuation-expert/persona/cassie-evacuation-expert.md",
+    "ecosystem/connectors/cassie-venue-connector/convert.py",
+]
+
 
 def collect_files() -> list[tuple[str, Path]]:
     """(relative path inside package, source path)."""
@@ -38,6 +52,20 @@ def collect_files() -> list[tuple[str, Path]]:
     if shots.is_dir():
         for f in sorted(shots.glob("*.jpg")):
             items.append((f"demo/screenshots/{f.name}", f))
+
+    # 生态资产（备稿）随提交包分发：skills / swarm-skill / agent-groups / plugins / experts / connectors
+    eco = REPO / "ecosystem"
+    skip_parts = {"__pycache__", ".pytest_cache", ".git"}
+    if eco.is_dir():
+        for f in sorted(eco.rglob("*")):
+            if not f.is_file() or f.name == ".gitignore":
+                continue
+            if any(part in skip_parts for part in f.parts):
+                continue
+            rel = str(f.relative_to(REPO)).replace("\\", "/")
+            if rel == "ecosystem/ecosystem_report.md":
+                continue  # 已单独登记
+            items.append((rel, f))
     return items
 
 
@@ -67,6 +95,9 @@ def check(items: list[tuple[str, Path]]) -> list[str]:
                 problems.append(f"PPT_ERR  {rel}（无法解析页数）")
             elif not (PPT_MIN_SLIDES <= n <= PPT_MAX_SLIDES):
                 problems.append(f"PPT_PAGES {rel}（{n} 页，要求 {PPT_MIN_SLIDES}–{PPT_MAX_SLIDES}）")
+    for rel in ASSET_SENTINELS:
+        if not (REPO / rel).exists():
+            problems.append(f"MISSING_ASSET  {rel}")
     return problems
 
 
