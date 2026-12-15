@@ -35,6 +35,9 @@ ASSET_SENTINELS = [
     "ecosystem/experts/cassie-evacuation-expert/manifest.json",
     "ecosystem/experts/cassie-evacuation-expert/persona/cassie-evacuation-expert.md",
     "ecosystem/connectors/cassie-venue-connector/convert.py",
+    "ecosystem/workswarm-app/cassie-demo-panel/extension.yaml",
+    "ecosystem/workswarm-app/cassie-demo-panel/extension.py",
+    "ecosystem/workswarm-app/cassie-demo-panel/frontend/dist/index.html",
 ]
 
 

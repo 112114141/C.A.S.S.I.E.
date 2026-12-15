@@ -74,7 +74,13 @@ def build_plans(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float 
       让转移更倾向把它当作泄压目标，避免每次都往同一个出口堆。
     两个参数都直接进入 exits 有效容量，因此利用率与方案数值真实随之变化。
     """
-    routes = compute_routes(venue, hazard, crowd_scale, floors)
+    # 出口层（1F）本层人员必须参与出口负载分配：上层人员经楼梯汇入后，
+    # 与出口层本层人员共用同一批安全出口（"上一层下楼，下一层人会变多"）。
+    floors_eff = floors
+    if floors is not None:
+        exit_floors = {n.floor for n in venue.exits()}
+        floors_eff = sorted(set(int(f) for f in floors) | exit_floors)
+    routes = compute_routes(venue, hazard, crowd_scale, floors_eff)
     people = _people_by_area(venue, crowd_scale)
     cap_factor = capacity_factor or {}
     weights = split_weight or {}

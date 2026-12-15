@@ -193,7 +193,7 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 - **SSE 断线** → `follow=1` 重连会重放已产生轨迹。
 - **人工确认超时** → 300s 后 `expired`，状态灯回 `standby`，不会永久挂起。
 - **重复事件串号** → workflow/agent 唯一 id + 跑完释放，工具注册 `refresh=True`。
-- **自测**：`cd backend && .venv\Scripts\python.exe -m pytest -q` → 34 passed, 1 skipped（约 8s）；
+- **自测**：`cd backend && .venv\Scripts\python.exe -m pytest -q` → 37 passed, 1 skipped（约 11s）；
   真机 LLM 链路 `CASSIE_LIVE_LLM=1` 单独跑。
 
 ## 8. 常见问题
@@ -211,3 +211,21 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 | 页面能打开但所有数据加载失败（右上角「后端未连接 / Failed to fetch」） | 前端在跨源请求后端。0.6.0-day6 起前端默认同源相对路径，正常不会出现；若自行设了 `VITE_API_BASE=http://localhost:8000` 而页面在 `127.0.0.1`，即成为跨源请求，需把该 host 加入 `CASSIE_CORS_ORIGINS` 或去掉 `VITE_API_BASE` 重新构建 |
 | 端口占用 | 改 `CASSIE_PORT` 或 compose 的 `ports` 映射 |
 | 记忆库在容器里丢失 | 检查 `CASSIE_DB_PATH=/data/cassie_memory.db` 与 `cassie_data` 卷是否挂上 |
+
+## 9. WorkSwarm 部署（应用插件 + 能力扩展包）
+
+除独立部署（uvicorn / Docker）外，CASSIE 可直接装进 WorkSwarm（openJiuwen 比赛平台）使用：
+
+**应用插件（侧栏面板，内嵌本机部署的 CASSIE 决策台）**
+
+- 源码：`ecosystem/workswarm-app/cassie-demo-panel/`（`extension.yaml` + `extension.py` + `frontend/dist/index.html`）
+- 安装：把整个 `cassie-demo-panel/` 目录拷到 `~/.jiuwenswarm/application_plugins/`，**重启 WorkSwarm**
+- 使用：侧栏出现「CASSIE 应急疏散决策台」，点开即内嵌 `http://127.0.0.1:8000`；
+  顶栏可改后端地址并实时探测连接状态；后端未启动时，面板内直接给出 Docker / uvicorn 启动指引
+- 卸载：删 `~/.jiuwenswarm/application_plugins/cassie-demo-panel/` 与 `~/.jiuwenswarm/cassie-demo-panel.json`，重启
+
+**能力扩展包（给任意 agent 加 7 个疏散算法工具）**
+
+- 源码：`ecosystem/plugins/cassie-emergency-toolkit/`（read_venue / assess_threat / plan_routes / optimize_flow / grade_risk / draft_broadcast / venue_connector）
+- 安装：`workswarm.exe <plugin-creator>/scripts/register_plugin.py <包路径>`（本机已注册，`installed=true`）
+- 使用：新对话输入区勾选「CASSIE 应急工具包」插件 chip，agent 即可调用上述工具（官方 validate_plugin L0/L1/L2 PASS）

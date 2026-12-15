@@ -86,6 +86,8 @@ export default function App() {
     setSteps([])
     setDetail(null)
     setRunning(true)
+    // 触发场景立即切到事发楼层：评委点「场景 B」时 3D/2D 马上跳到 2F，不用等事件跑完
+    if (examples[kind].floor) setSelectedLevel(examples[kind].floor)
     try {
       const created = await createEvent(examples[kind])
       closeStream.current?.()

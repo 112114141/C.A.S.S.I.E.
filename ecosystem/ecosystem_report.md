@@ -111,6 +111,10 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
   —— persona 四段式（威胁评估 / 风险分级 / GB 50016 条款对照 / 输出规范与边界）；官方 `validate_template.py` **L0/L1/L2 全 PASS**；可被专家团复用。
 - **连接器 `cassie-venue-connector`（规格 §9.4 可选加分）**：`ecosystem/connectors/cassie-venue-connector/`
   —— `convert.py` 草稿 JSON → CASSIE 标准 venue（校验节点唯一/边端点/楼层/人数并补默认值）；**2 passed**，产出可被 `load_venue` 直接加载。
+- **WorkSwarm 应用插件 `cassie-demo-panel`（"插件"的 application 形态：把 DEMO 装进比赛平台）**：
+  `ecosystem/workswarm-app/cassie-demo-panel/` —— WorkSwarm 侧栏面板，内嵌本机部署的 CASSIE 决策台
+  （iframe + WS 后端健康探测 + 可配后端地址 + 未启动时给 Docker/uvicorn 指引）；已安装到
+  `~/.jiuwenswarm/application_plugins/`（重启生效），源码随提交包备稿。
 - **资产登记表**：`ecosystem/ASSETS.md`（每个资产的路径/规范校验/自测/集成点/发布状态一览）。
 - **9 张可复用 ToolCard 定义范式**（`backend/app/agents/tools.py`）：把「纯算法函数」封成模型可调工具时，参数 schema
   全部可省略（`_obj`、`tools.py:35`），工具名必须 ASCII（中文放 description），否则网关返回

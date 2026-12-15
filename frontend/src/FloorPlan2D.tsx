@@ -90,6 +90,8 @@ export default function FloorPlan2D({ floor, lines, plan, hazard }: Props) {
   const floorLines = lines.filter((l) => l.points.some((p) => p.level === floor.level))
   const showHazard = hazard && (hazard.floor === undefined || hazard.floor === floor.level)
   const people = rooms.reduce((s, a) => s + (a.people || 0), 0)
+  /** 5F 以上无图纸（同构/简化层）：不标注房间名，避免把推测内容当事实展示 */
+  const detailed = floor.detail_level === 'detailed'
 
   // 宽房间在图内直接写名；窄房间（放不下）改成“编号 + 图注表”，保证名字完整不截断
   const laid = rooms.map((a) => {
@@ -124,6 +126,7 @@ export default function FloorPlan2D({ floor, lines, plan, hazard }: Props) {
         <b>{floor.name} 疏散平面图</b>
         <span className="plan2d-sub">
           {w.toFixed(1)}m × {h.toFixed(1)}m · {rooms.length} 个房间 · 约 {people} 人 · {exits.length} 个出口 · 上北下南（与原始疏散图同向）
+          {!detailed && ' · 该层无图纸（按 4F 同构/房间清单推定），房间名不标注'}
         </span>
       </div>
 
@@ -165,8 +168,8 @@ export default function FloorPlan2D({ floor, lines, plan, hazard }: Props) {
           </rect>
         ))}
 
-        {/* 宽房间：完整名称 + 人数 */}
-        {laid.filter((r) => !r.keyed).map((r) => {
+        {/* 宽房间：完整名称 + 人数（仅 1–4F 精建层标注；5F+ 无图纸不标） */}
+        {detailed && laid.filter((r) => !r.keyed).map((r) => {
           const cx = (r.b.x0 + r.b.x1) / 2
           const cy = Y((r.b.y0 + r.b.y1) / 2)
           const { lines: nameLines, fs } = r.fit
@@ -190,8 +193,8 @@ export default function FloorPlan2D({ floor, lines, plan, hazard }: Props) {
           )
         })}
 
-        {/* 窄房间：编号徽标（名字在左上图注表里完整列出） */}
-        {keyRows.map((r) => {
+        {/* 窄房间：编号徽标（名字在左上图注表里完整列出；仅精建层） */}
+        {detailed && keyRows.map((r) => {
           const cx = (r.b.x0 + r.b.x1) / 2
           const cy = Y((r.b.y0 + r.b.y1) / 2)
           const rad = Math.min(1.15, Math.min(r.bw, r.bh) * 0.22)
@@ -291,8 +294,8 @@ export default function FloorPlan2D({ floor, lines, plan, hazard }: Props) {
           <text x="0" y="6.4" fill="#0f172a" fontSize="1.8" textAnchor="middle" fontWeight="700">北</text>
         </g>
 
-        {/* 房间图注表（窄房间编号 → 完整名称 / 人数 / 类型），两列排在楼层上方 */}
-        {keyRows.length > 0 && (
+        {/* 房间图注表（窄房间编号 → 完整名称 / 人数 / 类型），两列排在楼层上方；仅精建层 */}
+        {detailed && keyRows.length > 0 && (
           <g transform={`translate(${-M + 0.6} ${-M + 0.6})`}>
             <text x="0" y="1.2" fill="#0f172a" fontSize="1.45" fontWeight="700">
               房间编号对照（窄房间在图内以编号标注）

@@ -287,7 +287,7 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
               <meshStandardMaterial color={fillOf(a.type)} roughness={0.7}
                                     transparent opacity={active ? 1 : 0.78} />
             </mesh>
-            {active && (
+            {active && floor.detail_level === 'detailed' && (
               <group position={[(b.x0 + b.x1) / 2 - cx, 0, Z((b.y0 + b.y1) / 2)]}>
                 <FloorText name={dispName(a.name)} people={a.people} typeCn={TYPE_CN[a.type] || a.type}
                            bw={bw} bh={bh} compact={bw < 3.4 || bh < 3.4} />
@@ -297,19 +297,19 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
         )
       })}
 
-      {/* 墙体：当前层用高墙（2.4m），其余层用浅矮墙（0.9m）——叠层时每层格局都能对上 */}
+      {/* 墙体：当前层半透明高墙（不挡地面文字），其余层超浅矮墙（叠层降噪） */}
       {walls.map((wl, i) => (
-        <mesh key={i} position={[wl.x - cx, active ? 1.0 : 0.45, Z(wl.z)]} rotation={[0, -wl.rot, 0]}>
-          <boxGeometry args={[wl.len, active ? 2.4 : 0.9, active ? 0.18 : 0.14]} />
-          <meshStandardMaterial color={active ? '#7d92ad' : '#b8c4d4'} roughness={0.8}
-                                transparent={!active} opacity={active ? 1 : 0.55} />
+        <mesh key={i} position={[wl.x - cx, active ? 1.0 : 0.25, Z(wl.z)]} rotation={[0, -wl.rot, 0]}>
+          <boxGeometry args={[wl.len, active ? 2.4 : 0.5, active ? 0.18 : 0.12]} />
+          <meshStandardMaterial color={active ? '#7d92ad' : '#c3cedd'} roughness={0.8}
+                                transparent opacity={active ? 0.6 : 0.3} />
         </mesh>
       ))}
 
-      {/* 楼层号标牌：每层一个，整栋叠层时一眼对上 */}
-      <group position={[-w / 2 + 5.2, 0, h / 2 - 3.0]}>
+      {/* 楼层号标牌：挂在楼板南侧外沿（楼外），叠层时不被上层楼板遮挡，每层都能对上 */}
+      <group position={[-w / 2 + 5.2, 0, h / 2 + 1.2]}>
         <Label text={`${floor.level}F${floor.simplified ? ' *' : ''}`} color="#1e3a8a"
-               bg="rgba(255,255,255,.96)" height={2.4} y={2.9} />
+               bg="rgba(255,255,255,.96)" height={active ? 2.4 : 4.6} y={active ? 2.9 : 3.4} />
       </group>
 
       {/* 楼梯 */}
@@ -378,9 +378,10 @@ function FitView({ mode, floors, w, h }: { mode: ViewMode; floors: number; w: nu
     const contentW = stack ? w * 3.0 : w * 1.12
     const contentH = stack ? rows * 7 + h * 1.6 : h * 1.25
     const zoom = Math.max(2, Math.min(size.width / contentW, size.height / contentH))
-    // 单层聚焦：正俯视（南侧微倾）文字横平竖直最好读；叠层展开：斜俯视以看清层间分离
+    // 单层聚焦：近垂直俯视（z=12，遮挡≈0.19m 可忽略），文字横平竖直、内部一览无余；
+    // 叠层展开：斜俯视以看清层间分离
     if (stack) camera.position.set(64, targetY + 152, 64)
-    else camera.position.set(0, 150, 34)
+    else camera.position.set(0, 150, 12)
     camera.zoom = zoom
     camera.near = -1000
     camera.far = 2000
@@ -428,7 +429,7 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard, p
     <div className="scene3d-host" ref={host}>
       <Canvas
         orthographic
-        camera={{ position: [0, 150, 34], zoom: 6, near: -1000, far: 2000 }}
+        camera={{ position: [0, 150, 12], zoom: 6, near: -1000, far: 2000 }}
         style={{ width: '100%', height: '100%', display: 'block', background: BG }}
         gl={{ antialias: true }}
         dpr={[1, 1.8]}
