@@ -99,6 +99,14 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
 - **SwarmSkill `cassie-emergency-swarm`（多 Agent 协作流程，规格 §9.2 必做）**：`ecosystem/swarm-skill/cassie-emergency-swarm/`
   （`SKILL.md` + `workflow.md` + `example_run.md`）。Leader(CDM) + Worker(感知/评估/规划/广播) + Human(HITL) 的分工与交接协议，
   含阶段输入输出、失败重试、HITL 确认点定义，以及一次高风险运行的完整轨迹样例。
+- **专家团 `cassie-emergency-command-team`（评分维度“专家团”，按创意 PPT 四模块 19 Agent）**：`ecosystem/agent-groups/cassie-emergency-command-team/`
+  —— CDM 7 / DSM 4 / PAS 5 / SMH 3（`leader`=CDM·风险分级兼总控，计入 CDM 7），19 个角色各有 `manifest.json` + `persona/*.md` + README；
+  `run_team.py` 无 LLM 跑核心子集，`tests/test_team.py` **3 passed**。如实说明：宿主 WorkSwarm 版本缺 `jiuwenswarm.agents.swarm.agent_group`，
+  官方 `register_group.py --validate-only` 未能执行，目前是本地按 package-spec 的结构校验；运行时 19 角色映射（✅/🟡/⬜）见 README。
+- **插件/工具包 `cassie-emergency-toolkit`（评分维度“插件/工具包”，含 venue 连接器）**：`ecosystem/plugins/cassie-emergency-toolkit/`
+  —— 7 个 Tool（read_venue / assess_threat / plan_routes / optimize_flow / grade_risk / draft_broadcast / venue_connector），全部继承
+  `openjiuwen.core.foundation.tool.Tool`、算法复用 `backend/core`；官方 `validate_plugin.py` **L0/L1/L2 全 PASS（7 tools 热加载）**；
+  `tests/test_toolkit.py` **4 passed**；`examples/run_toolkit.py` 无 LLM 串联跑通，数值与 Skill 同源。
 - **9 张可复用 ToolCard 定义范式**（`backend/app/agents/tools.py`）：把「纯算法函数」封成模型可调工具时，参数 schema
   全部可省略（`_obj`、`tools.py:35`），工具名必须 ASCII（中文放 description），否则网关返回
   `Function name must contain only a-z, A-Z, 0-9, underscores and dashes`。

@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "package_type": "plugin",
+  "id": "cassie-emergency-toolkit",
+  "name": "CASSIE 应急工具包",
+  "description": "把 CASSIE 的 6 个疏散算法与 venue 连接器封装为可加载工具（read_venue/assess_threat/plan_routes/optimize_flow/grade_risk/draft_broadcast/venue_connector）。",
+  "display_name": {
+    "en": "CASSIE Emergency Toolkit",
+    "zh": "CASSIE 应急工具包"
+  },
+  "display_description": {
+    "en": "Six evacuation algorithm tools plus a venue connector: read venue, threat radius, routes, min-max flow, risk grade, broadcast draft.",
+    "zh": "六个疏散算法工具加一个建筑图连接器：读场所、威胁半径、路径、防踩踏分流、风险分级与广播文案。"
+  },
+  "category": "Engineering",
+  "source": "local",
+  "default_init_input": {
+    "zh": "用 CASSIE 应急工具包，对 1F 合教二火灾（严重度 0.35）做一次疏散分流评估",
+    "en": "Use CASSIE Emergency Toolkit to evaluate evacuation flow for a 1F lecture-room fire (severity 0.35)."
+  },
+  "tags": [
+    { "en": "Emergency Evacuation", "zh": "应急疏散" },
+    { "en": "Crowd Flow", "zh": "防踩踏分流" },
+    { "en": "Algorithm Toolkit", "zh": "算法工具包" }
+  ],
+  "quick_inputs": [
+    {
+      "zh": "用 CASSIE 应急工具包，对 1F 合教二火灾（严重度 0.35）做一次疏散分流评估",
+      "en": "Use CASSIE Emergency Toolkit to evaluate evacuation flow for a 1F lecture-room fire (severity 0.35)."
+    },
+    {
+      "zh": "读取致远楼 12 层场所数据，告诉我各层出口与人数",
+      "en": "Read the Zhiyuan Building venue data and report exits and people per floor."
+    },
+    {
+      "zh": "校验这份建筑图 JSON 是否符合 CASSIE venue 标准结构",
+      "en": "Validate whether this building JSON matches the CASSIE venue schema."
+    }
+  ],
+  "tools": [
+    {
+      "file": "./tools/read_venue_tool.py",
+      "class": "ReadVenueTool",
+      "display_name": { "en": "Read Venue", "zh": "读取场所" },
+      "display_description": { "en": "Read venue floors, areas, people and exit capacity.", "zh": "读取场所的楼层、区域、人数与出口容量。" }
+    },
+    {
+      "file": "./tools/assess_threat_tool.py",
+      "class": "AssessThreatTool",
+      "display_name": { "en": "Assess Threat", "zh": "威胁评估" },
+      "display_description": { "en": "Compute danger radius, affected nodes and exposed people.", "zh": "计算危险半径、受影响节点与暴露人数。" }
+    },
+    {
+      "file": "./tools/plan_routes_tool.py",
+      "class": "PlanRoutesTool",
+      "display_name": { "en": "Plan Routes", "zh": "路线规划" },
+      "display_description": { "en": "Multi-source Dijkstra routes from each area to exits.", "zh": "多源 Dijkstra 计算各区到出口的可用路径。" }
+    },
+    {
+      "file": "./tools/optimize_flow_tool.py",
+      "class": "OptimizeFlowTool",
+      "display_name": { "en": "Optimize Flow", "zh": "防踩踏分流" },
+      "display_description": { "en": "Min-max exit flow optimization with main/alt1/alt2 plans.", "zh": "min-max 出口分流优化，输出主方案与两套备选。" }
+    },
+    {
+      "file": "./tools/grade_risk_tool.py",
+      "class": "GradeRiskTool",
+      "display_name": { "en": "Grade Risk", "zh": "风险分级" },
+      "display_description": { "en": "Score risk level, confidence and triggered rules.", "zh": "输出风险等级、置信度与触发规则。" }
+    },
+    {
+      "file": "./tools/draft_broadcast_tool.py",
+      "class": "DraftBroadcastTool",
+      "display_name": { "en": "Draft Broadcast", "zh": "广播文案" },
+      "display_description": { "en": "Draft the Chinese emergency broadcast for a chosen plan.", "zh": "按选定方案生成中文应急广播文案。" }
+    },
+    {
+      "file": "./tools/venue_connector_tool.py",
+      "class": "VenueConnectorTool",
+      "display_name": { "en": "Venue Connector", "zh": "建筑图连接器" },
+      "display_description": { "en": "Validate a building JSON against the CASSIE venue schema.", "zh": "校验建筑图 JSON 是否符合 CASSIE venue 标准结构。" }
+    }
+  ]
+}
