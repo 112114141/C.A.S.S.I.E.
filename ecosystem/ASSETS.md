@@ -33,3 +33,12 @@ cd ecosystem/agent-groups/cassie-emergency-command-team && python -m pytest test
 cd ecosystem/plugins/cassie-emergency-toolkit && python -m pytest tests/test_toolkit.py -q # 4 passed
 cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_connector.py -q # 2 passed
 ```
+
+## 本机 WorkSwarm 已安装（2026-12-16 按宿主真实 API 安装，重启生效）
+
+| 资产 | 安装位置 | 状态 |
+| --- | --- | --- |
+| `cassie-demo-panel` | `~/.jiuwenswarm/application_plugins/cassie-demo-panel/` | 已装；宿主 SDK 验证 register/contributions/WS 方法通过 |
+| `cassie-emergency-toolkit` | `~/.jiuwenswarm/agent/workspace/plugins/plugin_packages/local/cassie-emergency-toolkit/` | 已装；marketplace `installed=true`；`load_plugin_package` 解析 tools=7 |
+| `cassie-evacuation-expert` | `~/.jiuwenswarm/agent/workspace/plugins/agent_templates/local/cassie-evacuation-expert/` | 已装（`import_agent_template` 成功） |
+| `cassie-emergency-command-team` | `~/.jiuwenswarm/.agent_teams/agent_groups/local/cassie-emergency-command-team/` | 已装（`import_agent_group` 成功，19 角色） |

@@ -10,11 +10,21 @@ from typing import Any
 # 本地子包（backend/ 等）先挂 sys.path，否则桌面版报 No module named
 sys.path.insert(0, str(Path(__file__).parent))
 
-from jiuwenswarm.extensions.sdk.application_plugin import (
-    ApplicationPluginExtension,
-    ApplicationPluginServices,
-    FrontendContribution,
-)
+# 兼容两种宿主 SDK 路径：
+# - 2026-12 起的 WorkSwarm：jiuwenswarm.extensions.sdk 是 agent_gateway.extensions.sdk 的转发入口
+# - 旧版：jiuwenswarm.extensions.sdk.application_plugin 子模块
+try:  # pragma: no cover - 取决于宿主版本
+    from jiuwenswarm.extensions.sdk import (
+        ApplicationPluginExtension,
+        ApplicationPluginServices,
+        FrontendContribution,
+    )
+except ImportError:  # pragma: no cover
+    from jiuwenswarm.extensions.sdk.application_plugin import (
+        ApplicationPluginExtension,
+        ApplicationPluginServices,
+        FrontendContribution,
+    )
 
 PLUGIN_ID = "cassie-demo-panel"
 CONFIG_PATH = Path.home() / ".jiuwenswarm" / (PLUGIN_ID + ".json")

@@ -212,20 +212,44 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 | 端口占用 | 改 `CASSIE_PORT` 或 compose 的 `ports` 映射 |
 | 记忆库在容器里丢失 | 检查 `CASSIE_DB_PATH=/data/cassie_memory.db` 与 `cassie_data` 卷是否挂上 |
 
-## 9. WorkSwarm 部署（应用插件 + 能力扩展包）
+## 9. WorkSwarm 部署（应用插件 + 插件包 + 专家/专家团）
 
-除独立部署（uvicorn / Docker）外，CASSIE 可直接装进 WorkSwarm（openJiuwen 比赛平台）使用：
+除独立部署（uvicorn / Docker）外，CASSIE 已按当前 WorkSwarm（2026-12 build，source_commit `018f234`）的**真实加载规则**装好四类资产：
 
-**应用插件（侧栏面板，内嵌本机部署的 CASSIE 决策台）**
+### 9.1 安装位置（宿主实际读取的目录，本机已装）
 
-- 源码：`ecosystem/workswarm-app/cassie-demo-panel/`（`extension.yaml` + `extension.py` + `frontend/dist/index.html`）
-- 安装：把整个 `cassie-demo-panel/` 目录拷到 `~/.jiuwenswarm/application_plugins/`，**重启 WorkSwarm**
-- 使用：侧栏出现「CASSIE 应急疏散决策台」，点开即内嵌 `http://127.0.0.1:8000`；
-  顶栏可改后端地址并实时探测连接状态；后端未启动时，面板内直接给出 Docker / uvicorn 启动指引
-- 卸载：删 `~/.jiuwenswarm/application_plugins/cassie-demo-panel/` 与 `~/.jiuwenswarm/cassie-demo-panel.json`，重启
+| 资产 | 类型 | 安装位置 | 验证 |
+|---|---|---|---|
+| `cassie-demo-panel` | 应用插件（侧栏 iframe 面板） | `~/.jiuwenswarm/application_plugins/cassie-demo-panel/` | 宿主 SDK 验证：`register_extensions` 成功、`FrontendContribution(render_mode=iframe, entrypoint=index.html)`、3 个 WS 方法注册成功 |
+| `cassie-emergency-toolkit` | 能力扩展包（7 个 Tool） | `~/.jiuwenswarm/agent/workspace/plugins/plugin_packages/local/cassie-emergency-toolkit/`（marketplace `installed=true`） | 宿主 `openjiuwen.harness.resources.load_plugin_package` 解析成功（tools=7） |
+| `cassie-evacuation-expert` | 专家（agent_template） | `~/.jiuwenswarm/agent/workspace/plugins/agent_templates/local/cassie-evacuation-expert/` | 宿主 `import_agent_template` 成功 |
+| `cassie-emergency-command-team` | 专家团（agent_group，19 角色） | `~/.jiuwenswarm/.agent_teams/agent_groups/local/cassie-emergency-command-team/` | 宿主 `import_agent_group` 成功 |
 
-**能力扩展包（给任意 agent 加 7 个疏散算法工具）**
+### 9.2 安装命令（宿主自己的 API，不是手工拷贝）
 
-- 源码：`ecosystem/plugins/cassie-emergency-toolkit/`（read_venue / assess_threat / plan_routes / optimize_flow / grade_risk / draft_broadcast / venue_connector）
-- 安装：`workswarm.exe <plugin-creator>/scripts/register_plugin.py <包路径>`（本机已注册，`installed=true`）
-- 使用：新对话输入区勾选「CASSIE 应急工具包」插件 chip，agent 即可调用上述工具（官方 validate_plugin L0/L1/L2 PASS）
+用 WorkSwarm 自带运行时（`JIUWENSWARM_EXECUTABLE`）执行：
+
+```python
+import jiuwenswarm.server.runtime.extension_package_manager as epm
+epm.import_plugin_package({"path": r"<repo>\ecosystem\plugins\cassie-emergency-toolkit"})
+epm.import_agent_template({"path": r"<repo>\ecosystem\experts\cassie-evacuation-expert"})
+epm.import_agent_group({"path": r"<repo>\ecosystem\agent-groups\cassie-emergency-command-team"})
+```
+
+应用插件：把整个 `cassie-demo-panel/` 目录复制到 `~/.jiuwenswarm/application_plugins/`（宿主启动时扫描含 `extension.yaml` / `extension.py` 的子目录）。
+
+> **兼容性备注**：应用插件 SDK 的导入入口是 `jiuwenswarm.extensions.sdk`（转发到 `agent_gateway.extensions.sdk`）；
+> 不要写 `jiuwenswarm.extensions.sdk.application_plugin`（旧版子模块路径，本宿主没有，会 ImportError，宿主随后把插件目录
+> 重命名为 `.disabled-*` 导致"不显示"）。`extension.py` 已做双路径 fallback。
+
+### 9.3 使用
+
+- **重启 WorkSwarm**（应用插件与插件/专家列表在启动时扫描）；
+- 应用插件：侧栏「CASSIE 应急疏散决策台」→ 内嵌 `http://127.0.0.1:8000`（顶栏可改后端地址、探测健康；后端未启动时面板给启动指引）；
+- 插件包：新对话输入区勾选「CASSIE 应急工具包」chip；
+- 专家：智能体中心 →「我的专家」→ CASSIE 应急疏散专家；
+- 专家团：专家 →「我的专家 → 专家团」→ CASSIE 应急疏散指挥团（19 角色）。
+
+### 9.4 卸载
+
+删除上表对应目录（应用插件另删 `~/.jiuwenswarm/cassie-demo-panel.json` 配置），重启 WorkSwarm。

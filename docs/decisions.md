@@ -212,3 +212,24 @@
   2. 能力扩展包 `cassie-emergency-toolkit` 通过官方 `register_plugin.py` 注册（`installed=true`），新对话勾选 chip 即用。
 - **验证**：pytest **37 passed, 1 skipped**；前端 build 通过；CDP 截图 + VQA：1F 文字清晰水平无溢出、5F/12F 无房间文字、
   2D 12F 干净无对照表、叠层 12 块楼层牌全可见、场景 B 自动切 2F 且起火点/房间名可见。
+
+
+## 14. 2026-12-16：WorkSwarm 资产"不兼容/不显示"的根因与修复（用户反馈）
+
+**现象**：应用插件被宿主重命名为 `cassie-demo-panel.disabled-0211`；插件/专家/专家团在界面不显示。
+
+**根因（逐项查证）**：
+1. **应用插件 SDK 路径错误**：本宿主（source_commit 018f234）没有 `jiuwenswarm.extensions.sdk.application_plugin` 子模块，
+   真实入口是 `jiuwenswarm.extensions.sdk`（转发 `agent_gateway.extensions.sdk`）→ ImportError → 宿主禁用插件。
+2. **插件注册写错根目录**：`plugin-creator` 的 `register_plugin.py` 把 marketplace 写到 `~/.jiuwenswarm/domain/agent/workspace/...`，
+   而宿主读取 `~/.jiuwenswarm/agent/workspace/plugins/plugin_packages/`；包本体也没复制到 `local/` → 界面不可见。
+3. **专家/专家团此前只备稿未安装**（按"只放仓库"决定），宿主目录里没有它们。
+
+**修复与验证**：
+- 应用插件 `extension.py` 改为 `from jiuwenswarm.extensions.sdk import ...`（保留旧子模块 fallback）；
+  用宿主 SDK 实测：`register_extensions` 成功、`FrontendContribution(iframe, entrypoint=index.html)`、3 个 WS 方法注册成功；重装到 `application_plugins/`。
+- 插件/专家/专家团改用宿主真实安装 API `extension_package_manager.import_plugin_package / import_agent_template / import_agent_group`
+  （params `{"path": ...}`）→ 分别落到 `plugin_packages/local/`、`agent_templates/local/`、`.agent_teams/agent_groups/local/`；
+  marketplace 置 `installed=true`。
+- **兼容性硬证据**：`openjiuwen.harness.resources.load_plugin_package` 解析本插件包成功（tools=7）。
+- 生效条件：**重启 WorkSwarm**（启动时扫描）。本轮不自行重启（会中断当前会话），由用户重启后确认。
