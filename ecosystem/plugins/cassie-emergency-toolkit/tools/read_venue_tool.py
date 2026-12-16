@@ -33,10 +33,8 @@ class ReadVenueTool(Tool):
     async def invoke(self, inputs, **kwargs):
         try:
             p = inputs or {}
-            _cassie_bridge.ensure_core()
-            from app.core.venue import load_venue, summary
-
-            v = load_venue(p.get("venue_path") or None)
+            load_venue, summary = _cassie_bridge.venue_api()
+            v = load_venue(p.get("venue_path") or _cassie_bridge.default_venue())
             out = summary(v)
             fl = p.get("floors")
             if fl:

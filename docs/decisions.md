@@ -233,3 +233,14 @@
   marketplace 置 `installed=true`。
 - **兼容性硬证据**：`openjiuwen.harness.resources.load_plugin_package` 解析本插件包成功（tools=7）。
 - 生效条件：**重启 WorkSwarm**（启动时扫描）。本轮不自行重启（会中断当前会话），由用户重启后确认。
+
+## 15. 2026-12-16 晚：资产自包含化与分发包（用户要求"能分发给别人用"）
+
+- **问题**：Skill `skill.py`、插件 `_cassie_bridge.py`、专家团 `run_team.py` 原先用 `parents[3]/backend`、
+  `parents[4]/backend` 定位仓库 core —— 单独拷给别人会 import 失败，工具/Skill 不可用。
+- **修复**：`scripts/embed_core.py` 把 `backend/app/core` 六个模块 + `venue_school.json` 内嵌到三个资产的
+  `_core/` 与 `data/`；脚本改为**内嵌优先、仓库回退**。`read_venue_tool` 改走 `_cassie_bridge.venue_api()`。
+  验证：内嵌 core 与仓库 core 输出全精度相等（A 0.65414 / B 0.81644），系统 Python（无 backend）可独立跑通。
+- **本机 Skill 安装**：两个 Skill 拷入 `~/.jiuwenswarm/agent/workspace/skills/`。
+- **分发包**：`scripts/pack_assets.py` 输出 6 个 zip 到 `_dist_assets/`（每个含 INSTALL.md），解压冒烟全通过
+  （skill 0.65414 / toolkit 7 tools / expert manifest+persona / team 19 roles / app files）。未发布 Hub（按用户要求）。

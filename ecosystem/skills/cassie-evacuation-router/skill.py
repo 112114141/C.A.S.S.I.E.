@@ -25,17 +25,29 @@ from pathlib import Path
 
 # 本文件位于 <repo>/ecosystem/skills/cassie-evacuation-router/skill.py
 # parents[0]=技能目录, [1]=skills, [2]=ecosystem, [3]=仓库根
-_BACKEND = Path(__file__).resolve().parents[3] / "backend"
-if str(_BACKEND) not in sys.path:
-    sys.path.insert(0, str(_BACKEND))
-
-from app.core.pipeline import DecisionRun  # noqa: E402
-from app.core.venue import load_venue  # noqa: E402
+_HERE = Path(__file__).resolve().parent
+_BUNDLED_CORE = _HERE / "_core"
+_BUNDLED_VENUE = _HERE / "data" / "venue_school.json"
+if (_BUNDLED_CORE / "pipeline.py").is_file():
+    # 自包含模式（分发/独立部署）：算法内核随包内嵌
+    if str(_HERE) not in sys.path:
+        sys.path.insert(0, str(_HERE))
+    from _core.pipeline import DecisionRun  # noqa: E402
+    from _core.venue import load_venue  # noqa: E402
+    _DEFAULT_VENUE = str(_BUNDLED_VENUE)
+else:
+    # 仓库模式：复用 backend/app/core
+    _BACKEND = _HERE.parents[3] / "backend"
+    if str(_BACKEND) not in sys.path:
+        sys.path.insert(0, str(_BACKEND))
+    from app.core.pipeline import DecisionRun  # noqa: E402
+    from app.core.venue import load_venue  # noqa: E402
+    _DEFAULT_VENUE = str(_BACKEND / "app" / "data" / "venue_school.json")
 
 
 def run_evacuation(payload: dict, venue_path: str | None = None) -> dict:
     """纯函数入口：给定事件 payload，返回完整决策结果（可直接被其它代码 import 复用）。"""
-    venue = load_venue(venue_path) if venue_path else load_venue()
+    venue = load_venue(venue_path) if venue_path else load_venue(_DEFAULT_VENUE)
     run = DecisionRun(payload, venue)
     run.ensure_all()
     now = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")

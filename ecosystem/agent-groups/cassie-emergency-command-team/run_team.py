@@ -19,16 +19,28 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # 本文件在 <repo>/ecosystem/agent-groups/cassie-emergency-command-team/run_team.py
-_BACKEND = Path(__file__).resolve().parents[3] / "backend"
-if str(_BACKEND) not in sys.path:
-    sys.path.insert(0, str(_BACKEND))
-
-from app.core.pipeline import DecisionRun  # noqa: E402
-from app.core.venue import load_venue  # noqa: E402
+_HERE = Path(__file__).resolve().parent
+_BUNDLED_CORE = _HERE / "_core"
+_BUNDLED_VENUE = _HERE / "data" / "venue_school.json"
+if (_BUNDLED_CORE / "pipeline.py").is_file():
+    # 自包含模式（分发/独立部署）：算法内核随包内嵌
+    if str(_HERE) not in sys.path:
+        sys.path.insert(0, str(_HERE))
+    from _core.pipeline import DecisionRun  # noqa: E402
+    from _core.venue import load_venue  # noqa: E402
+    _DEFAULT_VENUE = str(_BUNDLED_VENUE)
+else:
+    # 仓库模式：复用 backend/app/core
+    _BACKEND = _HERE.parents[3] / "backend"
+    if str(_BACKEND) not in sys.path:
+        sys.path.insert(0, str(_BACKEND))
+    from app.core.pipeline import DecisionRun  # noqa: E402
+    from app.core.venue import load_venue  # noqa: E402
+    _DEFAULT_VENUE = str(_BACKEND / "app" / "data" / "venue_school.json")
 
 
 def run_team(payload: dict, venue_path: str | None = None) -> dict:
-    venue = load_venue(venue_path) if venue_path else load_venue()
+    venue = load_venue(venue_path) if venue_path else load_venue(_DEFAULT_VENUE)
     run = DecisionRun(payload, venue)
     run.ensure_all()
 

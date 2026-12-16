@@ -253,3 +253,12 @@ epm.import_agent_group({"path": r"<repo>\ecosystem\agent-groups\cassie-emergency
 ### 9.4 卸载
 
 删除上表对应目录（应用插件另删 `~/.jiuwenswarm/cassie-demo-panel.json` 配置），重启 WorkSwarm。
+
+### 9.5 自包含与分发包（可发给别人）
+
+- **自包含**：Skill / 插件 / 专家团内嵌 `_core/`（算法内核）与 `data/venue_school.json`，运行脚本优先用内嵌 core；
+  已用系统 Python（无本仓库 backend）独立验证，数值与 DEMO 全精度一致（A 0.65414 / B 0.81644）。
+- **本机 Skill**：`~/.jiuwenswarm/agent/workspace/skills/cassie-evacuation-router/` 与 `.../cassie-emergency-swarm/`（重启/新会话可调用）。
+- **分发包**：`python scripts/pack_assets.py` → `../_dist_assets/*.zip`（6 个，含 `INSTALL.md`；未发布 Hub）。
+  对方安装：Skill 解压到 `skills/`；插件/专家/专家团用宿主 `extension_package_manager.import_*`；应用插件解压到
+  `application_plugins/` 并先启动 CASSIE 后端；全部重启 WorkSwarm 生效。

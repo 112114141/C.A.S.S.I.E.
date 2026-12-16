@@ -42,3 +42,27 @@ cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_co
 | `cassie-emergency-toolkit` | `~/.jiuwenswarm/agent/workspace/plugins/plugin_packages/local/cassie-emergency-toolkit/` | 已装；marketplace `installed=true`；`load_plugin_package` 解析 tools=7 |
 | `cassie-evacuation-expert` | `~/.jiuwenswarm/agent/workspace/plugins/agent_templates/local/cassie-evacuation-expert/` | 已装（`import_agent_template` 成功） |
 | `cassie-emergency-command-team` | `~/.jiuwenswarm/.agent_teams/agent_groups/local/cassie-emergency-command-team/` | 已装（`import_agent_group` 成功，19 角色） |
+
+## 自包含化与分发（2026-12-16）
+
+**自包含化**：Skill `cassie-evacuation-router`、插件 `cassie-emergency-toolkit`、专家团 `cassie-emergency-command-team`
+内嵌 `_core/`（venue/graph/threat_model/split_flow/risk_rules/pipeline）与 `data/venue_school.json`；
+运行脚本优先用内嵌 core，找不到才回退仓库 `backend`。已用**系统 Python（无仓库 backend）**独立跑通，
+数值与 DEMO 全精度一致（A 0.65414 / B 0.81644）。重新生成：`python scripts/embed_core.py`。
+
+**本机 Skill 安装**（`~/.jiuwenswarm/agent/workspace/skills/`，重启 WorkSwarm 或新会话后可直接调用）：
+- `cassie-evacuation-router/`（SKILL.md + skill.py + `_core` + data + tests）
+- `cassie-emergency-swarm/`（SKILL.md + workflow.md + example_run.md）
+
+**分发包（本机打包，未发布 Hub）**：`python scripts/pack_assets.py` → `../_dist_assets/`：
+
+| zip | 文件数 | 大小 | 解压冒烟 |
+| --- | --- | --- | --- |
+| `cassie-evacuation-router.zip` | 12 | 33 KB | skill main=0.65414 risk=low |
+| `cassie-emergency-swarm.zip` | 3 | 7 KB | 文档型 |
+| `cassie-emergency-toolkit.zip` | 20 | 43 KB | `load_plugin_package` OK（7 tools） |
+| `cassie-evacuation-expert.zip` | 3 | 5 KB | manifest/persona ok |
+| `cassie-emergency-command-team.zip` | 51 | 56 KB | run_team 跑通，19 角色 |
+| `cassie-demo-panel.zip` | 4 | 7 KB | extension.yaml/extension.py/frontend 齐备 |
+
+每个 zip 内含 `INSTALL.md`；汇总见 `_dist_assets/MANIFEST.md`。
