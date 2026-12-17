@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["id", "size_m", "floors"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "size_m": {"type": "object", "required": ["w", "h"], "properties": {"w": {"type": "number"}, "h": {"type": "number"}}},
+    "floors": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["level", "nodes", "edges", "areas"],
+        "properties": {
+          "level": {"type": "integer"},
+          "name": {"type": "string"},
+          "height_m": {"type": "number"},
+          "detail_level": {"enum": ["detailed", "same_as_4f", "simplified"]},
+          "nodes": {"type": "array", "items": {"type": "object", "required": ["id", "type", "x", "y"], "properties": {"id": {"type": "string"}, "type": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}, "capacity_per_min": {"type": "number"}}}},
+          "edges": {"type": "array", "items": {"type": "object", "required": ["a", "b"], "properties": {"a": {"type": "string"}, "b": {"type": "string"}, "length_m": {"type": "number"}}}},
+          "areas": {"type": "array", "items": {"type": "object", "required": ["id", "name", "type", "box"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "type": {"type": "string"}, "people": {"type": "number"}, "box": {"type": "object", "required": ["x0", "y0", "x1", "y1"]}, "anchor": {"type": "object"}}}},
+          "hazards": {"type": "array"}
+        }
+      }
+    }
+  }
+}

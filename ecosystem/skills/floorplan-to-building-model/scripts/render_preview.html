@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>楼体模型预览</title>
+<style>body{margin:0;background:#e9eff6;font:13px system-ui,"Microsoft YaHei";overflow:hidden}
+#bar{position:absolute;z-index:2;top:8px;left:8px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px}
+select{margin-left:6px}</style></head><body>
+<div id="bar">楼层：<select id="fl"></select> <span id="info"></span></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const scene=new THREE.Scene(); scene.background=new THREE.Color('#e9eff6');
+const W=window.innerWidth,H=window.innerHeight;
+const camera=new THREE.OrthographicCamera(-W/2,W/2,H/2,-H/2,-1000,2000);
+camera.position.set(0,150,12); camera.lookAt(0,0,0);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(W,H);document.body.appendChild(renderer.domElement);
+new OrbitControls(camera,renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,0.9));const d=new THREE.DirectionalLight(0xffffff,1.1);d.position.set(60,120,80);scene.add(d);
+const COLORS={classroom:'#93c5fd',lecture:'#60a5fa',hall:'#c4b5fd',lobby:'#ddd6fe',meeting:'#f0abfc',lab:'#fdba74',office:'#6ee7b7',restroom:'#e2e8f0',elevator:'#cbd5e1',corridor:'#f1f5f9',door_area:'#f9a8d4'};
+let group=new THREE.Group(); scene.add(group);
+function clear(){group.clear();}
+function draw(f,v){clear();const cx=v.size_m.w/2, cz=v.size_m.h/2;
+  (f.areas||[]).forEach(a=>{const b=a.box;const bw=b.x1-b.x0, bd=b.y1-b.y0;
+    const m=new THREE.Mesh(new THREE.BoxGeometry(bw,0.12,bd),new THREE.MeshStandardMaterial({color:COLORS[a.type]||'#a7f3d0',roughness:.7}));
+    m.position.set((b.x0+b.x1)/2-cx,0.06,-((b.y0+b.y1)/2-cz));group.add(m);});
+  (f.nodes||[]).filter(n=>n.type==='exit').forEach(n=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,1.2,16),new THREE.MeshStandardMaterial({color:'#16a34a'}));m.position.set(n.x-cx,0.6,-(n.y-cz));group.add(m);});
+  document.getElementById('info').textContent=`房间 ${(f.areas||[]).length} · 出口 ${(f.nodes||[]).filter(n=>n.type==='exit').length} · 人数 ${(f.areas||[]).reduce((s,a)=>s+(a.people||0),0)}`;}
+fetch('venue.json').then(r=>r.json()).then(v=>{const sel=document.getElementById('fl');
+  v.floors.forEach(f=>{const o=document.createElement('option');o.value=f.level;o.textContent=(f.name||f.level+'F')+(f.detail_level!=='detailed'?' *':'');sel.appendChild(o);});
+  const show=()=>{const f=v.floors.find(x=>String(x.level)===sel.value)||v.floors[0];draw(f,v);};sel.onchange=show;show();});
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);});
+(function loop(){requestAnimationFrame(loop);renderer.render(scene,camera);})();
+</script></body></html>

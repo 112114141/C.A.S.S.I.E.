@@ -137,6 +137,10 @@ def main() -> None:
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
             files = add_tree(zf, src, name)
             zf.writestr(f"{name}/INSTALL.md", INSTALL[kind])
+            for legal in ("LICENSE", "NOTICE", "THIRD_PARTY.md"):
+                lp = REPO / legal
+                if lp.is_file():
+                    zf.writestr(f"{name}/{legal}", lp.read_bytes())
         with tempfile.TemporaryDirectory() as td:
             with zipfile.ZipFile(zip_path) as zf:
                 zf.extractall(td)
