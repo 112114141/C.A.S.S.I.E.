@@ -7,6 +7,9 @@ import AgentTrace from './AgentTrace'
 import ConfirmDialog from './ConfirmDialog'
 import DrillPanel from './DrillPanel'
 import RealtimeCard from './RealtimeCard'
+import EventEditor from './EventEditor'
+import SettingsModal from './SettingsModal'
+import AgentChat from './AgentChat'
 
 const HAZARD_CN: Record<string, string> = {
   fire: '火灾', panic: '拥挤踩踏', gas: '有毒气体泄漏', explosion: '爆炸', chemical: '化学品泄漏',
@@ -56,6 +59,7 @@ export default function App() {
   const [confirmBusy, setConfirmBusy] = useState(false)
   const [history, setHistory] = useState<any[]>([])
   const [voiceOn, setVoiceOn] = useState(true)
+  const [cfgOpen, setCfgOpen] = useState(false)
   const [hazardType, setHazardType] = useState<'fire' | 'panic' | 'gas' | 'explosion' | 'chemical'>('fire')
   const [viewMode, setViewMode] = useState<'focus' | 'stack' | '2d'>('focus')
   const [resetToken, setResetToken] = useState(0)
@@ -137,6 +141,29 @@ export default function App() {
       setError(String(e))
     }
   }, [examples, voiceOn, hazardType])
+
+  const runCustomEvent = useCallback(async (payload: any) => {
+    setError(''); setSteps([]); setDetail(null); setRunning(true)
+    if (payload.floor) setSelectedLevel(payload.floor)
+    try {
+      const created = await createEvent(payload as any)
+      closeStream.current?.()
+      closeStream.current = openEventStream(
+        created.event_id,
+        (s) => setSteps((prev) => [...prev, s]),
+        async (finalState) => {
+          setRunning(false)
+          const d = await getEvent(created.event_id)
+          setDetail(d)
+          if (d.input?.floor) setSelectedLevel(d.input.floor)
+          if (finalState === 'dispatched' && d.broadcast?.text) speak(d.broadcast.text)
+        },
+        (e) => setError('SSE 连接异常：' + String(e)),
+      )
+      const d = await getEvent(created.event_id)
+      setDetail(d)
+    } catch (e) { setRunning(false); setError(String(e)) }
+  }, [voiceOn])
 
   const onConfirm = async (
     action: 'approve' | 'choose_alt' | 'reject',
@@ -229,6 +256,7 @@ export default function App() {
           ))}
         </div>
         <div className="status">
+          <button className="link" onClick={() => setCfgOpen(true)}>⚙ 模型</button>
           <span className={'badge ' + state}>{STATUS_CN[state] || state}</span>
         </div>
       </header>
@@ -319,6 +347,8 @@ export default function App() {
               本层可燃物 {curFloor?.fire_load_kg ?? '—'} kg
             </div>
           </div>
+
+          <EventEditor onRun={runCustomEvent} busy={running} />
 
           <div className="scenes">
             <label className="muted small" style={{ alignSelf: 'center', marginRight: 6 }}>
@@ -414,6 +444,8 @@ export default function App() {
             floors={detail?.input?.floors ?? [1, 2]}
           />
 
+          <AgentChat messages={detail?.agent_messages} />
+
           {detail?.broadcast?.text && (
             <div className="card broadcast">
               <div className="row-between">
@@ -455,6 +487,8 @@ export default function App() {
           {error && <div className="card err">后端未连接：{error}</div>}
         </aside>
       </main>
+
+      <SettingsModal open={cfgOpen} onClose={() => setCfgOpen(false)} />
 
       <footer className="bottombar">
         <span>openjiuwen 生态：ReActAgent · WorkflowAgent · ToolCard ×9 ｜ 记忆 L0–L3（本地 SQLite）</span>

@@ -239,3 +239,26 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; ba
 .rt-t { font-size: 9px; opacity: .65; }
 .rt-list { margin: 6px 0 0; padding-left: 16px; font-size: 11px; }
 .rt-note { margin-top: 4px; }
+
+
+/* 自定义事件表单 */
+.ev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 6px; }
+.ev-grid label { display: flex; flex-direction: column; font-size: 11px; gap: 2px; opacity: .9; }
+.ev-grid input[type=number], .ev-grid input[type=text], .ev-grid select { padding: 3px 6px; border-radius: 6px; border: 1px solid #334155; background: #0b1220; color: inherit; font-size: 12px; }
+
+/* 模型配置弹窗 */
+.modal-mask { position: fixed; inset: 0; background: rgba(2, 6, 23, .55); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.modal { width: min(520px, 92vw); background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; color: #e5e7eb; }
+.cfg-grid { display: grid; gap: 6px; margin-top: 8px; }
+.cfg-grid label { display: flex; flex-direction: column; font-size: 11px; gap: 3px; }
+.cfg-grid input, .cfg-grid select { padding: 4px 8px; border-radius: 6px; border: 1px solid #334155; background: #0b1220; color: inherit; font-size: 12px; }
+.cfg-check { flex-direction: row !important; align-items: center; gap: 6px !important; }
+
+/* Agent 对话 */
+.chat-list { max-height: 260px; overflow: auto; margin-top: 6px; }
+.chat-line { padding: 5px 0; border-bottom: 1px dashed rgba(148, 163, 184, .22); font-size: 12px; }
+.chat-from { color: #60a5fa; font-weight: 600; }
+.chat-arrow { margin: 0 4px; opacity: .6; }
+.chat-to { color: #34d399; font-weight: 600; }
+.chat-topic { margin-left: 6px; }
+.chat-content { margin-top: 2px; opacity: .9; }

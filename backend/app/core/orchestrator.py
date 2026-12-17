@@ -49,6 +49,7 @@ class Event:
         self.steps: List[dict] = []
         self.result: Dict[str, Any] = {}
         self.lock = threading.Lock()
+        self.agent_messages: List[dict] = []
         self.confirm = threading.Event()
         self.confirm_action: Optional[str] = None
         self.confirm_payload: Dict[str, Any] = {}
@@ -61,7 +62,8 @@ class Event:
     def snapshot(self) -> dict:
         with self.lock:
             return {"id": self.id, "state": self.state, "created_at": self.created_at,
-                    "input": self.payload, "steps": list(self.steps)}
+                    "input": self.payload, "steps": list(self.steps),
+                    "agent_messages": list(self.agent_messages)}
 
 
 EVENTS: Dict[str, Event] = {}
@@ -105,6 +107,19 @@ def get_event(event_id: str) -> Optional[Event]:
 
 # ---------------- 编排主体 ----------------
 
+_AGENT_TALK = {
+    "感知": ("CDM·感知", "DSM·日志", "感知完成：请记录 L0 原始日志并生成 L1 摘要"),
+    "评估": ("CDM·评估", "DSM·日志", "威胁评估完成：请写入 L1 并更新 L2"),
+    "规划": ("CDM·规划", "DSM·日志", "路线规划完成：请记录可行路径与出口可达性"),
+    "分流": ("CDM·分流", "PAS·文案", "分流方案已生成：请准备广播口径与分流说明"),
+    "分级": ("CDM·分级", "SMH·状态", "风险评估完成：请按等级切换运行状态"),
+    "编排": ("CDM·编排", "SMH·状态", "执行分支已确定：请记录状态迁移与审计"),
+    "广播": ("CDM·广播", "PAS·播报", "三通道下发：广播 / 短信 / App 推送"),
+    "CDM": ("CDM", "DSM·日志", "写入 L0–L3 并结束本次事件"),
+}
+_TALK_SEEN: dict = {}
+
+
 def _emit(ev: Event, step: int, agent: str, action: str, tool: Optional[str],
           thought: str, observation: Any, component: str = "openjiuwen WorkflowAgent") -> None:
     # 步骤号按实际产出顺序自增，避免分支（低风险跳过确认）导致跳号 #7 缺失
@@ -113,6 +128,14 @@ def _emit(ev: Event, step: int, agent: str, action: str, tool: Optional[str],
     ev.add_step({"step": n, "agent": agent, "action": action, "tool": tool,
                  "thought": thought, "observation": observation, "ts": now_iso(),
                  "component": component})
+    role = agent.split("·")[-1] if "·" in agent else agent
+    talk = _AGENT_TALK.get(role)
+    if talk:
+        with ev.lock:
+            ev.agent_messages.append({
+                "ts": now_iso(), "from": talk[0], "to": talk[1],
+                "topic": f"step#{n} {action}", "content": talk[2],
+            })
     time.sleep(STEP_DELAY)
 
 

@@ -81,6 +81,22 @@ export interface ThreatRes {
   severity_level: string
 }
 
+export async function getConfig() {
+  const r = await fetch(`${BASE}/api/config`)
+  if (!r.ok) throw new Error(`config ${r.status}`)
+  return r.json()
+}
+
+export async function saveConfig(req: {
+  api_base?: string; api_key?: string; model_name?: string; no_llm?: boolean; engine?: string
+}) {
+  const r = await fetch(`${BASE}/api/config`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req),
+  })
+  if (!r.ok) throw new Error(`config save ${r.status}`)
+  return r.json()
+}
+
 export async function runRealtime(req: {
   hazard?: { floor: number; x: number; y: number; type?: string; severity?: number; development_speed?: number } | null
   crowd_scale?: number
@@ -190,6 +206,8 @@ export interface EventDetail {
   risk?: EventRisk
   broadcast?: { text: string; channels: string[]; ts: string }
   decision?: { explain: string; plan_id: string }
+  agent_messages?: { ts?: string; from: string; to: string; topic?: string; content: string }[]
+  realtime?: { summary?: any; frames?: any[]; reassignments?: any[] }
   engine?: {
     engine?: string
     mode?: string

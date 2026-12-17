@@ -29,6 +29,7 @@ from app.config import settings
 from app.api.routes import router
 from app.api.events import router as events_router
 from app.api.drills import router as drills_router
+from app.api.config import router as config_router
 from app.agents import engine as decision_engine
 from app.core import memory
 from app.core.venue import load_venue
@@ -129,6 +130,7 @@ async def ops_middleware(request: Request, call_next):
 app.include_router(router)
 app.include_router(events_router)
 app.include_router(drills_router)
+app.include_router(config_router)
 
 # 前端构建产物（frontend/dist）存在时单端口托管；不存在时 / 回落到接口文档
 _DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"

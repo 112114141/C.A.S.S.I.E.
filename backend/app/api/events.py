@@ -82,6 +82,7 @@ def event_detail(event_id: str):
         out.update({k: ev.result[k] for k in ("threat", "plans", "risk", "realtime", "broadcast",
                                               "decision", "engine")
                     if k in ev.result})
+    out["agent_messages"] = snap.get("agent_messages", [])
     out["audit"] = memory.list_audit(ev.id)
     return out
 
