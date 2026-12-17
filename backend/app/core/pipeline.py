@@ -106,6 +106,9 @@ class DecisionRun:
             "radius": round(th["radius"], 2),
             "affected_nodes": len(th["affected_nodes"]),
             "exposed_people": round(th["exposed_people"], 1),
+            "hazard_type": th.get("hazard_type"),
+            "profile": th.get("profile"),
+            "r0": th.get("r0"),
         }
         self._mark("threat")
         return self.threat_info

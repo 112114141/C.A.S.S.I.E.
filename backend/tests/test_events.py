@@ -50,6 +50,8 @@ def test_low_risk_auto_dispatch_full_result():
     assert _wait_state(eid, {"dispatched"}) == "dispatched"
     j = client.get(f"/api/events/{eid}").json()
     assert j["threat"]["radius"] > 0
+    assert j["threat"]["hazard_type"] == "fire"      # 回归：threat 必须透出灾种（曾为 null）
+    assert j["threat"].get("profile")
     assert j["plans"]["main"]["max_utilization"] > 0
     assert j["risk"]["level"] in {"low", "medium", "high"}
     assert "【CASSIE 应急广播】" in j["broadcast"]["text"]
