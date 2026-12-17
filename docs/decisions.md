@@ -254,3 +254,12 @@
 - **输入校验（规格 §13）**：`POST /api/events` 增加 severity∈[0,1]、crowd_scale∈[0,10]、development_speed∈[0,1] 的 400 校验（此前会接受负数/超大值）；新增 `tests/test_validation.py` 9 项（404/400/422）。
 - **测试**：`pytest` **52 passed, 1 skipped**（新增 test_ops 6 项 + test_validation 9 项）；压测冒烟 2/2 dispatched（2.2–3.1s，11 步，主方案 0.65414）；备份脚本实测 1892KB + 完整性 OK。
 - **运维手册**：`docs/operations.md`（部署拓扑/配置项表/升级回滚/监控告警(Prometheus 抓取+告警规则)/日志/备份恢复/安全/容量/多建筑接入/排障表）。
+
+### 16.1 2026-12-17 续：30 分钟压测 / 排障 Skill / 官方 issue-PR / drill 回填
+
+- **稳定性压测（P0 证据）**：`scripts/stress_test.py --count 20 --interval 90` 完整跑完，**20/20 dispatched，成功率 100%**，wall 1764.1s（≈29.4min），单事件耗时 min 2.18s / avg 2.7s / **P95 3.1s** / max 3.28s；日志 `stress_logs/stress_20261217_093014.json` 与 `.jsonl`。
+- **排障 Skill**：新建 `cassie-demo-playbook`（SKILL.md + 3 篇 references：r3f 白屏定位/回退、CDP 逐帧录屏+ffmpeg 烧字幕、FastAPI 企业运维骨架；scripts：record_frames.ps1 / make_video.py / backup_db.py），已装到 `~/.jiuwenswarm/agent/workspace/skills/` 可直接调用，同时随仓库 `ecosystem/skills/cassie-demo-playbook/` 分发。
+- **官方 issue/PR（真实链接）**：仓库 GitHub 官方组织为 `openJiuwen-ai/agent-core`（默认分支 develop）。
+  - Issue #4005：Runner 同名资源静默复用 + 非主线程 run_agent 报 no current event loop → https://github.com/openJiuwen-ai/agent-core/issues/4005
+  - PR #4006：ToolCard.name 必须 ASCII `[a-zA-Z0-9_-]` 文档补充（1 行）→ https://github.com/openJiuwen-ai/agent-core/pull/4006
+- **drill 回填**：视频扩为 **2:08**（新增演练自演进段：3 轮人流 + 演进前/后对比 + 无改善回滚）、新增截图 `07_drill_evolution.jpg`、PPT 第 10 页换为 drill 新图；提交包同步更新。

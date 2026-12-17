@@ -1,0 +1,21 @@
+{
+  "started_at": "2026-12-17T09:30:14",
+  "finished_at": "2026-12-17T09:59:39",
+  "wall_seconds": 1764.1,
+  "target": "http://127.0.0.1:8000",
+  "high_risk": false,
+  "total": 20,
+  "ok": 20,
+  "failed": 0,
+  "success_rate": 1.0,
+  "elapsed_s": {
+    "min": 2.18,
+    "avg": 2.7,
+    "p95": 3.1,
+    "max": 3.28
+  },
+  "states": {
+    "dispatched": 20
+  },
+  "log": "stress_logs\\stress_20261217_093014.jsonl"
+}

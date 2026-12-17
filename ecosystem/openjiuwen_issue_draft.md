@@ -1,6 +1,9 @@
 # openJiuwen 社区反馈草案（issue / PR）
 
-> 状态：**草案，待我方仓库公开、并签 CLA 后提交**（目标仓：AtomGit `openJiuwen/agent-core`，https://atomgit.com/openJiuwen/agent-core）。
+> 状态：**已提交（2026-12-17）**。GitHub 官方组织 `openJiuwen-ai/agent-core`（默认分支 develop）：
+> - Issue #4005 → https://github.com/openJiuwen-ai/agent-core/issues/4005
+> - PR #4006 → https://github.com/openJiuwen-ai/agent-core/pull/4006
+> （AtomGit 为镜像仓 https://atomgit.com/openJiuwen/agent-core；如需在 AtomGit 同步，可复用同一正文。）
 > 环境：openjiuwen **0.1.22**（已对照官方仓 HEAD `6b29a03` 核对）｜ Python 3.12.10 ｜ Windows 10 ｜ 模型走 OpenAI 兼容网关。
 
 ## 一、Issue 草案：两个会让 agent 串号/直接报错的行为
