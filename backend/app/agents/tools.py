@@ -20,6 +20,7 @@ TOOL_META: Dict[str, Dict[str, str]] = {
     "assess_threat": {"agent": "CDM·评估", "action": "计算威胁半径与暴露人群"},
     "plan_routes": {"agent": "CDM·规划", "action": "多源 Dijkstra 搜索可用路径"},
     "optimize_flow": {"agent": "CDM·规划", "action": "min-max 出口分流优化"},
+    "simulate_realtime": {"agent": "CDM·分流", "action": "实时人流仿真与拥堵反馈再分配"},
     "grade_risk": {"agent": "CDM·分级", "action": "规则分级与置信度"},
     "draft_broadcast": {"agent": "CDM·广播", "action": "生成广播与决策解释"},
     # 工作流分支骨架（不对模型暴露，仅供 WorkflowAgent 轨迹标注）
@@ -29,7 +30,7 @@ TOOL_META: Dict[str, Dict[str, str]] = {
 }
 
 _STEP_ORDER = ["read_venue", "assess_threat", "plan_routes", "optimize_flow",
-               "grade_risk", "draft_broadcast"]
+               "simulate_realtime", "grade_risk", "draft_broadcast"]
 
 
 def _obj(props: Dict[str, Any], required: Optional[List[str]] = None) -> dict:
@@ -53,6 +54,9 @@ def build_tools(run: DecisionRun) -> List[LocalFunction]:
     def optimize_flow() -> dict:
         return run.step_flow()
 
+    def simulate_realtime(step_s: Optional[int] = None) -> dict:
+        return run.step_realtime()
+
     def grade_risk() -> dict:
         return run.step_risk()
 
@@ -73,8 +77,11 @@ def build_tools(run: DecisionRun) -> List[LocalFunction]:
         ("optimize_flow", "优化出口分流方案",
          "以最小化最大出口利用率为目标迭代转移人群，产出主方案与两个备选。第四步调用。",
          _obj({}), optimize_flow),
+        ("simulate_realtime", "实时人流分流仿真",
+         "按 30s 推进人流：区域按剩余/ETA 释放（门限 40 人/分），出口容量限流排队，利用率>0.9 时动态再分配给最空出口；返回逐帧与再分配事件。第五步调用。",
+         _obj({"step_s": {"type": "integer", "description": "步长秒，可省略（默认30）"}}), simulate_realtime),
         ("grade_risk", "风险分级与置信度",
-         "按 score=0.4·severity+0.3·密度+0.2·暴露比+0.1·(1-距出口) 评分定级。第五步调用。",
+         "按灾种权重评分（fire 0.4/0.3；gas/chem/explosion 调整严重度与出口阈值；panic 密度权重更高）并给置信度。第六步调用。",
          _obj({}), grade_risk),
         ("draft_broadcast", "生成广播文案与决策解释",
          "依据主方案主出口与楼层生成中文广播文案和决策解释。最后一步调用。",

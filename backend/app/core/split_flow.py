@@ -147,6 +147,21 @@ def build_plans(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float 
         if not moved_any:
             break
 
+    # 保底：容量>0 的出口不能一个都不走人——从未分配出口里挑“同一区域可达该出口且人最少”的区域划过去
+    used: set = set()
+    for eid in exits:
+        if exits[eid] <= 0 or assigned.get(eid, 0.0) > 0:
+            continue
+        cands = [aid for aid, cur in assignment.items()
+                 if cur != eid and aid not in used and people.get(aid, 0) > 0
+                 and any(r["exit_id"] == eid for r in routes[aid]["routes"])]
+        if not cands:
+            continue
+        aid = min(cands, key=lambda a: people[a])
+        assignment[aid] = eid
+        used.add(aid)
+        print(f"[split_flow] 保底：{aid} -> {eid}（{people[aid]:.0f} 人）", flush=True)
+
     main = _metrics(venue, routes, assignment, people, exits)
 
     # 3) 备选1：每个区域强制用“第二近出口”

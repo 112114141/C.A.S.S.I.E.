@@ -63,6 +63,7 @@ def _call(run: DecisionRun, tool: str) -> Any:
         "assess_threat": run.step_threat,
         "plan_routes": run.step_routes,
         "optimize_flow": run.step_flow,
+        "simulate_realtime": run.step_realtime,
         "grade_risk": run.step_risk,
         "draft_broadcast": lambda: {"broadcast": run.broadcast_text(),
                                     "explain": run.explain_text()},

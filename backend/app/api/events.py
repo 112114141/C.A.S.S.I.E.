@@ -79,7 +79,7 @@ def event_detail(event_id: str):
     out = {"event_id": ev.id, "state": ev.state, "created_at": ev.created_at,
            "input": snap["input"], "steps": len(snap["steps"])}
     if ev.result:
-        out.update({k: ev.result[k] for k in ("threat", "plans", "risk", "broadcast",
+        out.update({k: ev.result[k] for k in ("threat", "plans", "risk", "realtime", "broadcast",
                                               "decision", "engine")
                     if k in ev.result})
     out["audit"] = memory.list_audit(ev.id)

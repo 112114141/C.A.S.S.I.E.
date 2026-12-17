@@ -74,6 +74,8 @@ def build_flow(run: DecisionRun, emit: Callable[..., None],
         "plan_routes", "规则编排节点：多源 Dijkstra 搜索可用路径", run.step_routes))
     flow.add_workflow_comp("flow", Stage(
         "optimize_flow", "规则编排节点：min-max 出口分流优化", run.step_flow))
+    flow.add_workflow_comp("realtime", Stage(
+        "simulate_realtime", "规则编排节点：实时人流仿真与拥堵反馈再分配", run.step_realtime))
     flow.add_workflow_comp("grading", Stage(
         "grade_risk", "规则编排节点：按加权规则分级并给出置信度", run.step_risk))
     flow.add_workflow_comp("branch", Stage(
@@ -100,7 +102,8 @@ def build_flow(run: DecisionRun, emit: Callable[..., None],
     flow.add_connection("perception", "threat")
     flow.add_connection("threat", "routing")
     flow.add_connection("routing", "flow")
-    flow.add_connection("flow", "grading")
+    flow.add_connection("flow", "realtime")
+    flow.add_connection("realtime", "grading")
     flow.add_connection("grading", "branch")
 
     def router() -> str:

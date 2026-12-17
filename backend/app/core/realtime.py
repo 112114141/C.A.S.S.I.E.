@@ -19,7 +19,7 @@ AREA_GATE_PER_MIN = 40.0
 
 def simulate(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float = 1.0,
              floors: Optional[Sequence[int]] = None, duration_min: Optional[float] = None,
-             step_s: int = 30) -> dict:
+             step_s: int = 30, reassign: bool = True) -> dict:
     plans = build_plans(venue, hazard, crowd_scale, floors)
     main = plans["main"]
     routes = [r for r in main["routes"] if float(r.get("people", 0)) > 0]
@@ -36,7 +36,7 @@ def simulate(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float = 1
     est_tail = float(main["est_total_time_min"]) * 1.5
 
     frames: list[dict] = []
-    reassign: list[dict] = []
+    reassignments: list[dict] = []
     t = 0.0
     while t < horizon and sum(remaining.values()) > 0.5:
         t += dt
@@ -63,7 +63,7 @@ def simulate(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float = 1
             evac[eid] += flow[eid]
         util = {eid: (flow[eid] / (caps[eid] * dt) if caps[eid] * dt > 0 else 0.0) for eid in caps}
         congested = [e for e, u in util.items() if u > 0.9]
-        for eid in congested:
+        for eid in (congested if reassign else []):
             cands = [a for a in remaining if assign[a] == eid and remaining[a] > 0.5]
             if not cands or len(caps) < 2:
                 continue
@@ -72,7 +72,7 @@ def simulate(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float = 1
             if assign[aid] == low:
                 continue
             assign[aid] = low
-            reassign.append({"t_min": round(t, 1), "area_id": aid, "from": eid,
+            reassignments.append({"t_min": round(t, 1), "area_id": aid, "from": eid,
                              "to": low, "from_util": round(util[eid], 3)})
         frames.append({
             "t_min": round(t, 1),
@@ -92,16 +92,17 @@ def simulate(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float = 1
     peak = max((f["exit_utilization"][e] for f in frames for e in f["exit_utilization"]), default=0.0)
     return {
         "frames": frames,
-        "reassignments": reassign,
+        "reassignments": reassignments,
         "summary": {
             "total_people": round(total),
             "evacuated": round(sum(evac.values())),
             "remaining": round(sum(remaining.values())),
             "peak_utilization": round(peak, 3),
-            "reassign_count": len(reassign),
+            "reassign_count": len(reassignments),
             "duration_min": round(t, 1),
             "step_s": step_s,
             "static_max_utilization": round(float(main["max_utilization"]), 3),
+            "reassign_enabled": reassign,
             "cleared": bool(sum(remaining.values()) <= 0.5),
             "est_total_time_min": round(float(main["est_total_time_min"]), 2),
         },

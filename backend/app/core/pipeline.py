@@ -60,6 +60,7 @@ class DecisionRun:
         self.routes_obs: Optional[dict] = None
         self.plans: Optional[dict] = None
         self.risk_info: Optional[dict] = None
+        self.realtime_info: Optional[dict] = None
         self.people = 0.0
         self.nearest_exit_m = 0.0
         self.done: List[str] = []
@@ -140,6 +141,22 @@ class DecisionRun:
                 "alt2": round(plans["alt2"]["max_utilization"], 3),
                 "est_total_time_min": round(main["est_total_time_min"], 2),
                 "exit_utilization": {k: round(v, 3) for k, v in main["exit_utilization"].items()}}
+
+    def step_realtime(self) -> dict:
+        """实时人流分流（Agent 的第 6 个工具）：时间推进 + 拥堵反馈再分配。"""
+        if self.realtime_info is not None:
+            return self.realtime_info
+        from .realtime import simulate
+
+        if not self.plans or self.plans.get("main") is None:
+            self.step_flow()
+        res = simulate(self.venue, self.hz, crowd_scale=self.crowd, floors=self.win, step_s=30)
+        self.realtime_info = {
+            "summary": res["summary"],
+            "frames": res["frames"],
+            "reassignments": res["reassignments"],
+        }
+        return self.realtime_info
 
     def step_risk(self) -> dict:
         if self.risk_info is not None:
@@ -253,4 +270,5 @@ class DecisionRun:
                       "alt2": self.plans["alt2"],
                       "initial_max_utilization": self.plans["initial_max_utilization"]},
             "risk": self.risk_info,
+            "realtime": self.realtime_info,
         }
