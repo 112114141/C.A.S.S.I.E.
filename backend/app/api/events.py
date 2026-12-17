@@ -52,6 +52,13 @@ def create_event(body: EventIn):
     if not (0.0 <= body.x <= w and 0.0 <= body.y <= h):
         raise HTTPException(status_code=400,
                             detail=f"location out of venue bounds 0..{w} x 0..{h}")
+    # 数值范围校验（规格 §13：负数人流 / 超大严重度必须 400，不进入编排）
+    if not (0.0 <= body.severity <= 1.0):
+        raise HTTPException(status_code=400, detail="severity must be within 0..1")
+    if not (0.0 <= body.crowd_scale <= 10.0):
+        raise HTTPException(status_code=400, detail="crowd_scale must be within 0..10")
+    if not (0.0 <= body.development_speed <= 1.0):
+        raise HTTPException(status_code=400, detail="development_speed must be within 0..1")
     payload = body.model_dump()
     payload["floors"] = body.floors or orchestrator._window(body.floor)
     ev = orchestrator.create_event(payload)

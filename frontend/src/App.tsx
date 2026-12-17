@@ -52,6 +52,7 @@ export default function App() {
   const [history, setHistory] = useState<any[]>([])
   const [voiceOn, setVoiceOn] = useState(true)
   const [viewMode, setViewMode] = useState<'focus' | 'stack' | '2d'>('focus')
+  const [resetToken, setResetToken] = useState(0)
   const [planKey, setPlanKey] = useState<'main' | 'alt1' | 'alt2'>('main')
   const [error, setError] = useState<string>('')
   const closeStream = useRef<null | (() => void)>(null)
@@ -217,6 +218,10 @@ export default function App() {
               <button className={'seg-btn' + (viewMode === '2d' ? ' on' : '')}
                       onClick={() => setViewMode('2d')}>2D 平面</button>
             </div>
+            {viewMode !== '2d' && (
+              <button className="seg-btn" onClick={() => setResetToken((n) => n + 1)}
+                      title="重置 3D 相机到俯视">俯视复位</button>
+            )}
             {plans && (
               <div className="seg">
                 {(['main', 'alt1', 'alt2'] as const).map((k) => (
@@ -237,7 +242,7 @@ export default function App() {
                 <Building3D venue={venue} selectedLevel={selectedLevel}
                             mode={viewMode === '2d' ? 'focus' : viewMode}
                             plan={activePlan} hazard={hazard}
-                            paused={viewMode === '2d'} />
+                            paused={viewMode === '2d'} resetToken={resetToken} />
               </div>
               <div className={'view-layer' + (viewMode === '2d' ? '' : ' off')}>
                 <FloorPlan2D floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard} />

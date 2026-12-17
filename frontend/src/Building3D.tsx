@@ -14,10 +14,15 @@ interface Props {
   plan?: PlanResult | null
   hazard?: { floor?: number; x: number; y: number } | null
   paused?: boolean
+  resetToken?: number
 }
 
 /** 浅色沙盘：不再是深色霓虹，默认像建筑模型一样可读 */
 const BG = '#e9eff6'
+const CAM = { position: [0, 150, 12] as [number, number, number], zoom: 6, near: -1000, far: 2000 }
+const CANVAS_STYLE = { width: '100%', height: '100%', display: 'block', background: BG }
+const GL_OPTS = { antialias: true }
+const DPR: [number, number] = [1, 1.8]
 
 const ROOM_FILL: Record<string, string> = {
   classroom: '#93c5fd', lecture: '#60a5fa', hall: '#c4b5fd', lobby: '#ddd6fe',
@@ -365,7 +370,7 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
 }
 
 /** 正交相机自动取景：楼体始终占满视口，不用手调 */
-function FitView({ mode, floors, w, h }: { mode: ViewMode; floors: number; w: number; h: number }) {
+function FitView({ mode, floors, w, h, resetToken }: { mode: ViewMode; floors: number; w: number; h: number; resetToken: number }) {
   const camera = useThree((s) => s.camera) as THREE.OrthographicCamera
   const size = useThree((s) => s.size)
   const controls = useThree((s) => s.controls) as any
@@ -390,12 +395,12 @@ function FitView({ mode, floors, w, h }: { mode: ViewMode; floors: number; w: nu
       controls.target.set(0, targetY, 0)
       controls.update()
     }
-  }, [camera, size.width, size.height, mode, floors, w, h, controls])
+  }, [camera, size.width, size.height, mode, floors, w, h, controls, resetToken])
 
   return null
 }
 
-export default function Building3D({ venue, selectedLevel, mode, plan, hazard, paused = false }: Props) {
+export default function Building3D({ venue, selectedLevel, mode, plan, hazard, paused = false, resetToken = 0 }: Props) {
   const index = useMemo(() => buildNodeIndex(venue), [venue])
   const lines = useMemo(() => planLines(plan, index), [plan, index])
   const exitUtil = plan?.exit_utilization ?? {}
@@ -429,10 +434,10 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard, p
     <div className="scene3d-host" ref={host}>
       <Canvas
         orthographic
-        camera={{ position: [0, 150, 12], zoom: 6, near: -1000, far: 2000 }}
-        style={{ width: '100%', height: '100%', display: 'block', background: BG }}
-        gl={{ antialias: true }}
-        dpr={[1, 1.8]}
+        camera={CAM}
+        style={CANVAS_STYLE}
+        gl={GL_OPTS}
+        dpr={DPR}
         frameloop={paused ? 'never' : 'always'}
         onCreated={() => window.setTimeout(() => window.dispatchEvent(new Event('resize')), 50)}
       >
@@ -456,7 +461,7 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard, p
           })
         )}
 
-        <FitView mode={mode} floors={floors.length} w={w} h={h} />
+        <FitView mode={mode} floors={floors.length} w={w} h={h} resetToken={resetToken} />
         <OrbitControls makeDefault enableDamping dampingFactor={0.1}
                        minZoom={2} maxZoom={40} minPolarAngle={0.08} maxPolarAngle={Math.PI * 0.30} />
       </Canvas>

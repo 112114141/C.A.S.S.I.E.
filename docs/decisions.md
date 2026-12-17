@@ -244,3 +244,13 @@
 - **本机 Skill 安装**：两个 Skill 拷入 `~/.jiuwenswarm/agent/workspace/skills/`。
 - **分发包**：`scripts/pack_assets.py` 输出 6 个 zip 到 `_dist_assets/`（每个含 INSTALL.md），解压冒烟全通过
   （skill 0.65414 / toolkit 7 tools / expert manifest+persona / team 19 roles / app files）。未发布 Hub（按用户要求）。
+
+## 16. 2026-12-17：企业级运维能力 + 稳定性压测 + 3D 交互 + 输入校验（用户要求"企业可用版本、不要遗漏"）
+
+- **运维能力（后端）**：新增 `/api/healthz`（存活）、`/api/readyz`（就绪：venue 可加载 + SQLite 可写）、`/metrics`（Prometheus 文本：请求量/延迟/引擎计数/降级/LLM 配置/uptime）；请求中间件加 `X-Request-ID`、访问日志（`CASSIE_LOG_JSON` 可选单行 JSON）、请求体上限 `CASSIE_MAX_BODY_BYTES`（超限 413）、可选 API Token 鉴权 `CASSIE_API_TOKEN`（`/api/*` 需 `X-API-Token`/Bearer，探针与指标豁免）。`/api/health` 增加 `ops` 字段暴露运维配置与 uptime。
+- **部署件（deploy/）**：`docker-compose.prod.yml`（非 root uid 10001、`no-new-privileges`、json-file 日志轮转 10m×3、CPU/内存限制、HEALTHCHECK 用 `/api/healthz`、仅绑 127.0.0.1）、`nginx/cassie.conf`（TLS1.2/1.3 + HSTS + 安全头 + gzip + **SSE location 关闭 proxy_buffering** + 探针免日志）、`systemd/cassie.service`（非容器部署，含 ProtectSystem/PrivateTmp）、`.env.production.example`。Dockerfile 改为**非 root 运行**（`cassie` uid 10001，`/repo` `/data` 属主）。
+- **备份/压测脚本**：`scripts/backup_db.py`（sqlite3 在线备份 + `PRAGMA integrity_check` + 保留 N 份；修复 Windows 下 tmp 文件句柄未关导致 replace 占用的问题——显式 close）；`scripts/stress_test.py`（≥20 次事件串行/窗口压测，统计成功率/P95/引擎/主方案利用率，输出 JSON+JSONL；兼容详情里 `steps` 为整数）。
+- **3D 交互**：新增"俯视复位"按钮（`resetToken` 触发 FitView 重设相机）；点击房间高亮（emissive）+ 右下角浮层显示房间名/类型/人数，点空白清除。
+- **输入校验（规格 §13）**：`POST /api/events` 增加 severity∈[0,1]、crowd_scale∈[0,10]、development_speed∈[0,1] 的 400 校验（此前会接受负数/超大值）；新增 `tests/test_validation.py` 9 项（404/400/422）。
+- **测试**：`pytest` **52 passed, 1 skipped**（新增 test_ops 6 项 + test_validation 9 项）；压测冒烟 2/2 dispatched（2.2–3.1s，11 步，主方案 0.65414）；备份脚本实测 1892KB + 完整性 OK。
+- **运维手册**：`docs/operations.md`（部署拓扑/配置项表/升级回滚/监控告警(Prometheus 抓取+告警规则)/日志/备份恢复/安全/容量/多建筑接入/排障表）。

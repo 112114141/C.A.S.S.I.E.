@@ -51,6 +51,15 @@ class Settings(BaseSettings):
     # 决策引擎：auto（ReAct 优先，失败降级 Workflow/规则）/ react / workflow / rule
     engine: str = "auto"
 
+    # ---- 运维（企业部署）----
+    # 非空时 /api/* 需要 X-API-Token 或 Authorization: Bearer <token>（探针/指标/健康检查免鉴权）
+    api_token: str = ""
+    log_level: str = "info"
+    # true 时访问日志输出单行 JSON（便于 ELK/Loki 采集）
+    log_json: bool = False
+    # 请求体大小上限（字节），超出返回 413
+    max_body_bytes: int = 2_000_000
+
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         file_values = _read_env_file(ENV_FILE)

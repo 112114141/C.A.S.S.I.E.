@@ -9,9 +9,11 @@ C.A.S.S.I.E. 是多 Agent 协同的应急疏散中央决策中枢：实时感知
 ## 目录结构
 - `backend/` FastAPI + openjiuwen（agent-core）+ SQLite
 - `frontend/` Vite + React + TypeScript + Three.js（@react-three/fiber / drei）
-- `docs/` 架构/技术方案/部署说明
-- `ecosystem/` 生态资产（Skill / SwarmSkill / 生态报告）
-- `demo/` 演示视频
+- `docs/` 架构/技术方案/部署说明/运维手册（`operations.md`）
+- `deploy/` 企业部署（compose.prod / nginx / systemd / env 模板）
+- `scripts/` 工具（压测 `stress_test.py`、备份 `backup_db.py`、打包）
+- `ecosystem/` 生态资产（Skill / SwarmSkill / 插件 / 专家 / 专家团 / 连接器 / 应用插件）
+- `demo/` 演示视频与截图
 - `presentation/` 答辩 PPT
 
 ## 运行（快速开始）
@@ -60,7 +62,18 @@ docker compose up -d --build        # 首次约 3–10 分钟（拉镜像 + 装�
 前端以同源相对路径请求 `/api`，容器映射到任意端口（`8000:8000` 或自定义）都能直接用，无需改 CORS。
 详见 `docs/deployment.md`。
 
+## 运维（企业部署）
+生产用 `deploy/docker-compose.prod.yml`（非 root、日志轮转、资源限制、健康检查）+ `deploy/nginx/cassie.conf`（TLS/HSTS/安全头，SSE 关闭缓冲）。
+- 健康探针：`/api/healthz`（存活）、`/api/readyz`（就绪：venue+DB）
+- 指标：`/metrics`（Prometheus 文本：请求量/延迟/引擎/降级/LLM）
+- 可选鉴权：`CASSIE_API_TOKEN`（`/api/*` 需 X-API-Token；探针/指标豁免）
+- 备份/恢复：`python scripts/backup_db.py --keep 14`（在线备份 + 完整性校验）
+- 稳定性压测：`python scripts/stress_test.py --count 20 --interval 90`（30 分钟 ≥20 事件，输出 JSON 日志）
+- 完整手册：`docs/operations.md`（配置项 / 升级回滚 / 监控告警 / 日志 / 安全 / 容量 / 排障 / 多建筑接入）
+
 ## 状态
+**Day10（2026-12-17）企业级运维**：健康探针 `/api/healthz` `/api/readyz` + Prometheus `/metrics` + 可选 Token 鉴权 + 结构化访问日志 + 请求体上限；`deploy/`（非 root prod compose / nginx TLS+SSE / systemd）、`scripts/backup_db.py`（在线备份+校验）、`scripts/stress_test.py`（≥20 事件压测）；3D 加俯视复位与点击房间详情；输入校验 400 加固。
+
 **Day6 完成（v0.6.0-day6）**：openjiuwen 0.1.22 真接入 —— `ReActAgent` 自主编排 6 个算法工具（回调采集思考与工具出入参）、
 `WorkflowAgent` 固定图 + 条件边、`ToolCard/LocalFunction` 9 张工具卡、`Runner` 资源管理；三级降级（ReAct → Workflow → 规则）
 失败不污染轨迹、缺步补算如实标注；`POST /api/drills` 演练自演进（3 轮人流 + 复跑校验 + 无改善回滚）；
@@ -69,6 +82,6 @@ docker compose up -d --build        # 首次约 3–10 分钟（拉镜像 + 装�
 Day5：前端事件链路 UI（场景 A/B、AgentTrace 实时轨迹、高风险确认弹窗三方案对比、广播+语音、决策解释、历史参照、状态灯）
 + 3D/2D 疏散可视化；Day1–4：算法库（危险半径/Dijkstra/min-max 分流/风险分级）、12 层场所数据、SQLite 四层记忆、事件状态机与 SSE。
 
-测试：`pytest` **34 passed, 1 skipped**（默认走确定性引擎，约 8s 可重复）；真机 LLM 链路
+测试：`pytest` **52 passed, 1 skipped**（默认走确定性引擎，约 11s 可重复）；真机 LLM 链路
 `CASSIE_LIVE_LLM=1 pytest tests/test_react_live.py`（约 78s）。
 已知限制与后续规划见 `docs/technical_solution.md §9`；可视化观感仍在打磨（已列入 backlog）。

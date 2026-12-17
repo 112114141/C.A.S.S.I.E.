@@ -1,0 +1,38 @@
+# CASSIE 后端 systemd 单元（非容器部署示例）
+#
+# 安装：
+#   sudo useradd --system --home /opt/cassie cassie
+#   sudo mkdir -p /opt/cassie /var/lib/cassie /etc/cassie
+#   # 把仓库放到 /opt/cassie（backend/ frontend/dist 都要在）
+#   sudo chown -R cassie:cassie /opt/cassie /var/lib/cassie
+#   sudo cp deploy/systemd/cassie.service /etc/systemd/system/
+#   sudo cp deploy/.env.production.example /etc/cassie/cassie.env  # 按需修改
+#   sudo systemctl daemon-reload && sudo systemctl enable --now cassie
+#
+# 注意：EnvironmentFile 里的变量必须带 CASSIE_ 前缀（见 app/config.py）。
+
+[Unit]
+Description=CASSIE emergency evacuation decision backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cassie
+Group=cassie
+WorkingDirectory=/opt/cassie/backend
+EnvironmentFile=/etc/cassie/cassie.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/opt/cassie/backend
+Environment=CASSIE_DB_PATH=/var/lib/cassie/cassie_memory.db
+ExecStart=/opt/cassie/backend/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/cassie
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,55 @@
+# CASSIE 企业生产部署（单机 + Nginx 反代/TLS + 日志轮转 + 资源限制 + 健康检查 + 非 root）
+#
+# 用法（在本文件所在目录）：
+#   cp .env.production.example .env.production
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# 仅监听 127.0.0.1:8000，由 Nginx（deploy/nginx/cassie.conf）对外提供 HTTPS。
+services:
+  cassie:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    image: cassie-demo:0.7.0-prod
+    container_name: cassie
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      CASSIE_NO_LLM: ${CASSIE_NO_LLM:-true}
+      CASSIE_ENGINE: ${CASSIE_ENGINE:-auto}
+      CASSIE_MODEL_PROVIDER: ${CASSIE_MODEL_PROVIDER:-openai}
+      CASSIE_API_BASE: ${CASSIE_API_BASE:-}
+      CASSIE_API_KEY: ${CASSIE_API_KEY:-}
+      CASSIE_MODEL_NAME: ${CASSIE_MODEL_NAME:-}
+      CASSIE_LLM_SSL_VERIFY: ${CASSIE_LLM_SSL_VERIFY:-true}
+      CASSIE_DB_PATH: /data/cassie_memory.db
+      # 运维开关（详见 docs/operations.md）
+      CASSIE_API_TOKEN: ${CASSIE_API_TOKEN:-}
+      CASSIE_LOG_LEVEL: ${CASSIE_LOG_LEVEL:-info}
+      CASSIE_LOG_JSON: ${CASSIE_LOG_JSON:-true}
+      CASSIE_MAX_BODY_BYTES: ${CASSIE_MAX_BODY_BYTES:-2000000}
+      CASSIE_CORS_ORIGINS: ${CASSIE_CORS_ORIGINS:-https://cassie.example.com}
+    volumes:
+      - cassie_data:/data
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/healthz', timeout=4).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1g
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  cassie_data:

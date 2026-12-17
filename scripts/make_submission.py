@@ -18,7 +18,7 @@ TEAM = "四校联盟CASSIE"
 WORK = "C.A.S.S.I.E."
 PKG_NAME = f"DEMO-{TEAM}-{WORK}"
 
-DOCS = ["architecture.md", "deployment.md", "technical_solution.md"]
+DOCS = ["architecture.md", "deployment.md", "technical_solution.md", "operations.md"]
 MIN_DOC_BYTES = 2000
 MAX_VIDEO_BYTES = 500 * 1024 * 1024
 PPT_MIN_SLIDES, PPT_MAX_SLIDES = 10, 25
@@ -69,6 +69,16 @@ def collect_files() -> list[tuple[str, Path]]:
             if rel == "ecosystem/ecosystem_report.md":
                 continue  # 已单独登记
             items.append((rel, f))
+
+    # 企业部署模板（部署方案可复现，评委会看）
+    deploy = REPO / "deploy"
+    if deploy.is_dir():
+        for f in sorted(deploy.rglob("*")):
+            if not f.is_file() or f.name == ".gitignore":
+                continue
+            if any(part in skip_parts for part in f.parts):
+                continue
+            items.append((str(f.relative_to(REPO)).replace("\\", "/"), f))
     return items
 
 
