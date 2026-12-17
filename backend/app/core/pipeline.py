@@ -164,6 +164,7 @@ class DecisionRun:
                              hazard_type=self.hz.get("type"))
         self.nearest_exit_m = nearest_exit
         self.risk_info = {"level": risk["level"], "score": round(risk["score"], 3),
+                          "hazard_type": self.hz.get("type"),
                           "confidence": risk["confidence"],
                           "confidence_pct": risk["confidence_pct"],
                           "nearest_exit_m": round(nearest_exit, 1),
@@ -244,7 +245,10 @@ class DecisionRun:
                       "hazard_room": self.room},
             "threat": {"radius": self.threat_info["radius"],
                        "affected": self.threat_info["affected_nodes"],
-                       "exposed": self.threat_info["exposed_people"]},
+                       "exposed": self.threat_info["exposed_people"],
+                       "hazard_type": self.threat_info.get("hazard_type"),
+                       "profile": self.threat_info.get("profile"),
+                       "r0": self.threat_info.get("r0")},
             "plans": {"main": self.plans["main"], "alt1": self.plans["alt1"],
                       "alt2": self.plans["alt2"],
                       "initial_max_utilization": self.plans["initial_max_utilization"]},

@@ -100,6 +100,24 @@ SQLite（WAL）：`raw_logs`（L0）、`event_summaries`（L1）、`structured_d
 容器部署时用 `CASSIE_DB_PATH` 把库指到挂载卷（避免 volume 遮蔽镜像内的 `venue_school.json`）。
 - **官方对应**：`JiuwenMemory`（L0–L3 记忆）+ `Checkpointer`（Session 断点持久化）。本 DEMO 用 SQLite 等价实现，`memory.py` 预留替换点；未接官方记忆服务（理由见 §6 与 `ecosystem/ecosystem_report.md` §1.3）。
 
+## 2.9 灾种参数化与实时人流分流（Day11）
+
+**灾种参数化**（`core/threat_model.py`、`core/risk_rules.py`）：
+| 灾种 | 模型 | R0 / 时间 | 风险规则 |
+| --- | --- | --- | --- |
+| 火灾 fire | 随时间增长 | 8m / 5min | 基准权重 |
+| 拥挤踩踏 panic | 无空间半径，密度驱动 | 0 / — | 密度≥5 触发 high |
+| 有毒气体 gas | 扩散更快更远 | 12m / 10min | 距出口<20m 判 high |
+| 爆炸 explosion | 瞬时冲击不累积 | 14m / 瞬时 | 距出口<25m 判 high |
+| 化学品 chemical | 持续泄漏 | 16m / 15min | 距出口<20m 判 high |
+
+广播文案按灾种给不同行动指引（毒气上风向/防毒面具、化学品脱污/封控下风、爆炸防二次爆炸、踩踏停止拥挤）。
+
+**实时人流分流**（`core/realtime.py`，`POST /api/algo/realtime`）：30s 步进；区域释放速率 = 剩余/ETA（前 1 分钟渐入、
+单区域门限 40 人/分）；出口按 `capacity/min × Δt` 限流并排队；利用率 > 0.9 时把“最慢且人最多”的区域动态改分配给最空出口；
+尾部清算保证 `疏散+剩余=总人数`。输出逐帧 + 再分配事件。实测：A 1425 人 100% 疏散、再分配 4 次（静态 0.654）；
+B 2194 人 100%、再分配 7 次（静态 0.816）。峰值利用率 1.0 表示出口饱和（瓶颈在出口，正是防踩踏要解决的问题）。
+
 ## 3. Agent 任务执行及协作机制
 
 ### 3.1 执行流程

@@ -7,6 +7,10 @@ import AgentTrace from './AgentTrace'
 import ConfirmDialog from './ConfirmDialog'
 import DrillPanel from './DrillPanel'
 import RealtimeCard from './RealtimeCard'
+
+const HAZARD_CN: Record<string, string> = {
+  fire: '火灾', panic: '拥挤踩踏', gas: '有毒气体泄漏', explosion: '爆炸', chemical: '化学品泄漏',
+}
 import { buildNodeIndex, exitColorMap, planLines } from './geometry'
 import {
   confirmEvent,
@@ -330,11 +334,11 @@ export default function App() {
             </label>
             <button className="btn btn-a" disabled={!examples || running}
                     onClick={() => runScenario('low_risk')}>
-              场景 A · 1F 合教二火灾（低风险 → 自动下发）
+              场景 A · 1F 合教二{HAZARD_CN[hazardType] ?? '火灾'}（低风险 → 自动下发）
             </button>
             <button className="btn btn-b" disabled={!examples || running}
                     onClick={() => runScenario('high_risk')}>
-              场景 B · 2F 机房火灾（高风险 → 人工确认）
+              场景 B · 2F 机房{HAZARD_CN[hazardType] ?? '火灾'}（高风险 → 人工确认）
             </button>
           </div>
 
@@ -433,7 +437,7 @@ export default function App() {
               <div className="row-between"><b>历史参照</b><span className="muted small">/api/history</span></div>
               {history.slice(0, 3).map((h) => (
                 <div className="hist-line" key={h.event_id}>
-                  {h.floor}F · {h.type} · 最大利用率 {Number(h.max_util).toFixed(2)} · {Number(h.est_time).toFixed(1)}min
+                  {h.floor}F · {HAZARD_CN[h.type] ?? h.type} · 最大利用率 {Number(h.max_util).toFixed(2)} · {Number(h.est_time).toFixed(1)}min
                 </div>
               ))}
             </div>

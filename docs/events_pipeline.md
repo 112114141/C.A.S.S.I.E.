@@ -103,3 +103,10 @@ Day3 几何按图重构后坐标改为 (8.75, 9.5)（距最近出口 19.7m，仍
 - 前端默认以**同源相对路径**请求 `/api`（`frontend/src/api.ts` 的 `BASE = ''`），因此页面在 `127.0.0.1:8000` 或容器映射的任意端口都能直连，不再依赖 CORS 白名单或硬编码 host。
 - 开发模式（5173）由 `vite.config.ts` 的 `proxy` 把 `/api` 转发到 `127.0.0.1:8000`。
 - 容器内默认 `CASSIE_NO_LLM=true` → 引擎 `workflow`，链路完整但无模型调用；如需真机 ReAct 演示，用本机 uvicorn 跑（本机 LLM 网关 `127.0.0.1:8330` 在容器内不可达）。
+
+## 实时分流接口（Day11）
+
+`POST /api/algo/realtime`（body 同 `/api/algo/plans`，加 `step_s`/`duration_min`）返回：
+`frames[]`（t_min、各出口 utilization、remaining、evacuated、congested）、`reassignments[]`（t_min、area_id、from、to、from_util）、
+`summary`（total/evacuated/remaining/peak_utilization/reassign_count/duration_min/cleared/static_max_utilization）。
+人数守恒：每帧 `evacuated+remaining = total`。
