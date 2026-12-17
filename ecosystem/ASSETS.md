@@ -74,3 +74,6 @@ cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_co
 - 新增 Skill **`floorplan-to-building-model`**：平面图 → 结构化 `venue.json` + 3D 楼体预览
   （`gen_venue_template.py` / `validate_venue.py` / `render_preview.html`）；可装本机 skills/ 直接调用，
   源码见 `ecosystem/skills/floorplan-to-building-model/`。
+- **应用形态改为 WorkSwarm 标准应用 `cassie-app`**（`index.html` + `app_server.py` 同源代理 + `/_workswarm/status|shutdown`
+  + 256×256 PNG 图标）；已在本机应用市场登记：`app_id=local-5249ea7557920c1566db1d7c`（v1.0.0）。
+  旧的 application plugin（`cassie-demo-panel`，iframe 面板）已停用并移除。

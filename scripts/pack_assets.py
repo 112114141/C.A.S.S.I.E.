@@ -25,7 +25,7 @@ ASSETS = [
     ("cassie-emergency-toolkit", "ecosystem/plugins/cassie-emergency-toolkit", "plugin"),
     ("cassie-evacuation-expert", "ecosystem/experts/cassie-evacuation-expert", "expert"),
     ("cassie-emergency-command-team", "ecosystem/agent-groups/cassie-emergency-command-team", "group"),
-    ("cassie-demo-panel", "ecosystem/workswarm-app/cassie-demo-panel", "app"),
+    ("cassie-app", "ecosystem/workswarm-app/cassie-app", "app"),
 ]
 
 INSTALL = {
@@ -64,13 +64,12 @@ epm.import_agent_group({"path": r"<解压目录>/cassie-emergency-command-team"}
 命令行自测：`python run_team.py --floor 2 --x 23.7 --y 19 --severity 0.85 --crowd 1.4`
 自包含：`_core/` + `data/venue_school.json` 随包。
 """,
-    "app": """# 安装（WorkSwarm 应用插件 / 侧栏面板）
-1. 先启动 CASSIE 后端（任选其一）：
-   - `cd cassie-demo && docker compose up -d --build`
-   - `cd cassie-demo/backend && .venv\\Scripts\\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000`
-2. 把整个 `cassie-demo-panel/` 解压/复制到 `~/.jiuwenswarm/application_plugins/`
-3. 重启 WorkSwarm → 侧栏「CASSIE 应急疏散决策台」
-顶栏可改后端地址并探测健康；后端未启动时面板内给启动指引。
+    "app": """# 安装（WorkSwarm 应用：CASSIE 决策台）
+
+1. 解压到任意目录；先启动 CASSIE 后端（`docker compose up -d` 或 `uvicorn app.main:app`，默认 127.0.0.1:8000）。
+2. 在 WorkSwarm 应用市场登记该应用（入口 `index.html`；或用 app-builder 的 publish 脚本登记）。
+3. 从市场启动：`app_server.py` 读取 `WORKSWARM_APP_HOST/PORT`，把 `/api/*`、`/cassie/*`、`/assets/*` 同源代理到后端；
+   停止时走 `POST /_workswarm/shutdown`。仅依赖 Python 标准库，无需 npm。
 """,
 }
 
@@ -120,9 +119,9 @@ def smoke(kind: str, work: Path, py: str, ws: str) -> str:
             ok = d.get("package_type") == "agent_template" and persona_dir.is_dir() and any(persona_dir.glob("*.md"))
         return f"expert manifest/persona ok={ok}"
     if kind == "app":
-        ext = work / "extension.py"
-        ok = ext.is_file() and (work / "extension.yaml").is_file() and (work / "frontend" / "dist" / "index.html").is_file()
-        return f"app files ok={ok}"
+        ok = ((work / "index.html").is_file() and (work / "app_server.py").is_file()
+              and (work / "assets" / "app-icon.png").is_file())
+        return f"app files ok={ok} (标准应用: 入口+服务端+图标)"
     return "docs only"
 
 
