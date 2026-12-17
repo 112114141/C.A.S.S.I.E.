@@ -6,6 +6,7 @@ interface Props {
   lines: RouteLine[]
   plan: PlanResult | null | undefined
   hazard?: { floor?: number; x: number; y: number } | null
+  frame?: { exit_utilization?: Record<string, number>; remaining?: number } | null
 }
 
 /** pastel 图纸配色（浅色底 + 深字），同族颜色拉开差距便于区分 */
@@ -72,7 +73,7 @@ function fitLabel(name: string, bw: number, bh: number) {
   return { ...best, fs: Math.max(0.8, best.fs), roomy }
 }
 
-export default function FloorPlan2D({ floor, lines, plan, hazard }: Props) {
+export default function FloorPlan2D({ frame, floor, lines, plan, hazard }: Props) {
   if (!floor) return <div className="plan2d-empty">选择楼层后显示平面图</div>
 
   const w = floor.size_m?.w ?? 62.5
@@ -86,7 +87,7 @@ export default function FloorPlan2D({ floor, lines, plan, hazard }: Props) {
   const stairs = floor.nodes.filter((n) => n.type === 'stair')
   const doors = floor.nodes.filter((n) => n.type === 'door')
   const stairXs = [...new Set(stairs.map((n) => Math.round(n.x)))]
-  const util = plan?.exit_utilization ?? {}
+  const util = (frame?.exit_utilization ?? plan?.exit_utilization ?? {}) as Record<string, number>
   const floorLines = lines.filter((l) => l.points.some((p) => p.level === floor.level))
   const showHazard = hazard && (hazard.floor === undefined || hazard.floor === floor.level)
   const people = rooms.reduce((s, a) => s + (a.people || 0), 0)
@@ -220,7 +221,8 @@ export default function FloorPlan2D({ floor, lines, plan, hazard }: Props) {
               <path d={d} fill="none" stroke="#ffffff" strokeOpacity="0.9"
                     strokeWidth={width + 0.35} strokeLinecap="round" strokeLinejoin="round" />
               <path d={d} fill="none" stroke={l.color} strokeOpacity="0.9" strokeWidth={width}
-                    strokeDasharray="1.4 0.9" strokeLinecap="round" markerEnd={`url(#arr-${i})`} />
+                    strokeDasharray="1.4 0.9" strokeLinecap="round" markerEnd={`url(#arr-${i})`}
+                    className="flow-line" style={{ animationDelay: `${(i % 5) * -0.2}s` }} />
             </g>
           )
         })}

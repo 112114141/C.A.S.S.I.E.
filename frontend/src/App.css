@@ -262,3 +262,8 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; ba
 .chat-to { color: #34d399; font-weight: 600; }
 .chat-topic { margin-left: 6px; }
 .chat-content { margin-top: 2px; opacity: .9; }
+
+
+/* 2D 疏散路线流动虚线 */
+.flow-line { animation: flowdash 1.4s linear infinite; }
+@keyframes flowdash { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -2.3; } }

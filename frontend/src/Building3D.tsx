@@ -15,6 +15,7 @@ interface Props {
   hazard?: { floor?: number; x: number; y: number } | null
   paused?: boolean
   resetToken?: number
+  frame?: { exit_utilization?: Record<string, number>; remaining?: number } | null
 }
 
 /** 浅色沙盘：不再是深色霓虹，默认像建筑模型一样可读 */
@@ -232,7 +233,7 @@ function HazardMarker({ x, z }: { x: number; z: number }) {
   )
 }
 
-function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }: {
+function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard, frame }: {
   floor: VFloor
   y: number
   x?: number
@@ -242,6 +243,7 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
   lines: RouteLine[]
   exitUtil: Record<string, number>
   hazard?: { floor?: number; x: number; y: number } | null
+  frame?: { exit_utilization?: Record<string, number>; remaining?: number } | null
 }) {
   const w = floor.size_m?.w ?? 62.5
   const h = floor.size_m?.h ?? 34
@@ -249,6 +251,7 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
   const walls = useWalls(rooms, w, h)
   const onFloor = lines.filter((l) => l.points.some((p) => p.level === floor.level))
   const stairs = floor.nodes.filter((n) => n.type === 'stair')
+  const eu = (frame?.exit_utilization ?? exitUtil) as Record<string, number>
   const exits = floor.nodes.filter((n) => n.type === 'exit')
   const stairXs = [...new Set(stairs.map((n) => Math.round(n.x)))]
   const stairY = stairs.length ? stairs[0].y : h / 2
@@ -330,7 +333,7 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
 
       {/* 出口：柱在边界，标签向楼外偏移，避开房间标签 */}
       {exits.map((n) => {
-        const u = exitUtil[n.id]
+        const u = eu[n.id]
         const c = utilColor(u)
         const outX = n.x >= w - 0.01 ? 3.0 : 0
         const outZ = n.y >= h - 0.01 ? -3.4 : n.y <= 0.01 ? 3.4 : 0
@@ -356,9 +359,12 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
         if (pts.length < 2) return null
         const radius = Math.max(0.18, Math.min(0.42, l.people / 200))
         return (
-          <RoutePipes key={`${l.area_id}-${l.exit_id}-${i}`}
-                      points={pts.map((p) => [p.x - cx, 0.5, Z(p.y)] as [number, number, number])}
-                      color={l.color} radius={radius} />
+          <group key={`${l.area_id}-${l.exit_id}-${i}`}>
+            <RoutePipes points={pts.map((p) => [p.x - cx, 0.5, Z(p.y)] as [number, number, number])}
+                        color={l.color} radius={radius} />
+            <FlowDots points={pts.map((p) => [p.x - cx, 0.52, Z(p.y)] as [number, number, number])}
+                      color={l.color} people={l.people} />
+          </group>
         )
       })}
 
@@ -370,6 +376,49 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard }
 }
 
 /** 正交相机自动取景：楼体始终占满视口，不用手调 */
+/** 沿疏散路线流动的人流点：速度随人数，颜色随路线；用 useFrame 驱动 */
+function FlowDots({ points, color, people }: {
+  points: [number, number, number][]
+  color: string
+  people: number
+}) {
+  const refs = useRef<(THREE.Mesh | null)[]>([])
+  const seg = useMemo(() => {
+    const lens: number[] = []
+    let total = 0
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i], b = points[i + 1]
+      const d = Math.hypot(b[0] - a[0], b[2] - a[2])
+      lens.push(d); total += d
+    }
+    return { lens, total }
+  }, [points])
+  const speed = 0.25 + Math.min(0.9, people / 300)
+  useFrame(({ clock }) => {
+    if (!seg.total) return
+    const t = clock.getElapsedTime() * speed
+    refs.current.forEach((m, k) => {
+      if (!m) return
+      let dist = ((t + k * 0.33) % 1) * seg.total
+      let i = 0
+      while (i < seg.lens.length - 1 && dist > seg.lens[i]) { dist -= seg.lens[i]; i++ }
+      const a = points[i], b = points[i + 1] ?? a
+      const local = seg.lens[i] ? dist / seg.lens[i] : 0
+      m.position.set(a[0] + (b[0] - a[0]) * local, a[1], a[2] + (b[2] - a[2]) * local)
+    })
+  })
+  return (
+    <>
+      {[0, 1, 2].map((k) => (
+        <mesh key={k} ref={(el) => { refs.current[k] = el as THREE.Mesh | null }} position={points[0]}>
+          <sphereGeometry args={[0.13, 8, 8]} />
+          <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.7} />
+        </mesh>
+      ))}
+    </>
+  )
+}
+
 function FitView({ mode, floors, w, h, resetToken }: { mode: ViewMode; floors: number; w: number; h: number; resetToken: number }) {
   const camera = useThree((s) => s.camera) as THREE.OrthographicCamera
   const size = useThree((s) => s.size)
@@ -400,7 +449,7 @@ function FitView({ mode, floors, w, h, resetToken }: { mode: ViewMode; floors: n
   return null
 }
 
-export default function Building3D({ venue, selectedLevel, mode, plan, hazard, paused = false, resetToken = 0 }: Props) {
+export default function Building3D({ venue, selectedLevel, mode, plan, hazard, paused = false, resetToken = 0, frame = null }: Props) {
   const index = useMemo(() => buildNodeIndex(venue), [venue])
   const lines = useMemo(() => planLines(plan, index), [plan, index])
   const exitUtil = plan?.exit_utilization ?? {}
@@ -447,7 +496,7 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard, p
 
         {strict ? (
           <FloorModel floor={activeFloor} y={0} cx={cx} cz={cz} active
-                      lines={lines} exitUtil={exitUtil} hazard={hazard} />
+                      lines={lines} exitUtil={exitUtil} hazard={hazard} frame={frame} />
         ) : (
           // 双列展开：1–6F 左列、7–12F 右列，避免整栋挤成中央窄柱
           floors.map((f, i) => {
@@ -456,7 +505,7 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard, p
             return (
               <FloorModel key={f.level} floor={f} x={(col - 0.5) * w * 1.2} y={row * 7}
                           cx={cx} cz={cz} active={f.level === selectedLevel}
-                          lines={lines} exitUtil={exitUtil} hazard={hazard} />
+                          lines={lines} exitUtil={exitUtil} hazard={hazard} frame={frame} />
             )
           })
         )}

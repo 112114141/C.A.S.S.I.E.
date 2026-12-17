@@ -60,6 +60,7 @@ export default function App() {
   const [history, setHistory] = useState<any[]>([])
   const [voiceOn, setVoiceOn] = useState(true)
   const [cfgOpen, setCfgOpen] = useState(false)
+  const [rtFrame, setRtFrame] = useState<any>(null)
   const [hazardType, setHazardType] = useState<'fire' | 'panic' | 'gas' | 'explosion' | 'chemical'>('fire')
   const [viewMode, setViewMode] = useState<'focus' | 'stack' | '2d'>('focus')
   const [resetToken, setResetToken] = useState(0)
@@ -293,13 +294,13 @@ export default function App() {
             <SceneBoundary onFallback={() => setViewMode('2d')}>
               {/* 两个视图都保持挂载，用显隐切换：避免卸载 WebGL 场景时 drei Html 触发 removeChild 报错 */}
               <div className={'view-layer' + (viewMode === '2d' ? ' off' : '')}>
-                <Building3D venue={venue} selectedLevel={selectedLevel}
+                <Building3D venue={venue} selectedLevel={selectedLevel} frame={rtFrame}
                             mode={viewMode === '2d' ? 'focus' : viewMode}
                             plan={activePlan} hazard={hazard}
                             paused={viewMode === '2d'} resetToken={resetToken} />
               </div>
               <div className={'view-layer' + (viewMode === '2d' ? '' : ' off')}>
-                <FloorPlan2D floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard} />
+                <FloorPlan2D frame={rtFrame} floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard} />
               </div>
             </SceneBoundary>
             {viewMode !== '2d' && (
@@ -431,7 +432,7 @@ export default function App() {
             </div>
           )}
 
-          <RealtimeCard
+          <RealtimeCard onFrame={setRtFrame}
             hazard={detail?.input ? {
               floor: detail.input.floor ?? 1,
               x: detail.input.location?.x ?? 0,

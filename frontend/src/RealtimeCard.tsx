@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { runRealtime } from './api'
 
 interface Props {
@@ -7,12 +7,15 @@ interface Props {
   } | null
   crowdScale?: number
   floors?: number[]
+  onFrame?: (f: any) => void
 }
 
-export default function RealtimeCard({ hazard, crowdScale = 1, floors }: Props) {
+export default function RealtimeCard({ hazard, crowdScale = 1, floors, onFrame }: Props) {
   const [data, setData] = useState<any>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
+  const [playing, setPlaying] = useState(false)
+  const [idx, setIdx] = useState(0)
 
   const run = async () => {
     setBusy(true); setErr('')
@@ -21,14 +24,26 @@ export default function RealtimeCard({ hazard, crowdScale = 1, floors }: Props) 
     } catch (e) { setErr(String(e)) } finally { setBusy(false) }
   }
 
+  const allFrames = data?.frames ?? []
   const frames = data ? data.frames.filter((_: any, i: number) => i % 2 === 0) : []
+  useEffect(() => {
+    if (!playing || !data) return
+    const t = setInterval(() => setIdx((i) => (i + 1) % data.frames.length), 350)
+    return () => clearInterval(t)
+  }, [playing, data])
+  useEffect(() => { onFrame?.(allFrames[idx] ?? null) }, [idx, data])
   return (
     <div className="card rt">
       <div className="rt-head">
         <b>实时分流（时间推进 + 拥堵反馈）</b>
-        <button className="btn" disabled={busy} onClick={run}>
-          {busy ? '仿真中…' : '运行实时仿真'}
-        </button>
+        <span>
+          <button className="btn" disabled={busy} onClick={run}>{busy ? '仿真中…' : '运行实时仿真'}</button>
+          {data && (
+            <button className="btn" style={{ marginLeft: 6 }} onClick={() => setPlaying((v) => !v)}>
+              {playing ? '暂停' : '播放'}
+            </button>
+          )}
+        </span>
       </div>
       {err && <div className="err">{err}</div>}
       {data && (
@@ -38,6 +53,11 @@ export default function RealtimeCard({ hazard, crowdScale = 1, floors }: Props) 
             峰值利用率 <b>{data.summary.peak_utilization}</b> · 再分配 {data.summary.reassign_count} 次
             （静态方案 {data.summary.static_max_utilization}）
           </div>
+          {allFrames.length > 1 && (
+            <input type="range" min={0} max={allFrames.length - 1} value={idx}
+                   onChange={(e) => { setIdx(+e.target.value); setPlaying(false) }}
+                   style={{ width: '100%' }} />
+          )}
           <div className="rt-chart">
             {frames.map((f: any) => (
               <div key={f.t_min} className="rt-col" title={`t=${f.t_min}min remaining=${f.remaining}`}>
@@ -59,6 +79,11 @@ export default function RealtimeCard({ hazard, crowdScale = 1, floors }: Props) 
             </ul>
           )}
           <div className="rt-note muted small">
+            {allFrames[idx] && (
+              <span style={{ marginRight: 8 }}>
+                当前帧 t={allFrames[idx].t_min}m · 剩余 {allFrames[idx].remaining} 人 · 已疏散 {allFrames[idx].evacuated}
+              </span>
+            )}
             每 30s 推进：区域按 剩余/预计时间 释放，出口按容量/分钟限流，利用率大于 0.9 时把最慢的大区域转给最空出口。
           </div>
         </div>
