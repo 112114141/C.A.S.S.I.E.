@@ -51,6 +51,7 @@ export default function App() {
   const [confirmBusy, setConfirmBusy] = useState(false)
   const [history, setHistory] = useState<any[]>([])
   const [voiceOn, setVoiceOn] = useState(true)
+  const [hazardType, setHazardType] = useState<'fire' | 'panic' | 'gas' | 'explosion' | 'chemical'>('fire')
   const [viewMode, setViewMode] = useState<'focus' | 'stack' | '2d'>('focus')
   const [resetToken, setResetToken] = useState(0)
   const [planKey, setPlanKey] = useState<'main' | 'alt1' | 'alt2'>('main')
@@ -74,11 +75,31 @@ export default function App() {
 
   const speak = (text: string) => {
     if (!voiceOn || !text || typeof window === 'undefined' || !window.speechSynthesis) return
-    const u = new SpeechSynthesisUtterance(text)
-    u.lang = 'zh-CN'
-    u.rate = 0.95
-    window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(u)
+    const synth = window.speechSynthesis
+    const utter = () => {
+      const u = new SpeechSynthesisUtterance(text)
+      u.lang = 'zh-CN'
+      u.rate = 0.95
+      // 必须显式绑定中文 voice：Chrome 默认 voice 常是 en-US，用它读中文会静音
+      const zh = synth.getVoices().find((v) => /^zh/i.test(v.lang))
+      if (zh) u.voice = zh
+      synth.cancel()
+      synth.speak(u)
+    }
+    // Chrome 首次 getVoices() 为空，等 voiceschanged（或 600ms 兜底）后再发声
+    if (!synth.getVoices().length) {
+      let fired = false
+      const once = () => {
+        if (fired) return
+        fired = true
+        synth.removeEventListener('voiceschanged', once)
+        utter()
+      }
+      synth.addEventListener('voiceschanged', once)
+      window.setTimeout(once, 600)
+    } else {
+      utter()
+    }
   }
 
   const runScenario = useCallback(async (kind: 'low_risk' | 'high_risk') => {
@@ -90,7 +111,7 @@ export default function App() {
     // 触发场景立即切到事发楼层：评委点「场景 B」时 3D/2D 马上跳到 2F，不用等事件跑完
     if (examples[kind].floor) setSelectedLevel(examples[kind].floor)
     try {
-      const created = await createEvent(examples[kind])
+      const created = await createEvent({ ...examples[kind], type: hazardType })
       closeStream.current?.()
       closeStream.current = openEventStream(
         created.event_id,
@@ -110,7 +131,7 @@ export default function App() {
       setRunning(false)
       setError(String(e))
     }
-  }, [examples, voiceOn])
+  }, [examples, voiceOn, hazardType])
 
   const onConfirm = async (
     action: 'approve' | 'choose_alt' | 'reject',
@@ -295,6 +316,17 @@ export default function App() {
           </div>
 
           <div className="scenes">
+            <label className="muted small" style={{ alignSelf: 'center', marginRight: 6 }}>
+              灾种：
+              <select value={hazardType} onChange={(e) => setHazardType(e.target.value as typeof hazardType)}
+                      style={{ marginLeft: 4, padding: "2px 6px", borderRadius: 6 }}>
+                <option value="fire">火灾</option>
+                <option value="panic">拥挤踩踏</option>
+                <option value="gas">有毒气体泄漏</option>
+                <option value="explosion">爆炸</option>
+                <option value="chemical">化学品泄漏</option>
+              </select>
+            </label>
             <button className="btn btn-a" disabled={!examples || running}
                     onClick={() => runScenario('low_risk')}>
               场景 A · 1F 合教二火灾（低风险 → 自动下发）
