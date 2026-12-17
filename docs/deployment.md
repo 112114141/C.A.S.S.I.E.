@@ -1,6 +1,6 @@
 # 部署说明
 
-> 团队：四校联盟CASSIE ｜ 作品：C.A.S.S.I.E. ｜ 版本：0.6.0-day6 ｜ 更新：2026-12-11
+> 团队：四校联盟CASSIE ｜ 作品：C.A.S.S.I.E. ｜ 版本：0.11.0-day11 ｜ 更新：2026-12-11
 
 ## 1. 项目简介
 
@@ -93,7 +93,7 @@ PORT=8000
 ```bash
 cd backend
 .venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-# 启动日志：[CASSIE] version=0.6.0-day6 engine=auto agents=2 tools=9
+# 启动日志：[CASSIE] version=0.11.0-day11 engine=auto agents=2 tools=9
 ```
 
 ### 4.6 访问前端
@@ -203,12 +203,12 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 | 页面空白、控制台 404 | 没构建前端：`cd frontend && npm run build`，产物应在 `frontend/dist` |
 | `npm run build` 退出码 1 | 多为 stderr 警告，看日志里是否有 `✓ built in` |
 | 事件一直 running 无轨迹 | 看 `docker compose logs` / uvicorn 日志；若 LLM 慢，等 10–20s；`/api/engine` 看 `llm_error` |
-| 轨迹只有 3 步、组件徽章缺失 | 旧版本资源表串号问题，确认使用 0.6.0-day6 及以后（唯一 id + refresh 注册） |
+| 轨迹只有 3 步、组件徽章缺失 | 旧版本资源表串号问题，确认使用 0.11.0-day11 及以后（唯一 id + refresh 注册） |
 | 高风险点「确认下发」返回 409 | 事件已不在 `awaiting_confirm`（可能超时）；重开场景 B |
 | `/api/health` 里 `llm_ok=false` | `.env` 未配或网关不可达；保持 `NO_LLM=true` 可正常演示 |
 | 3D 黑屏 | 容器尺寸为 0 或 WebGL 被禁用；切 2D 平面，或换 Chrome 并开启硬件加速 |
 | Docker 构建卡在拉镜像 502 | 配置 `registry-mirrors`（Docker Desktop → Settings → Docker Engine） |
-| 页面能打开但所有数据加载失败（右上角「后端未连接 / Failed to fetch」） | 前端在跨源请求后端。0.6.0-day6 起前端默认同源相对路径，正常不会出现；若自行设了 `VITE_API_BASE=http://localhost:8000` 而页面在 `127.0.0.1`，即成为跨源请求，需把该 host 加入 `CASSIE_CORS_ORIGINS` 或去掉 `VITE_API_BASE` 重新构建 |
+| 页面能打开但所有数据加载失败（右上角「后端未连接 / Failed to fetch」） | 前端在跨源请求后端。0.11.0-day11 起前端默认同源相对路径，正常不会出现；若自行设了 `VITE_API_BASE=http://localhost:8000` 而页面在 `127.0.0.1`，即成为跨源请求，需把该 host 加入 `CASSIE_CORS_ORIGINS` 或去掉 `VITE_API_BASE` 重新构建 |
 | 端口占用 | 改 `CASSIE_PORT` 或 compose 的 `ports` 映射 |
 | 记忆库在容器里丢失 | 检查 `CASSIE_DB_PATH=/data/cassie_memory.db` 与 `cassie_data` 卷是否挂上 |
 

@@ -19,6 +19,7 @@ description_cn: CASSIE 演示与排障：r3f 白屏定位与回退、CDP 逐帧�
 | 要录一段最新界面的演示视频/批量截图 | `references/cdp-record-video.md` + `scripts/record_frames.ps1` + `scripts/make_video.py` | CDP 抓帧带真实时间戳 → ffmpeg VFR concat + 烧中文字幕（`subtitles=...:force_style`） |
 | 后端要能上生产（探针/监控/备份/压测/安全） | `references/fastapi-ops-skeleton.md` + `scripts/backup_db.py` | healthz/readyz/metrics 三件套 + 非 root 容器 + nginx SSE 关缓冲 + 备份/压测脚本 |
 | 要把 bug/修复反馈给 openJiuwen 上游 | `references/upstream-contribution.md` | 先 issue 后 PR；gh api --input 规避命令行长度、LF 保持最小 diff、签 CLA + sign-off |
+| 要把网页应用装进 WorkSwarm 应用市场并验证 | `references/app-market-acceptance.md` | app_market.list→stop(带 instance_id)→start；服务端放 scripts/app_server.py；ROOT 自适应 |
 
 ## 工作方式
 
@@ -42,3 +43,4 @@ description_cn: CASSIE 演示与排障：r3f 白屏定位与回退、CDP 逐帧�
 - `scripts/make_video.py` — 帧序列 → 带字幕 1080P MP4
 - `scripts/backup_db.py` — SQLite 在线备份 + 完整性校验 + 保留 N 份
 - `references/upstream-contribution.md` — 向 openJiuwen 上游提 issue/PR 的实战流程（gh api --input、LF 保持、CLA/sign-off）
+- `references/app-market-acceptance.md` — WorkSwarm 应用市场启动验收（app_market.list/start/stop、scripts/app_server.py 约定、ROOT 自适应）

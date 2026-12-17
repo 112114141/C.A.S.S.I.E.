@@ -263,3 +263,14 @@
   - Issue #4005：Runner 同名资源静默复用 + 非主线程 run_agent 报 no current event loop → https://github.com/openJiuwen-ai/agent-core/issues/4005
   - PR #4006：ToolCard.name 必须 ASCII `[a-zA-Z0-9_-]` 文档补充（1 行）→ https://github.com/openJiuwen-ai/agent-core/pull/4006
 - **drill 回填**：视频扩为 **2:08**（新增演练自演进段：3 轮人流 + 演进前/后对比 + 无改善回滚）、新增截图 `07_drill_evolution.jpg`、PPT 第 10 页换为 drill 新图；提交包同步更新。
+
+## 17. 2026-12-17 晚：版本串 Day11、应用市场验收闭环、资产清理
+
+- **版本串**：`APP_VERSION` 0.6.0-day6 → **0.11.0-day11**（compose/Dockerfile 镜像 tag → `cassie-demo:0.11.0`；
+  architecture/deployment/events_pipeline/technical_solution 的“当前版本”同步；README 的 Day6 历史段与本节之前的历史记录保留旧值）。
+- **应用市场启动验收（脚本化）**：`app_market.list` → `stop{app_id,instance_id}` → `start{app_id}` 实测：
+  实例 `27b5aa2c…`、port 8080、state running；`/index.html` `/cassie/` `/api/health` 均 200，CDP 截图“后端在线”。
+  同时修复两处真实缺陷：①服务端必须位于 `scripts/app_server.py`（否则市场走纯静态托管、代理 404）；
+  ②`ROOT` 自适应 `scripts/` 或根目录（否则端口在听但请求 000）。应用版本 1.0.1。
+- **清理**：删除本机 `~/.jiuwenswarm/application_plugins/cassie-demo-panel`（左下角旧插件；保留 `codearts-free-models`），
+  清理仓库与工作区 `_tmp_*` 临时文件；playbook 新增 `references/app-market-acceptance.md`。

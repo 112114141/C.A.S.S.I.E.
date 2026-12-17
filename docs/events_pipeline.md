@@ -2,7 +2,7 @@
 
 > 对应规格 5.3（API 契约）、5.5（事件与状态模型）、5.6（前后端时序）、7.4（DSM 四层记忆）、7.5（自演进）。
 > 代码位置：`backend/app/core/orchestrator.py`、`backend/app/core/memory.py`、`backend/app/core/drills.py`、`backend/app/api/events.py`、`backend/app/agents/*`。
-> 当前版本 `0.6.0-day6`；决策引擎有三档（openjiuwen ReActAgent / WorkflowAgent / 纯规则），无 LLM 时仍可完整跑通链路。
+> 当前版本 `0.11.0-day11`；决策引擎有三档（openjiuwen ReActAgent / WorkflowAgent / 纯规则），无 LLM 时仍可完整跑通链路。
 
 ## 1. 接口清单（已实现）
 

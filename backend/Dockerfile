@@ -1,6 +1,6 @@
 # C.A.S.S.I.E. 单镜像部署：多阶段（Node 构建前端 → Python 运行后端 + 静态托管）
 # 构建上下文必须是仓库根目录：
-#   docker build -f backend/Dockerfile -t cassie-demo:0.6.0 .
+#   docker build -f backend/Dockerfile -t cassie-demo:0.11.0 .
 
 # ---------- 阶段 1：前端构建 ----------
 FROM node:22-alpine AS ui

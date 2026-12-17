@@ -1,7 +1,7 @@
 # 系统架构设计
 
 > C.A.S.S.I.E.（Campus Autonomous Safety & Siting Intelligence Engine）— 应急管理大学致远楼疏散中央自主决策 DEMO。
-> 团队：四校联盟CASSIE ｜ 版本：0.6.0-day6 ｜ 更新：2026-12-11
+> 团队：四校联盟CASSIE ｜ 版本：0.11.0-day11 ｜ 更新：2026-12-11
 
 ## 1. 设计目标
 

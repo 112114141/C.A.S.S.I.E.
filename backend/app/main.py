@@ -33,7 +33,7 @@ from app.agents import engine as decision_engine
 from app.core import memory
 from app.core.venue import load_venue
 
-APP_VERSION = "0.6.0-day6"
+APP_VERSION = "0.11.0-day11"
 
 _COUNTS = decision_engine.ecosystem_counts()
 OPENJIUWEN_AGENTS = _COUNTS["agents"]
