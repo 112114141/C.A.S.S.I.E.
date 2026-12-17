@@ -87,3 +87,31 @@ Day5：前端事件链路 UI（场景 A/B、AgentTrace 实时轨迹、高风险�
 测试：`pytest` **52 passed, 1 skipped**（默认走确定性引擎，约 11s 可重复）；真机 LLM 链路
 `CASSIE_LIVE_LLM=1 pytest tests/test_react_live.py`（约 78s）。
 已知限制与后续规划见 `docs/technical_solution.md §9`；可视化观感仍在打磨（已列入 backlog）。
+## 示例数据
+- 场所数据：`backend/app/data/venue_school.json`（12 层派生结构，真实平面图不入库）；说明见 `demo/sample_data.md`。
+- 两条快捷场景：`GET /api/demo/examples`（场景 A 1F 低风险 / 场景 B 2F 高风险），可直接在界面点按钮跑。
+- 其他灾种：场景区“灾种”下拉可选 火灾 / 拥挤踩踏 / 有毒气体泄漏 / 爆炸 / 化学品泄漏（后端同一套参数化威胁模型）。
+
+## 稳定性
+- 30 分钟压测：20/20 事件成功、P95 3.1s、无崩溃（`stress_logs/` 留证）。
+- 三级降级：ReActAgent → WorkflowAgent → 纯规则，LLM 不可用不影响数值。
+- 非法输入返回 400/422（`backend/tests/test_validation.py`）；运维探针 `/api/healthz` `/api/readyz` `/metrics`，详见 `docs/operations.md`。
+
+## 主要 API
+| 方法 | 路径 | 用途 |
+| --- | --- | --- |
+| POST | `/api/events` | 触发事件（type/floor/坐标/严重度） |
+| GET | `/api/events/{id}` | 事件详情（轨迹/威胁/方案/风险/广播） |
+| GET | `/api/events/{id}/stream` | SSE 逐帧 Agent 轨迹 |
+| POST | `/api/events/{id}/confirm` | 高风险确认（approve/choose_alt/reject） |
+| POST | `/api/algo/plans` | 直接算方案（含分流/出口利用率） |
+| POST | `/api/drills` | 演练自演进（3 轮 + 复跑校验） |
+| GET | `/api/health` `/api/healthz` `/api/readyz` `/metrics` | 运维探针/指标 |
+接口文档：`http://127.0.0.1:8000/docs`。
+
+## 常见问题（FAQ）
+- **页面空白 / 后端未连接**：先启动后端（`uvicorn` 或 `docker compose up -d`），用同源 `http://127.0.0.1:8000/` 访问。
+- **语音没声音**：浏览器 TTS 需要系统中文语音包与用户点击触发；已显式绑定 `zh-CN` voice。无声设备、远程桌面、部分内嵌 webview 不支持。
+- **想看别的灾种**：场景区“灾种”下拉选择后点场景 A/B 即可（火灾/踩踏/毒气/爆炸/化学品）。
+- **没有 LLM Key**：保持 `CASSIE_NO_LLM=true`，走确定性引擎，数值与有模型时一致。
+- **端口被占用**：改 `CASSIE_PORT` 或 compose 端口映射。
