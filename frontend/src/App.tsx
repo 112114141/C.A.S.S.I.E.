@@ -62,6 +62,7 @@ export default function App() {
   const [cfgOpen, setCfgOpen] = useState(false)
   const [rtFrame, setRtFrame] = useState<any>(null)
   const [rtPlan, setRtPlan] = useState<any>(null)
+  const [pick, setPick] = useState<{ floor: number; x: number; y: number } | null>(null)
   const [hazardType, setHazardType] = useState<'fire' | 'panic' | 'gas' | 'explosion' | 'chemical'>('fire')
   const [viewMode, setViewMode] = useState<'focus' | 'stack' | '2d'>('focus')
   const [resetToken, setResetToken] = useState(0)
@@ -301,7 +302,9 @@ export default function App() {
                             paused={viewMode === '2d'} resetToken={resetToken} />
               </div>
               <div className={'view-layer' + (viewMode === '2d' ? '' : ' off')}>
-                <FloorPlan2D frame={rtFrame} floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard} />
+                <FloorPlan2D frame={rtFrame} floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard}
+                  pick={pick && pick.floor === (curFloor?.level ?? selectedLevel) ? pick : null}
+                  onPick={(x, y) => setPick({ floor: curFloor?.level ?? selectedLevel, x, y })} />
               </div>
             </SceneBoundary>
             <div className="safety-banner" title="应急状态下电梯停用，请一律走安全楼梯">
@@ -353,7 +356,7 @@ export default function App() {
             </div>
           </div>
 
-          <EventEditor onRun={runCustomEvent} busy={running} />
+          <EventEditor onRun={runCustomEvent} busy={running} pick={pick} />
 
           <div className="scenes">
             <label className="muted small" style={{ alignSelf: 'center', marginRight: 6 }}>

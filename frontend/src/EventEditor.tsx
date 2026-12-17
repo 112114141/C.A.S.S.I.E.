@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 interface Props {
   onRun: (payload: {
@@ -6,13 +6,15 @@ interface Props {
     severity: number; crowd_scale: number; development_speed: number; floors: number[]
   }) => void
   busy?: boolean
+  /** 在 2D 图上点选的事故点，选定后自动回填楼层与坐标 */
+  pick?: { floor: number; x: number; y: number } | null
 }
 
 const HAZARDS: [string, string][] = [
   ['fire', '火灾'], ['panic', '拥挤踩踏'], ['gas', '有毒气体泄漏'], ['explosion', '爆炸'], ['chemical', '化学品泄漏'],
 ]
 
-export default function EventEditor({ onRun, busy }: Props) {
+export default function EventEditor({ onRun, busy, pick }: Props) {
   const [type, setType] = useState('fire')
   const [floor, setFloor] = useState(1)
   const [x, setX] = useState(8.75)
@@ -21,6 +23,15 @@ export default function EventEditor({ onRun, busy }: Props) {
   const [crowd, setCrowd] = useState(1.0)
   const [speed, setSpeed] = useState(0.2)
   const [floors, setFloors] = useState('1,2')
+
+  // 2D 图上点选事故点后，自动回填楼层与坐标
+  useEffect(() => {
+    if (pick) {
+      setFloor(pick.floor)
+      setX(pick.x)
+      setY(pick.y)
+    }
+  }, [pick])
 
   const run = () => {
     const fs = floors.split(/[,\s]+/).map((v) => parseInt(v, 10)).filter((v) => v >= 1 && v <= 12)
@@ -64,7 +75,11 @@ export default function EventEditor({ onRun, busy }: Props) {
         </label>
       </div>
       <div className="row-between" style={{ marginTop: 6 }}>
-        <span className="muted small">改完点运行 → Agent 自主感知/评估/规划/分流/分级/广播</span>
+        <span className="muted small">
+          {pick
+            ? `已选点：${pick.floor}F · X=${pick.x} · Y=${pick.y} → 选好灾种/参数后点“运行自定义事件”，AI 据此决策`
+            : '在 2D 平面图上点击可选择事故点；改完点运行 → Agent 自主感知/评估/规划/分流/分级/广播'}
+        </span>
         <button className="btn" disabled={busy} onClick={run}>{busy ? '运行中…' : '运行自定义事件'}</button>
       </div>
     </div>

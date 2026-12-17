@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import type { PlanResult, VFloor } from './api'
 import type { RouteLine } from './geometry'
 
@@ -7,6 +8,10 @@ interface Props {
   plan: PlanResult | null | undefined
   hazard?: { floor?: number; x: number; y: number } | null
   frame?: { exit_utilization?: Record<string, number>; remaining?: number } | null
+  /** 在 2D 图上点选事故点：回调返回场地坐标（米） */
+  onPick?: (x: number, y: number) => void
+  /** 已点选的事故点（仅当属于本层时由上层传入） */
+  pick?: { x: number; y: number } | null
 }
 
 /** pastel 图纸配色（浅色底 + 深字），同族颜色拉开差距便于区分 */
@@ -73,13 +78,31 @@ function fitLabel(name: string, bw: number, bh: number) {
   return { ...best, fs: Math.max(0.8, best.fs), roomy }
 }
 
-export default function FloorPlan2D({ frame, floor, lines, plan, hazard }: Props) {
+export default function FloorPlan2D({ frame, floor, lines, plan, hazard, onPick, pick }: Props) {
+  const svgRef = useRef<SVGSVGElement>(null)
   if (!floor) return <div className="plan2d-empty">选择楼层后显示平面图</div>
 
   const w = floor.size_m?.w ?? 62.5
   const h = floor.size_m?.h ?? 34
   /** 关键：数据 y 向北增大，SVG y 向下增大 → 翻转，保证“上北下南”，与原始疏散图同向 */
   const Y = (v: number) => h - v
+
+  /** 屏幕坐标 → 场地坐标（米）：用 getScreenCTM 处理 viewBox/preserveAspectRatio 的 letterbox，稳健 */
+  const handlePick = (e: React.MouseEvent) => {
+    if (!onPick) return
+    const svg = svgRef.current
+    if (!svg) return
+    const ctm = svg.getScreenCTM()
+    if (!ctm) return
+    const pt = svg.createSVGPoint()
+    pt.x = e.clientX
+    pt.y = e.clientY
+    const p = pt.matrixTransform(ctm.inverse())
+    const vx = p.x
+    const vy = h - p.y
+    if (vx < 0 || vx > w || vy < 0 || vy > h) return
+    onPick(Math.round(vx * 10) / 10, Math.round(vy * 10) / 10)
+  }
 
   const rooms = floor.areas.filter((a) => a.type !== 'void' && a.box)
   const voids = floor.areas.filter((a) => a.type === 'void' && a.box)
@@ -131,11 +154,12 @@ export default function FloorPlan2D({ frame, floor, lines, plan, hazard }: Props
         <span className="plan2d-sub">
           {w.toFixed(1)}m × {h.toFixed(1)}m · {rooms.length} 个房间 · 约 {people} 人 · {exits.length} 个出口 · 上北下南（与原始疏散图同向）
           {' · 电梯已封锁（禁行）'}
+          {onPick && ' · 点击图中可选择事故点'}
           {!detailed && ' · 该层无图纸（按 4F 同构/房间清单推定），房间名不标注'}
         </span>
       </div>
 
-      <svg className="plan2d" viewBox={vb} preserveAspectRatio="xMidYMid meet">
+      <svg ref={svgRef} className="plan2d" viewBox={vb} preserveAspectRatio="xMidYMid meet">
         <defs>
           <pattern id="stairHatch" width="1.1" height="1.1" patternUnits="userSpaceOnUse"
                    patternTransform="rotate(45)">
@@ -324,6 +348,18 @@ export default function FloorPlan2D({ frame, floor, lines, plan, hazard }: Props
           </g>
         )}
 
+        {/* 已点选的事故点（蓝色，等待运行前预览） */}
+        {pick && (
+          <g>
+            <circle cx={pick.x} cy={Y(pick.y)} r="2.4" fill="#2563eb" fillOpacity="0.16"
+                    stroke="#2563eb" strokeWidth="0.3" className="hazard-pulse" />
+            <circle cx={pick.x} cy={Y(pick.y)} r="0.9" fill="#2563eb" />
+            <text x={pick.x} y={Y(pick.y) - 3.4} fill="#1d4ed8" fontSize="1.55" fontWeight="700"
+                  textAnchor="middle"
+                  style={{ paintOrder: 'stroke', stroke: '#ffffff', strokeWidth: 0.24 }}>事故点</text>
+          </g>
+        )}
+
         {/* 指北针：右上角楼外 */}
         <g transform={`translate(${w + 5.6} 2.6)`}>
           <circle r="2.9" fill="#ffffff" stroke="#94a3b8" strokeWidth="0.22" />
@@ -396,6 +432,14 @@ export default function FloorPlan2D({ frame, floor, lines, plan, hazard }: Props
           <line x1={12} y1={h + 8.8} x2={12} y2={h + 10.4} />
         </g>
         <text x={7} y={h + 8.2} fill="#334155" fontSize="1.3" textAnchor="middle">10 m</text>
+
+        {/* 点选层：透明覆盖，点击建筑内任意位置选择事故点（最上层，捕获点击） */}
+        {onPick && (
+          <rect x={0} y={0} width={w} height={h} fill="transparent"
+                style={{ cursor: 'crosshair', pointerEvents: 'all' }} onClick={handlePick}>
+            <title>点击此处选择事故点</title>
+          </rect>
+        )}
       </svg>
     </div>
   )
