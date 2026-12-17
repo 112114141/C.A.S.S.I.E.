@@ -103,3 +103,18 @@ def algo_plans(p: PlanIn):
     v = load_venue()
     hazard = p.hazard.model_dump() if p.hazard else None
     return build_plans(v, hazard, p.crowd_scale, p.floors)
+
+
+class RealtimeIn(PlanIn):
+    duration_min: Optional[float] = None
+    step_s: int = 30
+
+
+@router.post("/api/algo/realtime")
+def algo_realtime(p: RealtimeIn):
+    """时间推进的人流仿真：出口限流、排队、利用率>0.9 时动态再分配（人数守恒）。"""
+    from ..core.realtime import simulate
+
+    v = load_venue()
+    hazard = p.hazard.model_dump() if p.hazard else None
+    return simulate(v, hazard, p.crowd_scale, p.floors, p.duration_min, max(5, int(p.step_s)))

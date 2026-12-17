@@ -6,6 +6,7 @@ import SceneBoundary, { webglAvailable } from './SceneBoundary'
 import AgentTrace from './AgentTrace'
 import ConfirmDialog from './ConfirmDialog'
 import DrillPanel from './DrillPanel'
+import RealtimeCard from './RealtimeCard'
 import { buildNodeIndex, exitColorMap, planLines } from './geometry'
 import {
   confirmEvent,
@@ -395,6 +396,19 @@ export default function App() {
               })}
             </div>
           )}
+
+          <RealtimeCard
+            hazard={detail?.input ? {
+              floor: detail.input.floor ?? 1,
+              x: detail.input.location?.x ?? 0,
+              y: detail.input.location?.y ?? 0,
+              type: detail.input.type,
+              severity: detail.input.severity ?? 0.5,
+              development_speed: detail.input.development_speed ?? 0.2,
+            } : { floor: 1, x: 8.75, y: 9.5, type: 'fire', severity: 0.35, development_speed: 0.2 }}
+            crowdScale={detail?.input?.crowd_scale ?? 1}
+            floors={detail?.input?.floors ?? [1, 2]}
+          />
 
           {detail?.broadcast?.text && (
             <div className="card broadcast">

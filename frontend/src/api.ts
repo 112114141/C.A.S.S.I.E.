@@ -81,6 +81,20 @@ export interface ThreatRes {
   severity_level: string
 }
 
+export async function runRealtime(req: {
+  hazard?: { floor: number; x: number; y: number; type?: string; severity?: number; development_speed?: number } | null
+  crowd_scale?: number
+  floors?: number[]
+  duration_min?: number
+  step_s?: number
+}) {
+  const r = await fetch(`${BASE}/api/algo/realtime`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req),
+  })
+  if (!r.ok) throw new Error(`realtime ${r.status}`)
+  return r.json()
+}
+
 export async function getHealth(): Promise<Health> {
   const r = await fetch(`${BASE}/api/health`)
   if (!r.ok) throw new Error(`health ${r.status}`)
