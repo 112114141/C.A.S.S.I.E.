@@ -88,7 +88,7 @@ def algo_risk(r: RiskIn):
         kw["nearest_exit_dist_m"] = r.nearest_exit_dist_m
     return evaluate_risk(r.severity, r.crowd_density_norm, r.exposed_ratio,
                          r.nearest_exit_dist_norm, map_ok=r.map_ok, people_ok=r.people_ok,
-                         hazard_ok=r.hazard_ok, **kw)
+                         hazard_ok=r.hazard_ok, hazard_type=getattr(r, "hazard_type", None), **kw)
 
 
 @router.post("/api/algo/routes")
