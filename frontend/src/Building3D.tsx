@@ -16,6 +16,8 @@ interface Props {
   paused?: boolean
   resetToken?: number
   frame?: { exit_utilization?: Record<string, number>; remaining?: number } | null
+  /** 在当前层视图点击选择事故点（回调返回场地坐标，米） */
+  onPick?: (x: number, y: number) => void
 }
 
 /** 浅色沙盘：不再是深色霓虹，默认像建筑模型一样可读 */
@@ -233,7 +235,7 @@ function HazardMarker({ x, z }: { x: number; z: number }) {
   )
 }
 
-function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard, frame }: {
+function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard, frame, onPick }: {
   floor: VFloor
   y: number
   x?: number
@@ -244,9 +246,12 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard, 
   exitUtil: Record<string, number>
   hazard?: { floor?: number; x: number; y: number } | null
   frame?: { exit_utilization?: Record<string, number>; remaining?: number } | null
+  onPick?: (x: number, y: number) => void
 }) {
   const w = floor.size_m?.w ?? 62.5
   const h = floor.size_m?.h ?? 34
+  const grpRef = useRef<THREE.Group>(null)
+  const downRef = useRef<{ x: number; y: number } | null>(null)
   const rooms = floor.areas.filter((a) => a.type !== 'void' && a.box)
   const elevs = rooms.filter((a) => a.type === 'elevator')
   const walls = useWalls(rooms, w, h)
@@ -260,7 +265,7 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard, 
   const Z = (v: number) => -(v - cz)
 
   return (
-    <group position={[x, y, 0]}>
+    <group ref={grpRef} position={[x, y, 0]}>
       {/* 楼板 */}
       <mesh position={[0, -0.15, 0]}>
         <boxGeometry args={[w, 0.3, h]} />
@@ -403,6 +408,33 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard, 
       {active && hazard && hazard.floor === floor.level && (
         <HazardMarker x={hazard.x - cx} z={Z(hazard.y)} />
       )}
+
+      {/* 点击拾取层：当前层顶部一块不可见平面，点一下=选事故点（拖动旋转不误触，用位移阈值区分） */}
+      {active && onPick && (
+        <mesh
+          position={[0, 0.2, 0]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          onPointerDown={(e) => {
+            downRef.current = { x: e.nativeEvent.clientX, y: e.nativeEvent.clientY }
+          }}
+          onPointerUp={(e) => {
+            const d = downRef.current
+            downRef.current = null
+            if (!d) return
+            if (Math.hypot(e.nativeEvent.clientX - d.x, e.nativeEvent.clientY - d.y) > 6) return
+            const g = grpRef.current
+            if (!g || !e.point) return
+            const local = g.worldToLocal((e.point as THREE.Vector3).clone())
+            const vx = local.x + cx
+            const vy = cz - local.z
+            if (vx < 0 || vx > w || vy < 0 || vy > h) return
+            onPick(Math.round(vx * 10) / 10, Math.round(vy * 10) / 10)
+          }}
+        >
+          <planeGeometry args={[w, h]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      )}
     </group>
   )
 }
@@ -481,7 +513,7 @@ function FitView({ mode, floors, w, h, resetToken }: { mode: ViewMode; floors: n
   return null
 }
 
-export default function Building3D({ venue, selectedLevel, mode, plan, hazard, paused = false, resetToken = 0, frame = null }: Props) {
+export default function Building3D({ venue, selectedLevel, mode, plan, hazard, paused = false, resetToken = 0, frame = null, onPick }: Props) {
   const index = useMemo(() => buildNodeIndex(venue), [venue])
   const lines = useMemo(() => planLines(plan, index), [plan, index])
   const exitUtil = plan?.exit_utilization ?? {}
@@ -528,7 +560,7 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard, p
 
         {strict ? (
           <FloorModel floor={activeFloor} y={0} cx={cx} cz={cz} active
-                      lines={lines} exitUtil={exitUtil} hazard={hazard} frame={frame} />
+                      lines={lines} exitUtil={exitUtil} hazard={hazard} frame={frame} onPick={onPick} />
         ) : (
           // 双列展开：1–6F 左列、7–12F 右列，避免整栋挤成中央窄柱
           floors.map((f, i) => {
@@ -537,7 +569,7 @@ export default function Building3D({ venue, selectedLevel, mode, plan, hazard, p
             return (
               <FloorModel key={f.level} floor={f} x={(col - 0.5) * w * 1.2} y={row * 7}
                           cx={cx} cz={cz} active={f.level === selectedLevel}
-                          lines={lines} exitUtil={exitUtil} hazard={hazard} frame={frame} />
+                          lines={lines} exitUtil={exitUtil} hazard={hazard} frame={frame} onPick={onPick} />
             )
           })
         )}

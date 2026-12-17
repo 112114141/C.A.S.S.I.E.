@@ -165,6 +165,7 @@ export default function App() {
       )
       const d = await getEvent(created.event_id)
       setDetail(d)
+      setPick(null)  // 已生成事件，清掉蓝色待选标记（改用红色起火点显示）
     } catch (e) { setRunning(false); setError(String(e)) }
   }, [voiceOn])
 
@@ -299,7 +300,8 @@ export default function App() {
                 <Building3D venue={venue} selectedLevel={selectedLevel} frame={rtFrame}
                             mode={viewMode === '2d' ? 'focus' : viewMode}
                             plan={activePlan} hazard={hazard}
-                            paused={viewMode === '2d'} resetToken={resetToken} />
+                            paused={viewMode === '2d'} resetToken={resetToken}
+                            onPick={(x, y) => setPick({ floor: selectedLevel, x, y })} />
               </div>
               <div className={'view-layer' + (viewMode === '2d' ? '' : ' off')}>
                 <FloorPlan2D frame={rtFrame} floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard}

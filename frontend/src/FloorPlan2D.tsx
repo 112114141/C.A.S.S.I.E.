@@ -154,7 +154,7 @@ export default function FloorPlan2D({ frame, floor, lines, plan, hazard, onPick,
         <span className="plan2d-sub">
           {w.toFixed(1)}m × {h.toFixed(1)}m · {rooms.length} 个房间 · 约 {people} 人 · {exits.length} 个出口 · 上北下南（与原始疏散图同向）
           {' · 电梯已封锁（禁行）'}
-          {onPick && ' · 点击图中可选择事故点'}
+          {onPick && ' · 点击图中即选事故点并自动决策'}
           {!detailed && ' · 该层无图纸（按 4F 同构/房间清单推定），房间名不标注'}
         </span>
       </div>

@@ -24,13 +24,21 @@ export default function EventEditor({ onRun, busy, pick }: Props) {
   const [speed, setSpeed] = useState(0.2)
   const [floors, setFloors] = useState('1,2')
 
-  // 2D 图上点选事故点后，自动回填楼层与坐标
+  // 在 2D/3D 图上点选事故点后：回填楼层与坐标，并立即按当前灾种/参数触发一次决策
   useEffect(() => {
-    if (pick) {
-      setFloor(pick.floor)
-      setX(pick.x)
-      setY(pick.y)
-    }
+    if (!pick) return
+    setFloor(pick.floor)
+    setX(pick.x)
+    setY(pick.y)
+    if (busy) return
+    const fs = floors.split(/[,\s]+/).map((v) => parseInt(v, 10)).filter((v) => v >= 1 && v <= 12)
+    onRun({
+      name: `自定义 ${HAZARDS.find((h) => h[0] === type)?.[1] ?? type}`,
+      floor: pick.floor, type, location: { x: pick.x, y: pick.y },
+      severity, crowd_scale: crowd, development_speed: speed,
+      floors: fs.length ? fs : [pick.floor],
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pick])
 
   const run = () => {
@@ -77,8 +85,8 @@ export default function EventEditor({ onRun, busy, pick }: Props) {
       <div className="row-between" style={{ marginTop: 6 }}>
         <span className="muted small">
           {pick
-            ? `已选点：${pick.floor}F · X=${pick.x} · Y=${pick.y} → 选好灾种/参数后点“运行自定义事件”，AI 据此决策`
-            : '在 2D 平面图上点击可选择事故点；改完点运行 → Agent 自主感知/评估/规划/分流/分级/广播'}
+            ? `已选点：${pick.floor}F · X=${pick.x} · Y=${pick.y} → 自动决策中…（也可改参数后点运行）`
+            : '在 2D/3D 图上点击即可选择事故点并自动决策；也可改参数后点运行'}
         </span>
         <button className="btn" disabled={busy} onClick={run}>{busy ? '运行中…' : '运行自定义事件'}</button>
       </div>

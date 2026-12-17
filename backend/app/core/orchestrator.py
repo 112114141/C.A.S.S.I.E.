@@ -61,8 +61,12 @@ class Event:
 
     def snapshot(self) -> dict:
         with self.lock:
+            inp = dict(self.payload)
+            # 统一输入结构：事件详情同时提供 location{x,y}，避免前端读 input.location 取到空值（起火点错位到 0,0）
+            if not isinstance(inp.get("location"), dict) and "x" in inp and "y" in inp:
+                inp["location"] = {"x": float(inp["x"]), "y": float(inp["y"])}
             return {"id": self.id, "state": self.state, "created_at": self.created_at,
-                    "input": self.payload, "steps": list(self.steps),
+                    "input": inp, "steps": list(self.steps),
                     "agent_messages": list(self.agent_messages)}
 
 
