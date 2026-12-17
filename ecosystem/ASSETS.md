@@ -66,3 +66,11 @@ cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_co
 | `cassie-demo-panel.zip` | 4 | 7 KB | extension.yaml/extension.py/frontend 齐备 |
 
 每个 zip 内含 `INSTALL.md`；汇总见 `_dist_assets/MANIFEST.md`。
+
+## 2026-12-17 更新
+
+- **6 个分发包 zip 均含 `LICENSE`（Apache-2.0）/`NOTICE`/`THIRD_PARTY.md` + `INSTALL.md`**；已重打包并全部冒烟通过
+  （router 16 文件 main=0.65414 / toolkit 24 文件 7 tools / team 55 文件 19 角色 / expert、swarm、panel 均 ok）。
+- 新增 Skill **`floorplan-to-building-model`**：平面图 → 结构化 `venue.json` + 3D 楼体预览
+  （`gen_venue_template.py` / `validate_venue.py` / `render_preview.html`）；可装本机 skills/ 直接调用，
+  源码见 `ecosystem/skills/floorplan-to-building-model/`。
