@@ -178,7 +178,7 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 
 ## 6. 示例数据
 
-- `backend/app/data/venue_school.json`：12 层 / 500 节点 / 527 边 / 204 区域 / 4673 人；
+- `backend/app/data/venue_school.json`：12 层 / 500 节点 / 527 边 / 204 区域 / 4771 人；
   出口仅 1F 4 组（北门 480、大厅正门 400、东门 80、南门 80 人/分）；每层带 `detail_level`、`simplified`、
   `detail_note`、`fire_load_kg`、`nodes/edges/areas/hazards`。
 - 由 `backend/app/data/gen_venue_from_plans.py` 从 1F–4F 图纸派生（房间带/走廊带交替），
