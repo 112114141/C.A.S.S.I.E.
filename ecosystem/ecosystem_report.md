@@ -129,14 +129,19 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
   2. `Runner.resource_mgr` 是进程级单例，同名 workflow / 工具会命中上一次注册的实例（闭包串号），
      表现为「第二个事件只有 3 步轨迹」；建议框架在 `add_*` 时给出显式覆盖语义或实例作用域提示。
 
-### 2.2 issue / PR
+### 2.2 issue / PR（真实提交，均可打开）
 
-- 计划向 openJiuwen 仓库提交 1 个 issue（上述资源表同名覆盖 + 非主线程 loop），附最小复现脚本
-  （`backend/tests/test_react_live.py` 精简版）。
-- 计划提交 1 个文档类 PR：在 ToolCard 文档补充「name 必须 ASCII，中文写 description」的网关限制说明。
-- 目标仓库：AtomGit **`openJiuwen/agent-core`**（https://atomgit.com/openJiuwen/agent-core）；issue 标题与最小复现
-  见 `ecosystem/openjiuwen_issue_draft.md`。
-- 仓库可见性与社区提交窗口：**待定**（我方本仓当前为 private，按团队安排收尾阶段统一公开后再提交 issue/PR；提交前需签署 CLA）。
+| 仓库 | 类型 | 编号 | 标题 | 链接 | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| openJiuwen-ai/agent-core | Issue | #4005 | Runner 同名 tool/workflow 静默复用 + 非主线程 run_agent 报 no current event loop | https://github.com/openJiuwen-ai/agent-core/issues/4005 | OPEN |
+| openJiuwen-ai/agent-core | PR | #4006 | docs(tool): ToolCard.name 必须 ASCII `[a-zA-Z0-9_-]` | https://github.com/openJiuwen-ai/agent-core/pull/4006 | OPEN · license/cla SUCCESS |
+| openJiuwen-ai/agent-gateway | Issue | #1313 | Conflicting personal layout：domain/agent 与 agent 并存 | https://github.com/openJiuwen-ai/agent-gateway/issues/1313 | OPEN |
+| openJiuwen-ai/agent-gateway | PR | #1318 | fix(paths): 合并 legacy domain/<name> 重复目录并建 junction | https://github.com/openJiuwen-ai/agent-gateway/pull/1318 | OPEN · license/cla SUCCESS |
+| openJiuwen-ai/jiuwenswarm | Issue | #16112 | supervisor 持续 RUNTIME_WARMING / agent_ready=False 而 worker 已处理 E2A | https://github.com/openJiuwen-ai/jiuwenswarm/issues/16112 | OPEN |
+| openJiuwen-ai/jiuwenswarm | PR | #16138 | fix(supervisor): IPC 超时自动重启 worker 并暴露 recovery_reason | https://github.com/openJiuwen-ai/jiuwenswarm/pull/16138 | OPEN · license/cla SUCCESS |
+
+> 说明：上述 issue/PR 均基于 openJiuwen 生态（Apache-2.0）真实提交，贡献者已签署 openJiuwen CLA，
+> GitHub `license/cla` 检查均为 SUCCESS。原始草稿见 `ecosystem/openjiuwen_issue_draft.md`。
 
 ### 2.3 使用说明与调用示例
 

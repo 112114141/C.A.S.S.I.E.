@@ -1,0 +1,14 @@
+C.A.S.S.I.E.（突发事件智能疏散中央自主决策服务系统）
+Copyright 2026 四校联盟CASSIE（C.A.S.S.I.E. 团队）
+
+本作品以 Apache License 2.0 发布（见 LICENSE）。
+
+本作品在运行与构建时使用以下开源组件，其许可证见 THIRD_PARTY.md：
+- openjiuwen (agent-core) 0.1.22 — Apache-2.0
+- FastAPI / Starlette / Uvicorn / Pydantic — MIT / BSD
+- React / React DOM / Vite — MIT
+- three.js / @react-three/fiber / @react-three/drei — MIT
+- 其他依赖见 backend/requirements.txt 与 frontend/package.json
+
+演示用场所数据为根据公开/内部图纸整理后的"派生结构化数据"（venue_school.json），
+不含原始平面图；真实平面图未随本仓库或提交包分发。

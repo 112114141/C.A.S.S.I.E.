@@ -18,6 +18,7 @@ description_cn: CASSIE 演示与排障：r3f 白屏定位与回退、CDP 逐帧�
 | 3D 页面点击/交互后 canvas 变白、其余 DOM 正常 | `references/r3f-canvas-white-screen.md` | 先**移除交互保稳定**，再用模块常量固定 `camera/style/gl/dpr`，绝不靠 setState 驱动 Canvas 内 props |
 | 要录一段最新界面的演示视频/批量截图 | `references/cdp-record-video.md` + `scripts/record_frames.ps1` + `scripts/make_video.py` | CDP 抓帧带真实时间戳 → ffmpeg VFR concat + 烧中文字幕（`subtitles=...:force_style`） |
 | 后端要能上生产（探针/监控/备份/压测/安全） | `references/fastapi-ops-skeleton.md` + `scripts/backup_db.py` | healthz/readyz/metrics 三件套 + 非 root 容器 + nginx SSE 关缓冲 + 备份/压测脚本 |
+| 要把 bug/修复反馈给 openJiuwen 上游 | `references/upstream-contribution.md` | 先 issue 后 PR；gh api --input 规避命令行长度、LF 保持最小 diff、签 CLA + sign-off |
 
 ## 工作方式
 
@@ -40,3 +41,4 @@ description_cn: CASSIE 演示与排障：r3f 白屏定位与回退、CDP 逐帧�
 - `scripts/record_frames.ps1` — 录屏抓帧模板（PowerShell + CDP）
 - `scripts/make_video.py` — 帧序列 → 带字幕 1080P MP4
 - `scripts/backup_db.py` — SQLite 在线备份 + 完整性校验 + 保留 N 份
+- `references/upstream-contribution.md` — 向 openJiuwen 上游提 issue/PR 的实战流程（gh api --input、LF 保持、CLA/sign-off）

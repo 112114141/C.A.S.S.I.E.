@@ -43,7 +43,10 @@ ASSET_SENTINELS = [
 
 def collect_files() -> list[tuple[str, Path]]:
     """(relative path inside package, source path)."""
-    items: list[tuple[str, Path]] = [("README.md", REPO / "README.md")]
+    items: list[tuple[str, Path]] = [("README.md", REPO / "README.md"),
+                                     ("LICENSE", REPO / "LICENSE"),
+                                     ("NOTICE", REPO / "NOTICE"),
+                                     ("THIRD_PARTY.md", REPO / "THIRD_PARTY.md")]
     for d in DOCS:
         items.append((f"docs/{d}", REPO / "docs" / d))
     items.append(("ecosystem/ecosystem_report.md", REPO / "ecosystem" / "ecosystem_report.md"))
