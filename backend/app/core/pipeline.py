@@ -206,21 +206,22 @@ class DecisionRun:
         floors_cn = "、".join(f"{f}层" for f in self.win)
         exit_txt = "、".join(exits_used) if exits_used else "就近安全出口"
         guide = {
-            "fire": ("弯腰低姿、湿毛巾捂口鼻，禁止乘坐电梯、禁止返回取物；"
+            "fire": ("弯腰低姿、湿毛巾捂口鼻，禁止返回取物；"
                      "其余楼层保持原地、关闭防火门，等待进一步指令。"),
             "gas": ("立即向上风向/侧向撤离，佩戴防毒面具或湿毛巾捂口鼻；关闭门窗、切断气源，"
                     "严禁开关电器与使用明火，禁止进入低洼与下风区域；其余楼层关门闭窗待援。"),
             "chemical": ("远离泄漏源、向上风向撤离，避免皮肤接触与吸入，脱去污染衣物；"
                          "禁止进入排水沟与低洼处，封控下风区域；其余楼层关门闭窗待援。"),
             "explosion": ("远离玻璃幕墙与外墙，防范二次爆炸与坠物，沿承重结构内侧低姿快速撤离；"
-                          "严禁乘坐电梯，其余楼层避开门窗待援。"),
+                          "其余楼层避开门窗待援。"),
             "panic": ("停止拥挤、保持间距，听从引导单向疏散，严禁逆行或弯腰捡拾物品；"
                       "前方有人跌倒时大声示警并护住头部；其余楼层停止涌入。"),
         }
         tip = guide.get(str(self.hz.get("type", "fire")), guide["fire"])
+        elev = "本楼电梯已封锁，禁止乘坐电梯，请沿安全楼梯有序撤离；"
         return (f"【CASSIE 应急广播】{self.venue.name}{self.floor}层{self.room}发生{self.type_cn}，"
                 f"危险半径约 {self.threat_info['radius']:.0f}m。"
-                f"{floors_cn}人员请立即沿疏散指示从{exit_txt}有序撤离：{tip}"
+                f"{floors_cn}人员请立即沿疏散指示从{exit_txt}有序撤离：{elev}{tip}"
                 f"（风险等级：{self.risk_info['level']}，"
                 f"预计疏散 {main.get('est_total_time_min', 0):.1f} 分钟）")
 

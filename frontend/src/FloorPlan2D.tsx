@@ -105,14 +105,17 @@ export default function FloorPlan2D({ frame, floor, lines, plan, hazard }: Props
   })
   const keyRows = laid.filter((r) => r.keyed)
   const keyIndex = new Map(keyRows.map((r, i) => [r.a.id, i + 1]))
+  /** 电梯：全部楼层统一渲染“封锁”标记（电梯已停用，禁行，改走安全楼梯） */
+  const elevRooms = laid.filter((r) => r.a.type === 'elevator')
 
   const legend: { label: string; fill?: string; stroke?: string; kind: string }[] = [
     ...[...new Set(rooms.map((a) => a.type))]
-      .filter((t) => TYPE_CN[t])
+      .filter((t) => TYPE_CN[t] && t !== 'elevator')
       .map((t) => ({ label: TYPE_CN[t], fill: fillOf(t), stroke: strokeOf(t), kind: 'room' })),
     { label: '楼梯', kind: 'stair' },
     { label: '安全出口', kind: 'exit' },
     { label: '玻璃门厅', kind: 'glass' },
+    { label: '电梯（已封锁）', kind: 'elev' },
   ]
 
   const M = 15
@@ -127,6 +130,7 @@ export default function FloorPlan2D({ frame, floor, lines, plan, hazard }: Props
         <b>{floor.name} 疏散平面图</b>
         <span className="plan2d-sub">
           {w.toFixed(1)}m × {h.toFixed(1)}m · {rooms.length} 个房间 · 约 {people} 人 · {exits.length} 个出口 · 上北下南（与原始疏散图同向）
+          {' · 电梯已封锁（禁行）'}
           {!detailed && ' · 该层无图纸（按 4F 同构/房间清单推定），房间名不标注'}
         </span>
       </div>
@@ -136,6 +140,11 @@ export default function FloorPlan2D({ frame, floor, lines, plan, hazard }: Props
           <pattern id="stairHatch" width="1.1" height="1.1" patternUnits="userSpaceOnUse"
                    patternTransform="rotate(45)">
             <line x1="0" y1="0" x2="0" y2="1.1" stroke="#b45309" strokeWidth="0.18" />
+          </pattern>
+          <pattern id="elevHatch" width="0.9" height="0.9" patternUnits="userSpaceOnUse"
+                   patternTransform="rotate(45)">
+            <rect width="0.9" height="0.9" fill="#fee2e2" />
+            <line x1="0" y1="0" x2="0" y2="0.9" stroke="#ef4444" strokeWidth="0.22" />
           </pattern>
           {floorLines.map((l, i) => (
             <marker key={i} id={`arr-${i}`} viewBox="0 0 10 10" refX="7" refY="5"
@@ -206,6 +215,32 @@ export default function FloorPlan2D({ frame, floor, lines, plan, hazard }: Props
               <text x={cx} y={cy - rad * 0.6 + rad * 0.42} fill={stroke} fontSize={rad * 1.15}
                     fontWeight="700" textAnchor="middle">{keyIndex.get(r.a.id)}</text>
 
+            </g>
+          )
+        })}
+
+        {/* 电梯封锁：红色斜纹 + 叉号 + “电梯封锁”，提示禁止乘梯、改走安全楼梯 */}
+        {elevRooms.map((r) => {
+          const b = r.b
+          const x0 = b.x0
+          const yTop = Y(b.y1)
+          const ww = r.bw
+          const hh = r.bh
+          const cx = x0 + ww / 2
+          const cy = yTop + hh / 2
+          const s = Math.min(ww, hh) * 0.34
+          return (
+            <g key={`elev-${r.a.id}`}>
+              <rect x={x0} y={yTop} width={ww} height={hh} fill="url(#elevHatch)"
+                    stroke="#dc2626" strokeWidth="0.26" strokeDasharray="0.7 0.45" />
+              <line x1={cx - s} y1={cy - s} x2={cx + s} y2={cy + s}
+                    stroke="#b91c1c" strokeWidth="0.3" strokeLinecap="round" />
+              <line x1={cx - s} y1={cy + s} x2={cx + s} y2={cy - s}
+                    stroke="#b91c1c" strokeWidth="0.3" strokeLinecap="round" />
+              <text x={cx} y={yTop - 0.5} fill="#b91c1c" fontSize="0.95" fontWeight="700"
+                    textAnchor="middle"
+                    style={{ paintOrder: 'stroke', stroke: '#ffffff', strokeWidth: 0.22 }}>电梯封锁</text>
+              <title>{`${r.a.name} · 电梯已封锁，禁止乘坐，请走安全楼梯`}</title>
             </g>
           )
         })}
@@ -343,6 +378,10 @@ export default function FloorPlan2D({ frame, floor, lines, plan, hazard }: Props
                 {it.kind === 'glass' && (
                   <rect x="0" y="0" width="1.8" height="1.35" rx="0.18"
                         fill="#fce7f3" stroke="#ec4899" strokeWidth="0.22" strokeDasharray="0.5 0.35" />
+                )}
+                {it.kind === 'elev' && (
+                  <rect x="0" y="0" width="1.8" height="1.35" rx="0.18"
+                        fill="url(#elevHatch)" stroke="#dc2626" strokeWidth="0.22" strokeDasharray="0.5 0.35" />
                 )}
                 <text x="2.5" y="1.1" fill="#334155" fontSize="1.15">{it.label}</text>
               </g>

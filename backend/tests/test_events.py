@@ -55,6 +55,7 @@ def test_low_risk_auto_dispatch_full_result():
     assert j["plans"]["main"]["max_utilization"] > 0
     assert j["risk"]["level"] in {"low", "medium", "high"}
     assert "【CASSIE 应急广播】" in j["broadcast"]["text"]
+    assert "禁止乘坐电梯" in j["broadcast"]["text"]   # 广播须明确禁止乘梯（改为走安全楼梯）
     assert j["decision"]["explain"]
     steps = j["steps"]
     assert steps >= 8

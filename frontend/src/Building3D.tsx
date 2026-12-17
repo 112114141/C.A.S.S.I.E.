@@ -248,6 +248,7 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard, 
   const w = floor.size_m?.w ?? 62.5
   const h = floor.size_m?.h ?? 34
   const rooms = floor.areas.filter((a) => a.type !== 'void' && a.box)
+  const elevs = rooms.filter((a) => a.type === 'elevator')
   const walls = useWalls(rooms, w, h)
   const onFloor = lines.filter((l) => l.points.some((p) => p.level === floor.level))
   const stairs = floor.nodes.filter((n) => n.type === 'stair')
@@ -299,6 +300,37 @@ function FloorModel({ floor, y, x = 0, cx, cz, active, lines, exitUtil, hazard, 
               <group position={[(b.x0 + b.x1) / 2 - cx, 0, Z((b.y0 + b.y1) / 2)]}>
                 <FloorText name={dispName(a.name)} people={a.people} typeCn={TYPE_CN[a.type] || a.type}
                            bw={bw} bh={bh} compact={bw < 3.4 || bh < 3.4} />
+              </group>
+            )}
+          </group>
+        )
+      })}
+
+      {/* 电梯封锁：红色覆盖 + 地面叉号 + 标签（禁止乘梯，改走安全楼梯） */}
+      {elevs.map((a) => {
+        const b = a.box!
+        const bw = Math.max(0.6, b.x1 - b.x0)
+        const bh = Math.max(0.6, b.y1 - b.y0)
+        const px = (b.x0 + b.x1) / 2 - cx
+        const pz = Z((b.y0 + b.y1) / 2)
+        const diag = Math.hypot(bw, bh) * 0.86
+        return (
+          <group key={`elev-${a.id}`}>
+            <mesh position={[px, 0.17, pz]}>
+              <boxGeometry args={[bw, 0.04, bh]} />
+              <meshStandardMaterial color="#ef4444" transparent opacity={0.5} />
+            </mesh>
+            <mesh position={[px, 0.24, pz]} rotation={[0, Math.PI / 4, 0]}>
+              <boxGeometry args={[diag, 0.08, 0.16]} />
+              <meshStandardMaterial color="#b91c1c" emissive="#b91c1c" emissiveIntensity={0.5} />
+            </mesh>
+            <mesh position={[px, 0.24, pz]} rotation={[0, -Math.PI / 4, 0]}>
+              <boxGeometry args={[diag, 0.08, 0.16]} />
+              <meshStandardMaterial color="#b91c1c" emissive="#b91c1c" emissiveIntensity={0.5} />
+            </mesh>
+            {active && (
+              <group position={[px, 0, pz]}>
+                <Label text="电梯封锁" color="#b91c1c" bg="rgba(254,226,226,.96)" height={1.7} y={2.4} />
               </group>
             )}
           </group>

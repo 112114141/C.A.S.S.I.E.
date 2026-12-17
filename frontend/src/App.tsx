@@ -304,6 +304,9 @@ export default function App() {
                 <FloorPlan2D frame={rtFrame} floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard} />
               </div>
             </SceneBoundary>
+            <div className="safety-banner" title="应急状态下电梯停用，请一律走安全楼梯">
+              🚫 本楼电梯已封锁 · 禁止乘坐电梯，请走安全楼梯
+            </div>
             {viewMode !== '2d' && (
               <div className="scene-hint">
                 当前 {selectedLevel}F（{detailTag}，* 为简化层）· 房间 {curFloor?.areas.length ?? '—'} · 楼梯 {stairCount} · 出口 {exitCount}
