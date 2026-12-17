@@ -61,6 +61,7 @@ export default function App() {
   const [voiceOn, setVoiceOn] = useState(true)
   const [cfgOpen, setCfgOpen] = useState(false)
   const [rtFrame, setRtFrame] = useState<any>(null)
+  const [rtPlan, setRtPlan] = useState<any>(null)
   const [hazardType, setHazardType] = useState<'fire' | 'panic' | 'gas' | 'explosion' | 'chemical'>('fire')
   const [viewMode, setViewMode] = useState<'focus' | 'stack' | '2d'>('focus')
   const [resetToken, setResetToken] = useState(0)
@@ -232,7 +233,7 @@ export default function App() {
   const state = status?.state || 'standby'
 
   const nodeIndex = useMemo(() => buildNodeIndex(venue), [venue])
-  const activePlan = plans ? plans[planKey] : null
+  const activePlan = (plans ? plans[planKey] : null) ?? rtPlan
   const activeLines = useMemo(() => planLines(activePlan, nodeIndex), [activePlan, nodeIndex])
   const exitColors = useMemo(() => exitColorMap(activePlan), [activePlan])
   const hazard = detail?.input
@@ -315,8 +316,8 @@ export default function App() {
                   <span key={id} className="legend-row">
                     <span className="dot" style={{ background: color }} />
                     {id.replace('exit_', '')}
-                    <b style={{ color: (activePlan.exit_utilization[id] ?? 0) > 0.9 ? '#fb7185' : '#34d399' }}>
-                      {((activePlan.exit_utilization[id] ?? 0) * 100).toFixed(0)}%
+                    <b style={{ color: (activePlan.exit_utilization?.[id] ?? 0) > 0.9 ? '#fb7185' : '#34d399' }}>
+                      {((activePlan.exit_utilization?.[id] ?? 0) * 100).toFixed(0)}%
                     </b>
                   </span>
                 ))}
@@ -432,7 +433,7 @@ export default function App() {
             </div>
           )}
 
-          <RealtimeCard onFrame={setRtFrame}
+          <RealtimeCard onFrame={(f, p) => { setRtFrame(f); if (p) setRtPlan(p) }}
             hazard={detail?.input ? {
               floor: detail.input.floor ?? 1,
               x: detail.input.location?.x ?? 0,

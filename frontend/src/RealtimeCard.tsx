@@ -7,7 +7,7 @@ interface Props {
   } | null
   crowdScale?: number
   floors?: number[]
-  onFrame?: (f: any) => void
+  onFrame?: (f: any, plan: any) => void
 }
 
 export default function RealtimeCard({ hazard, crowdScale = 1, floors, onFrame }: Props) {
@@ -31,7 +31,10 @@ export default function RealtimeCard({ hazard, crowdScale = 1, floors, onFrame }
     const t = setInterval(() => setIdx((i) => (i + 1) % data.frames.length), 350)
     return () => clearInterval(t)
   }, [playing, data])
-  useEffect(() => { onFrame?.(allFrames[idx] ?? null) }, [idx, data])
+  useEffect(() => {
+    const f = allFrames[idx] ?? null
+    onFrame?.(f, data ? { routes: data.routes ?? [], exit_utilization: f?.exit_utilization ?? {} } : null)
+  }, [idx, data])
   return (
     <div className="card rt">
       <div className="rt-head">

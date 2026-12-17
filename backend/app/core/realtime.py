@@ -92,6 +92,7 @@ def simulate(venue: Venue, hazard: Optional[dict] = None, crowd_scale: float = 1
     peak = max((f["exit_utilization"][e] for f in frames for e in f["exit_utilization"]), default=0.0)
     return {
         "frames": frames,
+        "routes": routes,
         "reassignments": reassignments,
         "summary": {
             "total_people": round(total),
