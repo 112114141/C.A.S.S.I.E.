@@ -178,7 +178,7 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 
 ## 6. 示例数据
 
-- `backend/app/data/venue_school.json`：12 层 / 500 节点 / 527 边 / 204 区域 / 4771 人；
+- `backend/app/data/venue_school.json`：12 层 / 500 节点 / 527 边 / 204 区域 / 4673 人；
   出口仅 1F 4 组（北门 480、大厅正门 400、东门 80、南门 80 人/分）；每层带 `detail_level`、`simplified`、
   `detail_note`、`fire_load_kg`、`nodes/edges/areas/hazards`。
 - 由 `backend/app/data/gen_venue_from_plans.py` 从 1F–4F 图纸派生（房间带/走廊带交替），
@@ -193,7 +193,7 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 - **SSE 断线** → `follow=1` 重连会重放已产生轨迹。
 - **人工确认超时** → 300s 后 `expired`，状态灯回 `standby`，不会永久挂起。
 - **重复事件串号** → workflow/agent 唯一 id + 跑完释放，工具注册 `refresh=True`。
-- **自测**：`cd backend && .venv\Scripts\python.exe -m pytest -q` → 37 passed, 1 skipped（约 11s）；
+- **自测**：`cd backend && .venv\Scripts\python.exe -m pytest -q` → 52 passed, 1 skipped（约 11s）；
   真机 LLM 链路 `CASSIE_LIVE_LLM=1` 单独跑。
 
 ## 8. 常见问题
@@ -220,7 +220,7 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 
 | 资产 | 类型 | 安装位置 | 验证 |
 |---|---|---|---|
-| `cassie-demo-panel` | 应用插件（侧栏 iframe 面板） | `~/.jiuwenswarm/application_plugins/cassie-demo-panel/` | 宿主 SDK 验证：`register_extensions` 成功、`FrontendContribution(render_mode=iframe, entrypoint=index.html)`、3 个 WS 方法注册成功 |
+| `cassie-app` | 标准 WorkSwarm 应用（入口 + 同源代理服务端） | 应用市场登记 `local-5249ea7557920c1566db1d7c` | 本机联调：status/代理/页面截图通过 |
 | `cassie-emergency-toolkit` | 能力扩展包（7 个 Tool） | `~/.jiuwenswarm/agent/workspace/plugins/plugin_packages/local/cassie-emergency-toolkit/`（marketplace `installed=true`） | 宿主 `openjiuwen.harness.resources.load_plugin_package` 解析成功（tools=7） |
 | `cassie-evacuation-expert` | 专家（agent_template） | `~/.jiuwenswarm/agent/workspace/plugins/agent_templates/local/cassie-evacuation-expert/` | 宿主 `import_agent_template` 成功 |
 | `cassie-emergency-command-team` | 专家团（agent_group，19 角色） | `~/.jiuwenswarm/.agent_teams/agent_groups/local/cassie-emergency-command-team/` | 宿主 `import_agent_group` 成功 |
@@ -236,7 +236,7 @@ epm.import_agent_template({"path": r"<repo>\ecosystem\experts\cassie-evacuation-
 epm.import_agent_group({"path": r"<repo>\ecosystem\agent-groups\cassie-emergency-command-team"})
 ```
 
-应用插件：把整个 `cassie-demo-panel/` 目录复制到 `~/.jiuwenswarm/application_plugins/`（宿主启动时扫描含 `extension.yaml` / `extension.py` 的子目录）。
+应用：在 WorkSwarm 应用市场登记 `ecosystem/workswarm-app/cassie-app/index.html`（或用 app-builder 的 publish 脚本），从市场启动。
 
 > **兼容性备注**：应用插件 SDK 的导入入口是 `jiuwenswarm.extensions.sdk`（转发到 `agent_gateway.extensions.sdk`）；
 > 不要写 `jiuwenswarm.extensions.sdk.application_plugin`（旧版子模块路径，本宿主没有，会 ImportError，宿主随后把插件目录
@@ -252,7 +252,7 @@ epm.import_agent_group({"path": r"<repo>\ecosystem\agent-groups\cassie-emergency
 
 ### 9.4 卸载
 
-删除上表对应目录（应用插件另删 `~/.jiuwenswarm/cassie-demo-panel.json` 配置），重启 WorkSwarm。
+应用：在应用市场下架/删除登记即可（不需要手工删目录）。
 
 ### 9.5 自包含与分发包（可发给别人）
 

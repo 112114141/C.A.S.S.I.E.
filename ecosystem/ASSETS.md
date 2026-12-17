@@ -11,7 +11,7 @@
 | `cassie-emergency-toolkit` | 插件 plugin（7 Tool） | `ecosystem/plugins/cassie-emergency-toolkit/` | 官方 `validate_plugin.py`：**L0/L1/L2 全 PASS（7 tools 热加载）** | **4 passed** | `examples/run_toolkit.py` 串联；算法与 core/Skill 一致 | 备稿 |
 | `cassie-evacuation-expert` | 专家 agent_template | `ecosystem/experts/cassie-evacuation-expert/` | 官方 `validate_template.py`：**L0/L1/L2 全 PASS** | 校验通过 | 研判 persona（威胁评估/分级/GB 50016）；可被专家团复用 | 备稿 |
 | `cassie-venue-connector` | 连接器 | `ecosystem/connectors/cassie-venue-connector/` | `convert.py`（草稿→标准 venue）+ 样例 | **2 passed** | 产出可被 `backend/core/venue.load_venue` 直接加载；喂 Skill/Plugin | 备稿 |
-| `cassie-demo-panel` | WorkSwarm 应用插件（application plugin） | `ecosystem/workswarm-app/cassie-demo-panel/` | extension.yaml + extension.py + frontend/dist（scaffold 生成后定制） | 结构校验 | WorkSwarm 侧栏内嵌本机 CASSIE；已装 `~/.jiuwenswarm/application_plugins/`（重启生效） | 备稿 + 本机已装 |
+| `cassie-app` | WorkSwarm 应用（标准应用形态） | `ecosystem/workswarm-app/cassie-app/` | index.html（meta/版本/图标）+ app_server.py（同源代理 + /_workswarm/status|shutdown）+ assets/app-icon.png | 文件结构 + 本机联调（status/代理/页面截图） | 从应用市场启动 CASSIE 决策台；已本机登记 app_id=local-5249ea7557920c1566db1d7c | 已登记 + 已联调 |
 | issue / PR 草案 | 文档 | `ecosystem/openjiuwen_issue_draft.md` | 目标仓 AtomGit `openJiuwen/agent-core` | — | 资源表串号 + 非主线程 loop + ToolCard name ASCII | **未提交**（用户要求先只备稿） |
 
 ## 校验命令速查
@@ -27,7 +27,7 @@ workswarm.exe <agent-group-creator>/scripts/register_group.py \
   D:/CodeArtsAgent/agent/cassie-demo/ecosystem/agent-groups/cassie-emergency-command-team --validate-only
 
 # 自测
-cd backend && .venv/Scripts/python.exe -m pytest -q                       # 主回归 37 passed, 1 skipped
+cd backend && .venv/Scripts/python.exe -m pytest -q                       # 主回归 52 passed, 1 skipped
 cd ecosystem/skills/cassie-evacuation-router && python -m pytest tests/test_skill.py -q   # 3 passed
 cd ecosystem/agent-groups/cassie-emergency-command-team && python -m pytest tests/test_team.py -q  # 3 passed
 cd ecosystem/plugins/cassie-emergency-toolkit && python -m pytest tests/test_toolkit.py -q # 4 passed
@@ -38,7 +38,7 @@ cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_co
 
 | 资产 | 安装位置 | 状态 |
 | --- | --- | --- |
-| `cassie-demo-panel` | `~/.jiuwenswarm/application_plugins/cassie-demo-panel/` | 已装；宿主 SDK 验证 register/contributions/WS 方法通过 |
+| `cassie-app` | 应用市场登记 `app_id=local-5249ea7557920c1566db1d7c`（v1.0.0） | 已登记；本机联调通过（status/代理/截图） |
 | `cassie-emergency-toolkit` | `~/.jiuwenswarm/agent/workspace/plugins/plugin_packages/local/cassie-emergency-toolkit/` | 已装；marketplace `installed=true`；`load_plugin_package` 解析 tools=7 |
 | `cassie-evacuation-expert` | `~/.jiuwenswarm/agent/workspace/plugins/agent_templates/local/cassie-evacuation-expert/` | 已装（`import_agent_template` 成功） |
 | `cassie-emergency-command-team` | `~/.jiuwenswarm/.agent_teams/agent_groups/local/cassie-emergency-command-team/` | 已装（`import_agent_group` 成功，19 角色） |
@@ -58,12 +58,12 @@ cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_co
 
 | zip | 文件数 | 大小 | 解压冒烟 |
 | --- | --- | --- | --- |
-| `cassie-evacuation-router.zip` | 12 | 33 KB | skill main=0.65414 risk=low |
-| `cassie-emergency-swarm.zip` | 3 | 7 KB | 文档型 |
-| `cassie-emergency-toolkit.zip` | 20 | 43 KB | `load_plugin_package` OK（7 tools） |
-| `cassie-evacuation-expert.zip` | 3 | 5 KB | manifest/persona ok |
-| `cassie-emergency-command-team.zip` | 51 | 56 KB | run_team 跑通，19 角色 |
-| `cassie-demo-panel.zip` | 4 | 7 KB | extension.yaml/extension.py/frontend 齐备 |
+| `cassie-evacuation-router.zip` | 16 | 39 KB | skill main=0.65414 risk=low（含 LICENSE/NOTICE/THIRD_PARTY/INSTALL） |
+| `cassie-emergency-swarm.zip` | 7 | 13 KB | 文档型（含许可文件） |
+| `cassie-emergency-toolkit.zip` | 24 | 49 KB | `load_plugin_package` OK（7 tools；含许可文件） |
+| `cassie-evacuation-expert.zip` | 7 | 11 KB | manifest/persona ok（含许可文件） |
+| `cassie-emergency-command-team.zip` | 55 | 61 KB | run_team 跑通，19 角色（含许可文件） |
+| `cassie-app.zip` | 6 | 13 KB | 标准应用（入口 + app_server + 图标；含许可文件） |
 
 每个 zip 内含 `INSTALL.md`；汇总见 `_dist_assets/MANIFEST.md`。
 

@@ -103,7 +103,7 @@ POST /api/events
 | 2D 平面 | 原生 SVG（`FloorPlan2D.tsx`） | 按图纸坐标绘制，**上北下南**与原疏散图同向；出口利用率百分比标在楼外 |
 | 轨迹 | SSE + `AgentTrace` | 每步含思考/工具/观察/时间，标题行带生态组件徽章 |
 | 语音 | 浏览器 `speechSynthesis` | 广播文案可重播（演示机需有中文语音包） |
-| 数据 | JSON（`backend/app/data/venue_school.json`） | 12 层 / 500 节点 / 527 边 / 204 区域 / 4771 人 |
+| 数据 | JSON（`backend/app/data/venue_school.json`） | 12 层 / 500 节点 / 527 边 / 204 区域 / 4673 人 |
 
 ## 6. 接口设计
 
@@ -130,7 +130,7 @@ cassie-demo/
 │  ├─ app/agents/{engine,cdm,flow,tools,trace,runtime}.py
 │  ├─ app/core/{orchestrator,pipeline,threat_model,graph,split_flow,risk_rules,venue,memory,drills}.py
 │  ├─ app/data/{venue_school.json,gen_venue_from_plans.py}
-│  ├─ tests/（34 passed，conftest 强制确定性引擎）
+│  ├─ tests/（52 passed，conftest 强制确定性引擎）
 │  ├─ Dockerfile   requirements.txt
 ├─ frontend/src/{App,AgentTrace,ConfirmDialog,Building3D,FloorPlan2D,DrillPanel,SceneBoundary,geometry,api}.tsx
 ├─ docs/（架构/技术/部署/事件链路/图纸提取/决策记录/参考资料）
