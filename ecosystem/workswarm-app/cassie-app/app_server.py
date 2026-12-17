@@ -18,7 +18,8 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+_HERE = Path(__file__).resolve().parent
+ROOT = _HERE if (_HERE / "index.html").is_file() else _HERE.parent
 BACKEND = os.environ.get("CASSIE_BACKEND", "http://127.0.0.1:8000").rstrip("/")
 HOST = os.environ.get("WORKSWARM_APP_HOST", "127.0.0.1")
 PORT = int(os.environ.get("WORKSWARM_APP_PORT", "18765"))
