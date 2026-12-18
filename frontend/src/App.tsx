@@ -63,6 +63,20 @@ export default function App() {
   const [rtFrame, setRtFrame] = useState<any>(null)
   const [rtPlan, setRtPlan] = useState<any>(null)
   const [pick, setPick] = useState<{ floor: number; x: number; y: number } | null>(null)
+  // 点选节流：同一时刻只允许一个事件在跑，且两次点选至少间隔 1.5s，避免连点刷出一串事件
+  const lastPickAt = useRef(0)
+  const runningRef = useRef(false)
+  runningRef.current = running
+  const throttled = useRef(false)
+  const handlePick = useCallback((floor: number, x: number, y: number) => {
+    if (runningRef.current || throttled.current) return
+    const now = Date.now()
+    if (now - lastPickAt.current < 1500) return
+    lastPickAt.current = now
+    throttled.current = true
+    window.setTimeout(() => { throttled.current = false }, 1500)
+    setPick({ floor, x, y })
+  }, [])
   const [hazardType, setHazardType] = useState<'fire' | 'panic' | 'gas' | 'explosion' | 'chemical'>('fire')
   const [viewMode, setViewMode] = useState<'focus' | 'stack' | '2d'>('focus')
   const [resetToken, setResetToken] = useState(0)
@@ -194,6 +208,8 @@ export default function App() {
       setError(String(e))
     } finally {
       setConfirmBusy(false)
+      // 确认/驳回后事件已离开 running，显式释放，避免后续点选被"运行中"挡住
+      setRunning(false)
     }
   }
 
@@ -211,6 +227,11 @@ export default function App() {
   useEffect(() => {
     if (detail?.state && ['dispatched', 'rejected', 'expired'].includes(detail.state)) {
       getHistory(5).then(setHistory).catch(() => undefined)
+    }
+    // 高风险事件停在 awaiting_confirm 时 SSE 不会结束 → running 会一直为 true，导致点选被节流挡住；
+    // 只要后端状态不再是 running，就释放"运行中"（确认/驳回后同理）。
+    if (detail?.state && detail.state !== 'running') {
+      setRunning(false)
     }
   }, [detail?.state])
 
@@ -301,12 +322,12 @@ export default function App() {
                             mode={viewMode === '2d' ? 'focus' : viewMode}
                             plan={activePlan} hazard={hazard}
                             paused={viewMode === '2d'} resetToken={resetToken}
-                            onPick={(x, y) => setPick({ floor: selectedLevel, x, y })} />
+                            onPick={(x, y) => handlePick(selectedLevel, x, y)} />
               </div>
               <div className={'view-layer' + (viewMode === '2d' ? '' : ' off')}>
                 <FloorPlan2D frame={rtFrame} floor={curFloor} lines={activeLines} plan={activePlan} hazard={hazard}
                   pick={pick && pick.floor === (curFloor?.level ?? selectedLevel) ? pick : null}
-                  onPick={(x, y) => setPick({ floor: curFloor?.level ?? selectedLevel, x, y })} />
+                  onPick={(x, y) => handlePick(curFloor?.level ?? selectedLevel, x, y)} />
               </div>
             </SceneBoundary>
             <div className="safety-banner" title="应急状态下电梯停用，请一律走安全楼梯">
