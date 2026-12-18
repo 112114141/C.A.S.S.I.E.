@@ -2,6 +2,7 @@
 
 > openJiuwen 智能体创新大赛 · 决赛 DEMO · 团队「四校联盟CASSIE」
 > 仓库：https://github.com/112114141/C.A.S.S.I.E.
+> 当前版本：**0.11.0-day11**（openjiuwen 0.1.22；含灾种参数化 / 实时分流 / 点选即决策 / Agent 对话）
 
 ## 简介
 C.A.S.S.I.E. 是多 Agent 协同的应急疏散中央决策中枢：实时感知 → 威胁评估 → 最优路线规划（含防踩踏分流 min-max）→ 风险分级（低风险自主执行 / 高风险主方案+2 备选+人工确认、决策权在人）→ 广播+推送 → DSM 记忆 → 自演进。
@@ -82,8 +83,8 @@ docker compose up -d --build        # 首次约 3–10 分钟（拉镜像 + 装�
 
 **Day10（2026-12-17）企业级运维**：健康探针 `/api/healthz` `/api/readyz` + Prometheus `/metrics` + 可选 Token 鉴权 + 结构化访问日志 + 请求体上限；`deploy/`（非 root prod compose / nginx TLS+SSE / systemd）、`scripts/backup_db.py`（在线备份+校验）、`scripts/stress_test.py`（≥20 事件压测）；3D 加俯视复位与点击房间详情；输入校验 400 加固。
 
-**Day6 完成（v0.6.0-day6）**：openjiuwen 0.1.22 真接入 —— `ReActAgent` 自主编排 6 个算法工具（回调采集思考与工具出入参）、
-`WorkflowAgent` 固定图 + 条件边、`ToolCard/LocalFunction` 9 张工具卡、`Runner` 资源管理；三级降级（ReAct → Workflow → 规则）
+**Day6 完成（v0.6.0-day6，历史记录）**：openjiuwen 0.1.22 真接入 —— `ReActAgent` 自主编排算法工具（现为 7 个，含实时分流）（回调采集思考与工具出入参）、
+`WorkflowAgent` 固定图 + 条件边、`ToolCard/LocalFunction` 工具卡（现为 7 张 + 3 个编排分支标记）、`Runner` 资源管理；三级降级（ReAct → Workflow → 规则）
 失败不污染轨迹、缺步补算如实标注；`POST /api/drills` 演练自演进（3 轮人流 + 复跑校验 + 无改善回滚）；
 前端轨迹带生态组件徽章、事件卡片显示「引擎 react · 工具调用 6 · 模型调用 7」、决策面板新增演练对比卡片。
 
