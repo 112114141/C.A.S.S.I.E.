@@ -34,12 +34,12 @@
 {
   "event_id": "...", "created_at": "...",
   "input":  { ... 事件回显 ... },
-  "threat": { "radius": 8.84, "affected": 9, "exposed": 55.0 },
+  "threat": { "radius": 8.84, "affected": 9, "exposed": 81.5 },
   "plans":  {
     "main": { "routes":[{"area_id","exit_id","path":[..],"time_min","people"}], "max_utilization", "exit_utilization", "est_total_time_min" },
     "alt1": { ... 单门集中（极端对比） ... },
     "alt2": { ... 就近分配（保守解） ... },
-    "initial_max_utilization": 1.038
+    "initial_max_utilization": 1.012
   },
   "risk":   { "level":"low|medium|high", "score", "confidence_pct", "nearest_exit_m", "rules":[...] }
 }

@@ -19,7 +19,8 @@ WORK = "C.A.S.S.I.E."
 PKG_NAME = f"DEMO-{TEAM}-{WORK}"
 
 DOCS = ["architecture.md", "technical_solution.md", "deployment.md", "operations.md",
-        "decisions.md", "events_pipeline.md", "floorplan_extraction.md", "references.md"]
+        "decisions.md", "events_pipeline.md", "floorplan_extraction.md", "references.md",
+        "reference_numbers.md"]
 MIN_DOC_BYTES = 2000
 MAX_VIDEO_BYTES = 500 * 1024 * 1024
 PPT_MIN_SLIDES, PPT_MAX_SLIDES = 10, 25

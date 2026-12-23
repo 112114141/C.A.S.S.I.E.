@@ -7,6 +7,10 @@
 ## 简介
 C.A.S.S.I.E. 是多 Agent 协同的应急疏散中央决策中枢：实时感知 → 威胁评估 → 最优路线规划（含防踩踏分流 min-max）→ 风险分级（低风险自主执行 / 高风险主方案+2 备选+人工确认、决策权在人）→ 广播+推送 → DSM 记忆 → 自演进。
 
+<img src="docs/architecture.svg" alt="CASSIE 架构总览（一图流）" width="100%">
+
+> 演示数值口径以 [`docs/reference_numbers.md`](docs/reference_numbers.md) 为准（由 `scripts/gen_reference_numbers.py` 用当前代码实跑生成，换算法后重新生成）。
+
 ## 目录结构
 - `backend/` FastAPI + openjiuwen（agent-core）+ SQLite
 - `frontend/` Vite + React + TypeScript + Three.js（@react-three/fiber / drei）
@@ -20,9 +24,23 @@ C.A.S.S.I.E. 是多 Agent 协同的应急疏散中央决策中枢：实时感知
 ## 提交包说明（复赛要求）
 
 按复赛规则，**提交的作品包不含任何代码类文件**；全部源码、配置与构建脚本统一托管在本 GitHub 仓库。
-提交包仅含：`README.md` / `docs/`（8 篇文档）/ `ecosystem/ASSETS.md` 与 `ecosystem_report.md` / `deploy/README.md` /
+提交包仅含：`README.md` / `docs/`（9 篇文档，含 `reference_numbers.md` 权威数值表）/ `ecosystem/ASSETS.md` 与 `ecosystem_report.md` / `deploy/README.md` /
 `presentation/defense.pptx` / `demo/demo_video.mp4` / `demo/screenshots/`（15 张）/ `SOURCE_CODE.md`（源码仓库地址与目录映射）/ 许可文件。
 生态资产（Skill / SwarmSkill / 插件 / 专家 / 专家团 / 连接器 / 应用）可通过包内 `ecosystem/ASSETS.md` 的仓库路径获取，并另在 Agentic Hub 上传。
+
+## 60 秒出结果（最短路径）
+
+```bash
+# 1) 后端（无模型也能完整演示：自动走 WorkflowAgent + 规则，数值不减）
+cd backend && python -m venv .venv && .venv\Scripts\activate && pip install -r requirements.txt
+copy .env.example .env && uvicorn app.main:app --port 8000
+
+# 2) 另开终端构建前端
+cd frontend && npm install && npm run build
+
+# 3) 浏览器打开 http://127.0.0.1:8000/ → 点「场景B 2F机房火灾」→ 看轨迹 / 3D / 2D / 实时分流 / 人工确认
+```
+> Windows 用 `copy`，macOS/Linux 用 `cp`。期望结果见 `docs/reference_numbers.md`（B：主方案 0.816、high、人工确认）。
 
 ## 运行（快速开始）
 
@@ -111,7 +129,7 @@ Day5：前端事件链路 UI（场景 A/B、AgentTrace 实时轨迹、高风险�
   爆炸（瞬时冲击 R0=14m）、化学品泄漏（R0=16m/15min）；风险权重与广播指引也按灾种分支（毒气“上风向/防毒面具”、爆炸“防二次爆炸”等）。
 - **实时分流**：`POST /api/algo/realtime` 按 30s 推进——区域按“剩余/预计时间”释放（前 1 分钟渐入、单区域门限 40 人/分），
   出口按容量限流排队，某出口利用率 > 0.9 时把最慢的大区域转给最空出口；输出逐帧利用率/剩余/再分配事件，人数守恒。
-  示例：场景 A 1425 人 → 100% 疏散、再分配 4 次（静态方案 0.654）；场景 B 2194 人 → 100%、再分配 7 次（静态 0.816）。
+  示例：场景 A 1425 人 → 100% 疏散、再分配 4 次（静态方案 0.654）；场景 B 940 人 → 100%、再分配 7 次（静态 0.816）。
 
 ## 稳定性
 - 30 分钟压测：20/20 事件成功、P95 3.1s、无崩溃（`stress_logs/` 留证）。

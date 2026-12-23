@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7a8794"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="800" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#0f3d5c">C.A.S.S.I.E. 系统架构总览</text>
+  <text x="600" y="62" text-anchor="middle" font-size="13" fill="#66717d">多 Agent 协同 · 应急疏散中央自主决策服务系统　（openJiuwen 决赛 DEMO · 四校联盟CASSIE）</text>
+
+  <!-- Layer 1 前端 -->
+  <rect x="40" y="82" width="1120" height="118" rx="12" fill="#eef4f8" stroke="#c7d8e6"/>
+  <text x="58" y="106" font-size="14" font-weight="700" fill="#1f6fb2">① 前端（React 19 + TypeScript + Three.js / r3f）　同源单端口 http://127.0.0.1:8000</text>
+  <g font-size="12.5" fill="#123">
+    <rect x="60"  y="120" width="160" height="62" rx="8" fill="#ffffff" stroke="#b9cfe0"/><text x="140" y="147" text-anchor="middle">3D 沙盘 Building3D</text><text x="140" y="165" text-anchor="middle" fill="#5b6b7a" font-size="11">单层/分层/流动点</text>
+    <rect x="232" y="120" width="150" height="62" rx="8" fill="#ffffff" stroke="#b9cfe0"/><text x="307" y="147" text-anchor="middle">2D 平面 FloorPlan2D</text><text x="307" y="165" text-anchor="middle" fill="#5b6b7a" font-size="11">上北下南·点选事故</text>
+    <rect x="394" y="120" width="140" height="62" rx="8" fill="#ffffff" stroke="#b9cfe0"/><text x="464" y="147" text-anchor="middle">EventEditor</text><text x="464" y="165" text-anchor="middle" fill="#5b6b7a" font-size="11">灾种/楼层/严重度/人流</text>
+    <rect x="546" y="120" width="140" height="62" rx="8" fill="#ffffff" stroke="#b9cfe0"/><text x="616" y="147" text-anchor="middle">RealtimeCard</text><text x="616" y="165" text-anchor="middle" fill="#5b6b7a" font-size="11">实时分流·时间轴</text>
+    <rect x="698" y="120" width="130" height="62" rx="8" fill="#ffffff" stroke="#b9cfe0"/><text x="763" y="147" text-anchor="middle">AgentChat</text><text x="763" y="165" text-anchor="middle" fill="#5b6b7a" font-size="11">Agent 对话面板</text>
+    <rect x="840" y="120" width="130" height="62" rx="8" fill="#ffffff" stroke="#b9cfe0"/><text x="905" y="147" text-anchor="middle">SettingsModal</text><text x="905" y="165" text-anchor="middle" fill="#5b6b7a" font-size="11">模型/API Key（本机）</text>
+    <rect x="982" y="120" width="158" height="62" rx="8" fill="#ffffff" stroke="#b9cfe0"/><text x="1061" y="147" text-anchor="middle">AgentTrace / 确认弹窗</text><text x="1061" y="165" text-anchor="middle" fill="#5b6b7a" font-size="11">轨迹·HITL 主/备选</text>
+  </g>
+
+  <line x1="600" y1="200" x2="600" y2="232" stroke="#7a8794" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="612" y="221" font-size="11" fill="#7a8794">HTTP / SSE</text>
+
+  <!-- Layer 2 API -->
+  <rect x="40" y="234" width="1120" height="96" rx="12" fill="#eef7f1" stroke="#c2e0d2"/>
+  <text x="58" y="258" font-size="14" font-weight="700" fill="#1f8a5b">② API 层（FastAPI，同端口提供 /api/* 与 /docs）</text>
+  <g font-size="12.5" fill="#123">
+    <rect x="60"  y="270" width="220" height="46" rx="8" fill="#ffffff" stroke="#bfe0cf"/><text x="170" y="298" text-anchor="middle">/api/events · /stream(SSE)</text>
+    <rect x="292" y="270" width="240" height="46" rx="8" fill="#ffffff" stroke="#bfe0cf"/><text x="412" y="298" text-anchor="middle">/api/algo/{threat,risk,routes,plans,realtime}</text>
+    <rect x="544" y="270" width="150" height="46" rx="8" fill="#ffffff" stroke="#bfe0cf"/><text x="619" y="298" text-anchor="middle">/api/config（本机）</text>
+    <rect x="706" y="270" width="150" height="46" rx="8" fill="#ffffff" stroke="#bfe0cf"/><text x="781" y="298" text-anchor="middle">/api/drills</text>
+    <rect x="868" y="270" width="272" height="46" rx="8" fill="#ffffff" stroke="#bfe0cf"/><text x="1004" y="298" text-anchor="middle">/api/history · /api/status · /healthz</text>
+  </g>
+
+  <line x1="600" y1="330" x2="600" y2="362" stroke="#7a8794" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3 编排 -->
+  <rect x="40" y="364" width="1120" height="96" rx="12" fill="#fdf3e8" stroke="#f0d8bb"/>
+  <text x="58" y="388" font-size="14" font-weight="700" fill="#c47a1b">③ Agent 编排层（openJiuwen agent-core · 三档可降级）</text>
+  <g font-size="12.5" fill="#123">
+    <rect x="60"  y="400" width="250" height="46" rx="8" fill="#ffffff" stroke="#f0d8bb"/><text x="185" y="428" text-anchor="middle">ReActAgent（模型自主循环调工具）</text>
+    <rect x="330" y="400" width="230" height="46" rx="8" fill="#ffffff" stroke="#f0d8bb"/><text x="445" y="428" text-anchor="middle">WorkflowAgent（固定步骤编排）</text>
+    <rect x="580" y="400" width="180" height="46" rx="8" fill="#ffffff" stroke="#f0d8bb"/><text x="670" y="428" text-anchor="middle">规则引擎（无模型兜底）</text>
+    <rect x="780" y="400" width="360" height="46" rx="8" fill="#ffffff" stroke="#f0d8bb"/><text x="960" y="428" text-anchor="middle">HITL：低风险自主下发 / 高风险主方案+2备选+人工确认</text>
+  </g>
+
+  <line x1="600" y1="460" x2="600" y2="492" stroke="#7a8794" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4 算法核心 -->
+  <rect x="40" y="494" width="1120" height="112" rx="12" fill="#eaf3ee" stroke="#bfe3cf"/>
+  <text x="58" y="518" font-size="14" font-weight="700" fill="#1f8a5b">④ 算法内核（确定性，与模型无关，数值可复现 ← docs/reference_numbers.md）</text>
+  <g font-size="12.5" fill="#123" text-anchor="middle">
+    <rect x="60"  y="532" width="188" height="58" rx="8" fill="#ffffff" stroke="#bfe3cf"/><text x="154" y="558">感知 perception</text><text x="154" y="576" fill="#5b6b7a" font-size="11">场所/楼层/人数/出口</text>
+    <rect x="262" y="532" width="188" height="58" rx="8" fill="#ffffff" stroke="#bfe3cf"/><text x="356" y="558">威胁 threat</text><text x="356" y="576" fill="#5b6b7a" font-size="11">5 灾种参数化·危险半径</text>
+    <rect x="464" y="532" width="188" height="58" rx="8" fill="#ffffff" stroke="#bfe3cf"/><text x="558" y="558">路线 routes</text><text x="558" y="576" fill="#5b6b7a" font-size="11">多源 Dijkstra</text>
+    <rect x="666" y="532" width="188" height="58" rx="8" fill="#ffffff" stroke="#bfe3cf"/><text x="760" y="558">分流 split_flow</text><text x="760" y="576" fill="#5b6b7a" font-size="11">min-max 防踩踏·每出口保底</text>
+    <rect x="868" y="532" width="272" height="58" rx="8" fill="#ffffff" stroke="#bfe3cf"/><text x="1004" y="558">分级 risk + 实时再分配 realtime</text><text x="1004" y="576" fill="#5b6b7a" font-size="11">level/score/置信度·帧级仿真</text>
+  </g>
+
+  <line x1="600" y1="606" x2="600" y2="638" stroke="#7a8794" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 5 数据与生态 -->
+  <rect x="40" y="640" width="548" height="128" rx="12" fill="#f1eefc" stroke="#d7cdf2"/>
+  <text x="58" y="664" font-size="14" font-weight="700" fill="#6b46c1">⑤ 数据</text>
+  <g font-size="12.5" fill="#123">
+    <rect x="60" y="676" width="240" height="44" rx="8" fill="#ffffff" stroke="#d7cdf2"/><text x="180" y="703" text-anchor="middle">SQLite（事件/轨迹/审计）</text>
+    <rect x="316" y="676" width="252" height="44" rx="8" fill="#ffffff" stroke="#d7cdf2"/><text x="442" y="703" text-anchor="middle">venue_school.json（12层 500节点 4771人）</text>
+    <text x="60" y="744" font-size="11.5" fill="#5b6b7a">真实平面图不入库（隐私合规），仅提交派生 JSON</text>
+  </g>
+
+  <rect x="612" y="640" width="548" height="128" rx="12" fill="#eef4f8" stroke="#c7d8e6"/>
+  <text x="630" y="664" font-size="14" font-weight="700" fill="#1f6fb2">⑥ 生态资产（Agentic Hub 上传）</text>
+  <g font-size="12" fill="#123" text-anchor="middle">
+    <rect x="630" y="676" width="118" height="40" rx="8" fill="#ffffff" stroke="#c7d8e6"/><text x="689" y="701">Skill</text>
+    <rect x="756" y="676" width="118" height="40" rx="8" fill="#ffffff" stroke="#c7d8e6"/><text x="815" y="701">SwarmSkill</text>
+    <rect x="882" y="676" width="118" height="40" rx="8" fill="#ffffff" stroke="#c7d8e6"/><text x="941" y="701">插件(7 tools)</text>
+    <rect x="1008" y="676" width="132" height="40" rx="8" fill="#ffffff" stroke="#c7d8e6"/><text x="1074" y="701">专家/专家团(19)</text>
+    <rect x="630" y="722" width="240" height="36" rx="8" fill="#ffffff" stroke="#c7d8e6"/><text x="750" y="745">连接器 · venue 草稿→标准 JSON</text>
+    <rect x="882" y="722" width="258" height="36" rx="8" fill="#ffffff" stroke="#c7d8e6"/><text x="1011" y="745">应用 cassie-app（标准应用 v1.0.1）</text>
+  </g>
+</svg>
