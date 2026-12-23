@@ -26,6 +26,7 @@ ASSETS = [
     ("cassie-evacuation-expert", "ecosystem/experts/cassie-evacuation-expert", "expert"),
     ("cassie-emergency-command-team", "ecosystem/agent-groups/cassie-emergency-command-team", "group"),
     ("cassie-app", "ecosystem/workswarm-app/cassie-app", "app"),
+    ("floorplan-to-building-model", "ecosystem/skills/floorplan-to-building-model", "floorplan"),
 ]
 
 INSTALL = {
@@ -70,6 +71,12 @@ epm.import_agent_group({"path": r"<解压目录>/cassie-emergency-command-team"}
 2. 在 WorkSwarm 应用市场登记该应用（入口 `index.html`；或用 app-builder 的 publish 脚本登记）。
 3. 从市场启动：`app_server.py` 读取 `WORKSWARM_APP_HOST/PORT`，把 `/api/*`、`/cassie/*`、`/assets/*` 同源代理到后端；
    停止时走 `POST /_workswarm/shutdown`。仅依赖 Python 标准库，无需 npm。
+""",
+    "floorplan": """# 安装（Skill：平面图 → 楼体模型）
+1. 解压到 `~/.jiuwenswarm/agent/workspace/skills/floorplan-to-building-model/`
+2. 重启 WorkSwarm（或新开对话）
+3. 提供楼层平面图（图片 / PDF）与层数，按 SKILL.md 输出标准 venue JSON 并可生成 2D / 3D 视图
+自包含：`scripts/`（gen_venue_template.py / validate_venue.py / render_preview.html）+ `references/` + `assets/icon.png`
 """,
 }
 
@@ -122,6 +129,11 @@ def smoke(kind: str, work: Path, py: str, ws: str) -> str:
         ok = ((work / "index.html").is_file() and (work / "app_server.py").is_file()
               and (work / "assets" / "app-icon.png").is_file())
         return f"app files ok={ok} (标准应用: 入口+服务端+图标)"
+    if kind == "floorplan":
+        ok = ((work / "scripts" / "gen_venue_template.py").is_file()
+              and (work / "scripts" / "validate_venue.py").is_file()
+              and (work / "assets" / "icon.png").is_file())
+        return f"floorplan files ok={ok} (模板生成+校验+图标)"
     return "docs only"
 
 

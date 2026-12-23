@@ -60,6 +60,7 @@ class DecisionRun:
         self.routes_obs: Optional[dict] = None
         self.plans: Optional[dict] = None
         self.risk_info: Optional[dict] = None
+        self.realtime_info: Optional[dict] = None
         self.people = 0.0
         self.nearest_exit_m = 0.0
         self.done: List[str] = []
@@ -105,6 +106,9 @@ class DecisionRun:
             "radius": round(th["radius"], 2),
             "affected_nodes": len(th["affected_nodes"]),
             "exposed_people": round(th["exposed_people"], 1),
+            "hazard_type": th.get("hazard_type"),
+            "profile": th.get("profile"),
+            "r0": th.get("r0"),
         }
         self._mark("threat")
         return self.threat_info
@@ -141,6 +145,22 @@ class DecisionRun:
                 "est_total_time_min": round(main["est_total_time_min"], 2),
                 "exit_utilization": {k: round(v, 3) for k, v in main["exit_utilization"].items()}}
 
+    def step_realtime(self) -> dict:
+        """实时人流分流（Agent 的第 6 个工具）：时间推进 + 拥堵反馈再分配。"""
+        if self.realtime_info is not None:
+            return self.realtime_info
+        from .realtime import simulate
+
+        if not self.plans or self.plans.get("main") is None:
+            self.step_flow()
+        res = simulate(self.venue, self.hz, crowd_scale=self.crowd, floors=self.win, step_s=30)
+        self.realtime_info = {
+            "summary": res["summary"],
+            "frames": res["frames"],
+            "reassignments": res["reassignments"],
+        }
+        return self.realtime_info
+
     def step_risk(self) -> dict:
         if self.risk_info is not None:
             return self.risk_info
@@ -160,9 +180,11 @@ class DecisionRun:
         exposed_ratio = min(1.0, self.threat_info["exposed_people"] / max(1.0, self.people))
         risk = evaluate_risk(self.hz["severity"], min(1.0, density / 1.0), exposed_ratio,
                              min(1.0, nearest_exit / 50.0),
-                             crowd_density=density, nearest_exit_dist_m=nearest_exit)
+                             crowd_density=density, nearest_exit_dist_m=nearest_exit,
+                             hazard_type=self.hz.get("type"))
         self.nearest_exit_m = nearest_exit
         self.risk_info = {"level": risk["level"], "score": round(risk["score"], 3),
+                          "hazard_type": self.hz.get("type"),
                           "confidence": risk["confidence"],
                           "confidence_pct": risk["confidence_pct"],
                           "nearest_exit_m": round(nearest_exit, 1),
@@ -183,11 +205,23 @@ class DecisionRun:
                 exits_used.append(nm)
         floors_cn = "、".join(f"{f}层" for f in self.win)
         exit_txt = "、".join(exits_used) if exits_used else "就近安全出口"
+        guide = {
+            "fire": ("弯腰低姿、湿毛巾捂口鼻，禁止返回取物；"
+                     "其余楼层保持原地、关闭防火门，等待进一步指令。"),
+            "gas": ("立即向上风向/侧向撤离，佩戴防毒面具或湿毛巾捂口鼻；关闭门窗、切断气源，"
+                    "严禁开关电器与使用明火，禁止进入低洼与下风区域；其余楼层关门闭窗待援。"),
+            "chemical": ("远离泄漏源、向上风向撤离，避免皮肤接触与吸入，脱去污染衣物；"
+                         "禁止进入排水沟与低洼处，封控下风区域；其余楼层关门闭窗待援。"),
+            "explosion": ("远离玻璃幕墙与外墙，防范二次爆炸与坠物，沿承重结构内侧低姿快速撤离；"
+                          "其余楼层避开门窗待援。"),
+            "panic": ("停止拥挤、保持间距，听从引导单向疏散，严禁逆行或弯腰捡拾物品；"
+                      "前方有人跌倒时大声示警并护住头部；其余楼层停止涌入。"),
+        }
+        tip = guide.get(str(self.hz.get("type", "fire")), guide["fire"])
+        elev = "本楼电梯已封锁，禁止乘坐电梯，请沿安全楼梯有序撤离；"
         return (f"【CASSIE 应急广播】{self.venue.name}{self.floor}层{self.room}发生{self.type_cn}，"
                 f"危险半径约 {self.threat_info['radius']:.0f}m。"
-                f"{floors_cn}人员请立即沿疏散指示从{exit_txt}有序撤离："
-                f"弯腰低姿、湿毛巾捂口鼻，禁止乘坐电梯、禁止返回取物；"
-                f"其余楼层保持原地、关闭防火门，等待进一步指令。"
+                f"{floors_cn}人员请立即沿疏散指示从{exit_txt}有序撤离：{elev}{tip}"
                 f"（风险等级：{self.risk_info['level']}，"
                 f"预计疏散 {main.get('est_total_time_min', 0):.1f} 分钟）")
 
@@ -232,9 +266,13 @@ class DecisionRun:
                       "hazard_room": self.room},
             "threat": {"radius": self.threat_info["radius"],
                        "affected": self.threat_info["affected_nodes"],
-                       "exposed": self.threat_info["exposed_people"]},
+                       "exposed": self.threat_info["exposed_people"],
+                       "hazard_type": self.threat_info.get("hazard_type"),
+                       "profile": self.threat_info.get("profile"),
+                       "r0": self.threat_info.get("r0")},
             "plans": {"main": self.plans["main"], "alt1": self.plans["alt1"],
                       "alt2": self.plans["alt2"],
                       "initial_max_utilization": self.plans["initial_max_utilization"]},
             "risk": self.risk_info,
+            "realtime": self.realtime_info,
         }
