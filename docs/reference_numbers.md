@@ -1,6 +1,6 @@
 # CASSIE 权威数值表（自动生成，勿手改）
 
-> 生成脚本：`scripts/gen_reference_numbers.py`　｜　代码提交：`d26011d`
+> 生成脚本：`scripts/gen_reference_numbers.py`　｜　代码提交：`57b50bf`
 
 > 所有对外文档引用的演示数值以本表为准；数值由当前代码实跑得出，换算法后请重新生成。
 
