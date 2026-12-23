@@ -40,7 +40,7 @@ FORBIDDEN_NAMES = {
     "requirements.txt", "pyproject.toml", "setup.py", "makefile", "procfile",
 }
 # 允许的扩展名白名单（文档 / 演示 / 媒体 / 许可）
-ALLOWED_EXT = {".md", ".pptx", ".mp4", ".jpg", ".jpeg", ".png", ""}
+ALLOWED_EXT = {".md", ".pptx", ".mp4", ".jpg", ".jpeg", ".png", ".svg", ""}
 
 # 生态资产哨兵：缺一项就报 MISSING_ASSET（资产备稿随提交包一起交付）
 ASSET_SENTINELS = [
@@ -74,6 +74,8 @@ def collect_files() -> list[tuple[str, Path]]:
                                      ("THIRD_PARTY.md", REPO / "THIRD_PARTY.md")]
     for d in DOCS:
         items.append((f"docs/{d}", REPO / "docs" / d))
+    # README 内嵌的架构图（图像资产，非代码）
+    items.append(("docs/architecture.svg", REPO / "docs" / "architecture.svg"))
     # 生态资产说明（仅 Markdown 文档，资产源码见仓库）
     items.append(("ecosystem/ASSETS.md", REPO / "ecosystem" / "ASSETS.md"))
     items.append(("ecosystem/ecosystem_report.md", REPO / "ecosystem" / "ecosystem_report.md"))
