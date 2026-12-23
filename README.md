@@ -17,6 +17,13 @@ C.A.S.S.I.E. 是多 Agent 协同的应急疏散中央决策中枢：实时感知
 - `demo/` 演示视频与截图
 - `presentation/` 答辩 PPT
 
+## 提交包说明（复赛要求）
+
+按复赛规则，**提交的作品包不含任何代码类文件**；全部源码、配置与构建脚本统一托管在本 GitHub 仓库。
+提交包仅含：`README.md` / `docs/`（8 篇文档）/ `ecosystem/ASSETS.md` 与 `ecosystem_report.md` / `deploy/README.md` /
+`presentation/defense.pptx` / `demo/demo_video.mp4` / `demo/screenshots/`（15 张）/ `SOURCE_CODE.md`（源码仓库地址与目录映射）/ 许可文件。
+生态资产（Skill / SwarmSkill / 插件 / 专家 / 专家团 / 连接器 / 应用）可通过包内 `ecosystem/ASSETS.md` 的仓库路径获取，并另在 Agentic Hub 上传。
+
 ## 运行（快速开始）
 
 **演示 / 评委（单端口，推荐）**
