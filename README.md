@@ -98,7 +98,7 @@ docker compose up -d --build        # 首次约 3–10 分钟（拉镜像 + 装�
 Day5：前端事件链路 UI（场景 A/B、AgentTrace 实时轨迹、高风险确认弹窗三方案对比、广播+语音、决策解释、历史参照、状态灯）
 + 3D/2D 疏散可视化；Day1–4：算法库（危险半径/Dijkstra/min-max 分流/风险分级）、12 层场所数据、SQLite 四层记忆、事件状态机与 SSE。
 
-测试：`pytest` **52 passed, 1 skipped**（默认走确定性引擎，约 11s 可重复）；真机 LLM 链路
+测试：`pytest` **57 passed, 1 skipped**（默认走确定性引擎，约 11s 可重复）；真机 LLM 链路
 `CASSIE_LIVE_LLM=1 pytest tests/test_react_live.py`（约 78s）。
 已知限制与后续规划见 `docs/technical_solution.md §9`；可视化观感仍在打磨（已列入 backlog）。
 ## 示例数据

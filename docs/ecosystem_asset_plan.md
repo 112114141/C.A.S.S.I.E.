@@ -139,7 +139,7 @@ ecosystem/plugins/cassie-emergency-toolkit/
 - `ecosystem/ASSETS.md`：资产名/类型/路径/规范/集成点/测试命令/验收结论/发布状态（备稿）。
 - `ecosystem_report.md` 二、生态贡献：逐资产登记（功能/适用场景/复用价值/路径/使用说明）。
 - `scripts/make_submission.py`：增加存在性 + 自测校验（skill tests、toolkit imports、team validate-only）。
-- 全量回归：`pytest`（backend 52 passed 保持）、各资产自测、前端 build。
+- 全量回归：`pytest`（backend 57 passed 保持）、各资产自测、前端 build。
 
 ## 7. 边界（不做 / 需确认）
 

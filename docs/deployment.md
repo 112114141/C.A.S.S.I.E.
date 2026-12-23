@@ -178,7 +178,7 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 
 ## 6. 示例数据
 
-- `backend/app/data/venue_school.json`：12 层 / 500 节点 / 527 边 / 204 区域 / 4673 人；
+- `backend/app/data/venue_school.json`：12 层 / 500 节点 / 527 边 / 204 区域 / 4771 人；
   出口仅 1F 4 组（北门 480、大厅正门 400、东门 80、南门 80 人/分）；每层带 `detail_level`、`simplified`、
   `detail_note`、`fire_load_kg`、`nodes/edges/areas/hazards`。
 - 由 `backend/app/data/gen_venue_from_plans.py` 从 1F–4F 图纸派生（房间带/走廊带交替），
@@ -193,7 +193,7 @@ curl -X POST http://127.0.0.1:8000/api/drills -H "Content-Type: application/json
 - **SSE 断线** → `follow=1` 重连会重放已产生轨迹。
 - **人工确认超时** → 300s 后 `expired`，状态灯回 `standby`，不会永久挂起。
 - **重复事件串号** → workflow/agent 唯一 id + 跑完释放，工具注册 `refresh=True`。
-- **自测**：`cd backend && .venv\Scripts\python.exe -m pytest -q` → 52 passed, 1 skipped（约 11s）；
+- **自测**：`cd backend && .venv\Scripts\python.exe -m pytest -q` → 57 passed, 1 skipped（约 11s）；
   真机 LLM 链路 `CASSIE_LIVE_LLM=1` 单独跑。
 
 ## 8. 常见问题

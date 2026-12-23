@@ -66,7 +66,7 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
 - 真机 ReAct（本机 DeepSeek 网关）：一次事件 **10 步、工具调用 6 次、模型调用 7 次**，无补算步，`degraded=false`；
   轨迹第 1–7 步组件标 `ReActAgent`，第 6 步 `branch_decision`、第 7 步 `auto_dispatch` 走分支。
 - 降级（`CASSIE_NO_LLM=true`）：同一事件 11 步，前 8 步组件标 `WorkflowAgent`，数值与真机一致。
-- 回归：`pytest` **52 passed, 1 skipped**（默认走确定性引擎，7.9s 可重复）；真机链路
+- 回归：`pytest` **57 passed, 1 skipped**（默认走确定性引擎，7.9s 可重复）；真机链路
   `CASSIE_LIVE_LLM=1 pytest tests/test_react_live.py` **1 passed in 78s**。
 - 演练：3 轮（×1.0/×1.25/×1.5）最大出口利用率 0.900→0.897（1F，-0.33%，R2 因参数场景级而上升已在 UI 明示）；
   3F 场景曾达 **0.898→0.885（-1.45%，均值 -2.24%）**，演进两处出口并保留。
@@ -113,7 +113,7 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
   —— `convert.py` 草稿 JSON → CASSIE 标准 venue（校验节点唯一/边端点/楼层/人数并补默认值）；**2 passed**，产出可被 `load_venue` 直接加载。
 - **WorkSwarm 应用 `cassie-app`（标准应用形态：把 DEMO 装进比赛平台）**：
   `ecosystem/workswarm-app/cassie-app/` —— 入口页 + 同源代理服务端（`/_workswarm/status|shutdown`），
-  已本机应用市场登记（`app_id=local-5249ea7557920c1566db1d7c`，v1.0.0）
+  已本机应用市场登记（`app_id=local-5249ea7557920c1566db1d7c`，v1.0.1）
   （iframe + WS 后端健康探测 + 可配后端地址 + 未启动时给 Docker/uvicorn 指引）；已安装到
   `~/.jiuwenswarm/application_plugins/`（重启生效），源码随提交包备稿。
 - **资产登记表**：`ecosystem/ASSETS.md`（每个资产的路径/规范校验/自测/集成点/发布状态一览）。

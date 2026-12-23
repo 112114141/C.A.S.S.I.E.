@@ -27,7 +27,7 @@ workswarm.exe <agent-group-creator>/scripts/register_group.py \
   D:/CodeArtsAgent/agent/cassie-demo/ecosystem/agent-groups/cassie-emergency-command-team --validate-only
 
 # 自测
-cd backend && .venv/Scripts/python.exe -m pytest -q                       # 主回归 52 passed, 1 skipped
+cd backend && .venv/Scripts/python.exe -m pytest -q                       # 主回归 57 passed, 1 skipped
 cd ecosystem/skills/cassie-evacuation-router && python -m pytest tests/test_skill.py -q   # 3 passed
 cd ecosystem/agent-groups/cassie-emergency-command-team && python -m pytest tests/test_team.py -q  # 3 passed
 cd ecosystem/plugins/cassie-emergency-toolkit && python -m pytest tests/test_toolkit.py -q # 4 passed
@@ -38,7 +38,7 @@ cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_co
 
 | 资产 | 安装位置 | 状态 |
 | --- | --- | --- |
-| `cassie-app` | 应用市场登记 `app_id=local-5249ea7557920c1566db1d7c`（v1.0.0） | 已登记；本机联调通过（status/代理/截图） |
+| `cassie-app` | 应用市场登记 `app_id=local-5249ea7557920c1566db1d7c`（v1.0.1） | 已登记；本机联调通过（status/代理/截图） |
 | `cassie-emergency-toolkit` | `~/.jiuwenswarm/agent/workspace/plugins/plugin_packages/local/cassie-emergency-toolkit/` | 已装；marketplace `installed=true`；`load_plugin_package` 解析 tools=7 |
 | `cassie-evacuation-expert` | `~/.jiuwenswarm/agent/workspace/plugins/agent_templates/local/cassie-evacuation-expert/` | 已装（`import_agent_template` 成功） |
 | `cassie-emergency-command-team` | `~/.jiuwenswarm/.agent_teams/agent_groups/local/cassie-emergency-command-team/` | 已装（`import_agent_group` 成功，19 角色） |
@@ -56,24 +56,25 @@ cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_co
 
 **分发包（本机打包，未发布 Hub）**：`python scripts/pack_assets.py` → `../_dist_assets/`：
 
-| zip | 文件数 | 大小 | 解压冒烟 |
+| zip | 源文件数 | 大小 | 解压冒烟 |
 | --- | --- | --- | --- |
-| `cassie-evacuation-router.zip` | 16 | 39 KB | skill main=0.65414 risk=low（含 LICENSE/NOTICE/THIRD_PARTY/INSTALL） |
-| `cassie-emergency-swarm.zip` | 7 | 13 KB | 文档型（含许可文件） |
-| `cassie-emergency-toolkit.zip` | 24 | 49 KB | `load_plugin_package` OK（7 tools；含许可文件） |
-| `cassie-evacuation-expert.zip` | 7 | 11 KB | manifest/persona ok（含许可文件） |
-| `cassie-emergency-command-team.zip` | 55 | 61 KB | run_team 跑通，19 角色（含许可文件） |
-| `cassie-app.zip` | 6 | 13 KB | 标准应用（入口 + app_server + 图标；含许可文件） |
+| `cassie-evacuation-router.zip` | 13 | 42 KB | skill main=0.65414 risk=low（含 LICENSE/NOTICE/THIRD_PARTY/INSTALL） |
+| `cassie-emergency-swarm.zip` | 4 | 14 KB | 文档型（含许可文件） |
+| `cassie-emergency-toolkit.zip` | 20 | 51 KB | `load_plugin_package` OK（7 tools；含许可文件） |
+| `cassie-evacuation-expert.zip` | 4 | 12 KB | manifest/persona ok（含许可文件） |
+| `cassie-emergency-command-team.zip` | 52 | 65 KB | run_team 跑通，19 角色（含许可文件） |
+| `cassie-app.zip` | 8 | 15 KB | 标准应用（入口 + app_server + 图标；含许可文件） |
+| `floorplan-to-building-model.zip` | 9 | 17 KB | 模板生成/校验脚本 + 图标 ok（含许可文件） |
 
 每个 zip 内含 `INSTALL.md`；汇总见 `_dist_assets/MANIFEST.md`。
 
 ## 2026-12-17 更新
 
-- **6 个分发包 zip 均含 `LICENSE`（Apache-2.0）/`NOTICE`/`THIRD_PARTY.md` + `INSTALL.md`**；已重打包并全部冒烟通过
-  （router 16 文件 main=0.65414 / toolkit 24 文件 7 tools / team 55 文件 19 角色 / expert、swarm、panel 均 ok）。
+- **7 个分发包 zip 均含 `LICENSE`（Apache-2.0）/`NOTICE`/`THIRD_PARTY.md` + `INSTALL.md`**；已重打包并全部冒烟通过
+  （router main=0.65414 / toolkit 7 tools / team 19 角色 / expert / swarm / app / floorplan 均 ok）。
 - 新增 Skill **`floorplan-to-building-model`**：平面图 → 结构化 `venue.json` + 3D 楼体预览
   （`gen_venue_template.py` / `validate_venue.py` / `render_preview.html`）；可装本机 skills/ 直接调用，
   源码见 `ecosystem/skills/floorplan-to-building-model/`。
 - **应用形态改为 WorkSwarm 标准应用 `cassie-app`**（`index.html` + `app_server.py` 同源代理 + `/_workswarm/status|shutdown`
-  + 256×256 PNG 图标）；已在本机应用市场登记：`app_id=local-5249ea7557920c1566db1d7c`（v1.0.0）。
+  + 256×256 PNG 图标）；已在本机应用市场登记：`app_id=local-5249ea7557920c1566db1d7c`（v1.0.1）。
   旧的 application plugin（`cassie-demo-panel`，iframe 面板）已停用并移除。

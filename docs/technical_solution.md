@@ -195,7 +195,7 @@ B 2194 人 100%、再分配 7 次（静态 0.816）。峰值利用率 1.0 表示
 | canvas 尺寸 0（黑屏） | `.scene3d-host` 撑满 + resize 触发重测（实测 1040×379） |
 | 确认接口 409 | 隐藏态按钮 disabled + 409 自动重试 |
 | 未知场所/非法入参 | 404 / 400 明确返回 |
-| 回归 | `pytest` 52 passed, 1 skipped（7.9s）；真机链路 `test_react_live.py` 78s 通过 |
+| 回归 | `pytest` 57 passed, 1 skipped；真机链路 `test_react_live.py` 78s 通过 |
 
 ## 9. 当前实现范围、已知限制及后续规划
 
