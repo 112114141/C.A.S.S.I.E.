@@ -65,12 +65,16 @@ epm.import_agent_group({"path": r"<解压目录>/cassie-emergency-command-team"}
 命令行自测：`python run_team.py --floor 2 --x 23.7 --y 19 --severity 0.85 --crowd 1.4`
 自包含：`_core/` + `data/venue_school.json` 随包。
 """,
-    "app": """# 安装（WorkSwarm 应用：CASSIE 决策台）
+    "app": """# 安装（WorkSwarm 应用：CASSIE 决策台，自托管前端 + 自动拉起后端）
 
-1. 解压到任意目录；先启动 CASSIE 后端（`docker compose up -d` 或 `uvicorn app.main:app`，默认 127.0.0.1:8000）。
-2. 在 WorkSwarm 应用市场登记该应用（入口 `index.html`；或用 app-builder 的 publish 脚本登记）。
-3. 从市场启动：`app_server.py` 读取 `WORKSWARM_APP_HOST/PORT`，把 `/api/*`、`/cassie/*`、`/assets/*` 同源代理到后端；
-   停止时走 `POST /_workswarm/shutdown`。仅依赖 Python 标准库，无需 npm。
+1. 应用已内置前端（`web/`，预构建 dist）；启动时若本机无 CASSIE 后端，会**自动拉起**
+   仓库内 `backend/`（用其 `.venv` 的 python 跑 `uvicorn app.main:app`），并把 `/api/*` 同源代理到它。
+2. 若后端在别处/公网：设 `CASSIE_BACKEND=http://<host>:8000`（此时不自动拉起）；
+   也可用 `CASSIE_BACKEND_DIR` 指定后端目录、`CASSIE_PYTHON` 指定解释器、`CASSIE_AUTOSTART=0` 关自启。
+3. 市场登记：入口 `index.html`；服务端 `scripts/app_server.py`（读 `WORKSWARM_APP_HOST/PORT`，
+   停止走 `POST /_workswarm/shutdown`）。
+4. 应用服务端仅依赖 Python 标准库、无需 npm；后端依赖见仓库 `backend/requirements.txt`。
+   纯裸机（无本机 backend、无公网后端）时界面能打开但数据未连接，需按第 2 条指定后端。
 """,
     "floorplan": """# 安装（Skill：平面图 → 楼体模型）
 1. 解压到 `~/.jiuwenswarm/agent/workspace/skills/floorplan-to-building-model/`
@@ -87,6 +91,8 @@ def add_tree(zf: zipfile.ZipFile, root: Path, prefix: str) -> int:
         if p.is_dir() or any(part in SKIP_DIRS for part in p.parts):
             continue
         if p.name == ".gitignore":
+            continue
+        if p.suffix.lower() in (".log", ".pyc"):  # 运行日志/字节码不分发
             continue
         zf.write(p, f"{prefix}/{p.relative_to(root).as_posix()}")
         n += 1

@@ -11,8 +11,8 @@
 | `cassie-emergency-toolkit` | 插件 plugin（7 Tool） | `ecosystem/plugins/cassie-emergency-toolkit/` | 官方 `validate_plugin.py`：**L0/L1/L2 全 PASS（7 tools 热加载）** | **4 passed** | `examples/run_toolkit.py` 串联；算法与 core/Skill 一致 | 备稿 |
 | `cassie-evacuation-expert` | 专家 agent_template | `ecosystem/experts/cassie-evacuation-expert/` | 官方 `validate_template.py`：**L0/L1/L2 全 PASS** | 校验通过 | 研判 persona（威胁评估/分级/GB 50016）；可被专家团复用 | 备稿 |
 | `cassie-venue-connector` | 连接器 | `ecosystem/connectors/cassie-venue-connector/` | `convert.py`（草稿→标准 venue）+ 样例 | **2 passed** | 产出可被 `backend/core/venue.load_venue` 直接加载；喂 Skill/Plugin | 备稿 |
-| `cassie-app` | WorkSwarm 应用（标准应用形态） | `ecosystem/workswarm-app/cassie-app/` | index.html（meta/版本/图标）+ app_server.py（同源代理 + /_workswarm/status|shutdown）+ assets/app-icon.png | 文件结构 + 本机联调（status/代理/页面截图） | 从应用市场启动 CASSIE 决策台；已本机登记 app_id=local-5249ea7557920c1566db1d7c | 已登记 + 已联调 |
-| issue / PR 草案 | 文档 | `ecosystem/openjiuwen_issue_draft.md` | 目标仓 AtomGit `openJiuwen/agent-core` | — | 资源表串号 + 非主线程 loop + ToolCard name ASCII | **未提交**（用户要求先只备稿） |
+| `cassie-app` | WorkSwarm 应用（标准应用形态） | `ecosystem/workswarm-app/cassie-app/` | 内置 `web/`（预构建前端，直接托管）+ `app_server.py`（**启动自动拉起本机后端** + `/api` 同源代理 + `/_workswarm/status\|shutdown`）+ `assets/app-icon.png` | 端到端：应用起后自动起 backend，`/` 200、`/api/health` 200（tools=10） | 从应用市场启动 CASSIE 决策台；已本机登记 app_id=local-5249ea7557920c1566db1d7c | 已登记 + 已联调（自托管+自启后端） |
+| issue / PR | 文档 | `ecosystem/ecosystem_report.md §2.2`、`ecosystem/openjiuwen_issue_draft.md` | openJiuwen agent-core / agent-gateway / jiuwenswarm | — | agent-core #4005/#4006（强相关） + 宿主 4 条（环境相关） | **已提交，均 OPEN 待审核**（未合并） |
 
 ## 校验命令速查
 
@@ -38,7 +38,7 @@ cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_co
 
 | 资产 | 安装位置 | 状态 |
 | --- | --- | --- |
-| `cassie-app` | 应用市场登记 `app_id=local-5249ea7557920c1566db1d7c`（v1.0.1） | 已登记；本机联调通过（status/代理/截图） |
+| `cassie-app` | 应用市场登记 `app_id=local-5249ea7557920c1566db1d7c`（v1.0.1） | 已登记；内置前端 web/ + 启动自动拉起本机后端，已端到端验证 `/api/health` 200 |
 | `cassie-emergency-toolkit` | `~/.jiuwenswarm/agent/workspace/plugins/plugin_packages/local/cassie-emergency-toolkit/` | 已装；marketplace `installed=true`；`load_plugin_package` 解析 tools=7 |
 | `cassie-evacuation-expert` | `~/.jiuwenswarm/agent/workspace/plugins/agent_templates/local/cassie-evacuation-expert/` | 已装（`import_agent_template` 成功） |
 | `cassie-emergency-command-team` | `~/.jiuwenswarm/.agent_teams/agent_groups/local/cassie-emergency-command-team/` | 已装（`import_agent_group` 成功，19 角色） |
@@ -63,7 +63,7 @@ cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_co
 | `cassie-emergency-toolkit.zip` | 20 | 51 KB | `load_plugin_package` OK（7 tools；含许可文件） |
 | `cassie-evacuation-expert.zip` | 4 | 12 KB | manifest/persona ok（含许可文件） |
 | `cassie-emergency-command-team.zip` | 52 | 65 KB | run_team 跑通，19 角色（含许可文件） |
-| `cassie-app.zip` | 8 | 15 KB | 标准应用（入口 + app_server + 图标；含许可文件） |
+| `cassie-app.zip` | 12 | 350 KB | 标准应用（内置 web 前端 + app_server 自启后端 + 图标；含许可文件） |
 | `floorplan-to-building-model.zip` | 9 | 17 KB | 模板生成/校验脚本 + 图标 ok（含许可文件） |
 
 每个 zip 内含 `INSTALL.md`；汇总见 `_dist_assets/MANIFEST.md`。
@@ -75,6 +75,6 @@ cd ecosystem/connectors/cassie-venue-connector && python -m pytest tests/test_co
 - 新增 Skill **`floorplan-to-building-model`**：平面图 → 结构化 `venue.json` + 3D 楼体预览
   （`gen_venue_template.py` / `validate_venue.py` / `render_preview.html`）；可装本机 skills/ 直接调用，
   源码见 `ecosystem/skills/floorplan-to-building-model/`。
-- **应用形态改为 WorkSwarm 标准应用 `cassie-app`**（`index.html` + `app_server.py` 同源代理 + `/_workswarm/status|shutdown`
-  + 256×256 PNG 图标）；已在本机应用市场登记：`app_id=local-5249ea7557920c1566db1d7c`（v1.0.1）。
-  旧的 application plugin（`cassie-demo-panel`，iframe 面板）已停用并移除。
+- **应用升级为自托管 + 自启后端**：内置预构建前端 `web/`（应用直接托管，不再 iframe 壳子），`app_server.py` 启动时
+  自动发现仓库 `backend/` 并拉起 `uvicorn app.main:app`，`/api` 同源代理；已端到端验证应用起来后 `/api/health` 返回 200。
+  本机应用市场登记 `app_id=local-5249ea7557920c1566db1d7c`（v1.0.1）；旧的 application plugin（`cassie-demo-panel`）已停用移除。
