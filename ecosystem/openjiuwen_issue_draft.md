@@ -5,6 +5,8 @@
 > - PR #4006 → https://github.com/openJiuwen-ai/agent-core/pull/4006
 > （AtomGit 为镜像仓 https://atomgit.com/openJiuwen/agent-core；如需在 AtomGit 同步，可复用同一正文。）
 > 环境：openjiuwen **0.1.22**（已对照官方仓 HEAD `6b29a03` 核对）｜ Python 3.12.10 ｜ Windows 10 ｜ 模型走 OpenAI 兼容网关。
+>
+> **范围与状态（重要）**：本文只覆盖与 CASSIE **强相关**的 agent-core **#4005 / #4006** 两条（多事件资源串号 / ToolCard 命名）。宿主运行时 4 条（agent-gateway #1313/#1318、jiuwenswarm #16112/#16138）属**环境相关**，见 `ecosystem/ecosystem_report.md §2.2` 脚注，此处不重复。以上两条**均为 OPEN，处于维护者审核中，未合并、未声称已采纳**。
 
 ## 一、Issue 草案：两个会让 agent 串号/直接报错的行为
 

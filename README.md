@@ -104,7 +104,7 @@ docker compose up -d --build        # 首次约 3–10 分钟（拉镜像 + 装�
 - 完整手册：`docs/operations.md`（配置项 / 升级回滚 / 监控告警 / 日志 / 安全 / 容量 / 排障 / 多建筑接入）
 
 ## 状态
-**Day10.1（2026-12-17）**：30 分钟压测 20/20 通过（P95 3.1s）；新增排障 Skill `cassie-demo-playbook`；已向官方仓提交 issue #4005 / PR #4006；演示视频扩至 2:08（含演练自演进段）。
+**Day10.1（2026-12-17）**：30 分钟压测 20/20 通过（P95 3.1s）；新增排障 Skill `cassie-demo-playbook`；已向 openJiuwen `agent-core` 提交 issue #4005 / PR #4006（**强相关**：多事件资源串号 / ToolCard 命名，均 OPEN 待审核，未合并）；演示视频后续重录为 4:31（含演练自演进段，见 `demo/README.md`）。
 
 **Day10（2026-12-17）企业级运维**：健康探针 `/api/healthz` `/api/readyz` + Prometheus `/metrics` + 可选 Token 鉴权 + 结构化访问日志 + 请求体上限；`deploy/`（非 root prod compose / nginx TLS+SSE / systemd）、`scripts/backup_db.py`（在线备份+校验）、`scripts/stress_test.py`（≥20 事件压测）；3D 加俯视复位与点击房间详情；输入校验 400 加固。
 

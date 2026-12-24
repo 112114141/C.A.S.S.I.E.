@@ -130,19 +130,26 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
   2. `Runner.resource_mgr` 是进程级单例，同名 workflow / 工具会命中上一次注册的实例（闭包串号），
      表现为「第二个事件只有 3 步轨迹」；建议框架在 `add_*` 时给出显式覆盖语义或实例作用域提示。
 
-### 2.2 issue / PR（真实提交，均可打开）
+### 2.2 上游 issue / PR（真实提交；按「与 CASSIE 的关系强度」分层，**均 OPEN 待审核，未声称已合并**）
 
-| 仓库 | 类型 | 编号 | 标题 | 链接 | 状态 |
-| --- | --- | --- | --- | --- | --- |
-| openJiuwen-ai/agent-core | Issue | #4005 | Runner 同名 tool/workflow 静默复用 + 非主线程 run_agent 报 no current event loop | https://github.com/openJiuwen-ai/agent-core/issues/4005 | OPEN |
-| openJiuwen-ai/agent-core | PR | #4006 | docs(tool): ToolCard.name 必须 ASCII `[a-zA-Z0-9_-]` | https://github.com/openJiuwen-ai/agent-core/pull/4006 | OPEN · license/cla SUCCESS |
-| openJiuwen-ai/agent-gateway | Issue | #1313 | Conflicting personal layout：domain/agent 与 agent 并存 | https://github.com/openJiuwen-ai/agent-gateway/issues/1313 | OPEN |
-| openJiuwen-ai/agent-gateway | PR | #1318 | fix(paths): 合并 legacy domain/<name> 重复目录并建 junction | https://github.com/openJiuwen-ai/agent-gateway/pull/1318 | OPEN · license/cla SUCCESS |
-| openJiuwen-ai/jiuwenswarm | Issue | #16112 | supervisor 持续 RUNTIME_WARMING / agent_ready=False 而 worker 已处理 E2A | https://github.com/openJiuwen-ai/jiuwenswarm/issues/16112 | OPEN |
-| openJiuwen-ai/jiuwenswarm | PR | #16138 | fix(supervisor): IPC 超时自动重启 worker 并暴露 recovery_reason | https://github.com/openJiuwen-ai/jiuwenswarm/pull/16138 | OPEN · license/cla SUCCESS |
+我们在**构建 / 运行 CASSIE 时真实踩到的坑**，向 3 个上游仓（Apache-2.0）反馈了 6 个问题。为避免把环境噪声当技术贡献，下面只把 2 条**强相关**的展开讲透（附「触发现场 + 代码定位」），其余 4 条宿主运行时问题**降为脚注**。
 
-> 说明：上述 issue/PR 均基于 openJiuwen 生态（Apache-2.0）真实提交，贡献者已签署 openJiuwen CLA，
-> GitHub `license/cla` 检查均为 SUCCESS。原始草稿见 `ecosystem/openjiuwen_issue_draft.md`。
+#### 2.2.1 强相关（正文）：CASSIE 核心集成中真实踩到，且有代码 workaround
+
+| 编号 | 标题 | 触发现场（CASSIE 里怎么撞到的） | 关系强度 | 代码定位 | 链接 | 状态 |
+| --- | --- | --- | --- | --- | --- | --- |
+| agent-core #4005 (Issue) | Runner 同名 tool/workflow 静默复用 + 非主线程 run_agent 报 `no current event loop` | 同进程连续跑**两个事件**时，第 2 个事件只走 3 步、轨迹写进了已结束的上一个事件；在 `threading.Thread` 里跑 `Runner.run_agent` 直接抛 `There is no current event loop`。 | **强**（直接影响多事件可用性） | workaround 在 `backend/app/agents/runtime.py`（常驻 daemon loop + `run_coroutine_threadsafe`）+ 每事件随机 id / `remove_workflow`；详见 `docs/decisions.md §9` | https://github.com/openJiuwen-ai/agent-core/issues/4005 | OPEN |
+| agent-core #4006 (PR·docs) | 文档补注：`ToolCard.name` 必须 ASCII `[a-zA-Z0-9_-]` | CASSIE 第一版工具用**中文名**，模型网关直接 `502 Function name must contain only a-z, A-Z, 0-9, underscores and dashes`；PR 示例直接引用我们 `backend/app/agents/tools.py`。 | **强**（从踩坑反哺文档） | `docs/decisions.md §9`（工具层：name 必须 ASCII，中文放 description） | https://github.com/openJiuwen-ai/agent-core/pull/4006 | OPEN · license/cla SUCCESS |
+
+#### 2.2.2 脚注（环境相关）：CASSIE 部署到 WorkSwarm 宿主时遇到的运行时问题
+
+> 以下 4 条是**宿主（agent-gateway / jiuwenswarm）运行时**问题，反馈给宿主仓；**不构成本作品算法贡献**，仅说明我们确实在真机跑通 CASSIE。关系强度：**环境相关**。
+> - **#1313**（agent-gateway·Issue）：legacy `agent` 与 `profile/agent`/`domain/agent` 并存 → personal layout 冲突（把 CASSIE 应用/agent 装进本机 WorkSwarm 时触发）。[链接](https://github.com/openJiuwen-ai/agent-gateway/issues/1313) · OPEN
+> - **#1318**（agent-gateway·PR）：修 #1313，合并 legacy `domain/<name>` 重复目录并建 junction。[链接](https://github.com/openJiuwen-ai/agent-gateway/pull/1318) · OPEN · CLA SUCCESS
+> - **#16112**（jiuwenswarm·Issue）：0.2.11.beta1 supervisor 卡 `RUNTIME_WARMING`（agent_ready=False）而 worker 已服务 E2A、Gateway 不起 WebChannel（本机跑我们的 agent 时触发）。[链接](https://github.com/openJiuwen-ai/jiuwenswarm/issues/16112) · OPEN
+> - **#16138**（jiuwenswarm·PR）：修 #16112，IPC 发布超时自动重启 worker 并暴露 recovery_reason。[链接](https://github.com/openJiuwen-ai/jiuwenswarm/pull/16138) · OPEN · CLA SUCCESS
+
+> 说明：以上 issue/PR 均基于 openJiuwen 生态（Apache-2.0）真实提交，贡献者已签署 openJiuwen CLA；**全部为 OPEN，处于维护者审核中，未声称已合并或已采纳**。原始草稿（仅 agent-core #4005/#4006）见 `ecosystem/openjiuwen_issue_draft.md`。
 
 ### 2.3 使用说明与调用示例
 
