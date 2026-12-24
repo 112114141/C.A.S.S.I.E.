@@ -89,7 +89,7 @@ docker compose up -d --build        # 首次约 3–10 分钟（拉镜像 + 装�
 详见 `docs/deployment.md`。
 
 ## 引擎与评委版说明（重要）
-- **有 LLM 网关**：`CASSIE_ENGINE=auto`（默认）会先走 **ReActAgent**（模型自主循环调 6 个算法工具，轨迹里能看到 tool/model 调用），失败再逐级降级。
+- **有 LLM 网关**：`CASSIE_ENGINE=auto`（默认）会先走 **ReActAgent**（模型自主循环调 7 个算法工具，轨迹里能看到 tool/model 调用），失败再逐级降级。
 - **没有网关/Key**：自动降级到 **WorkflowAgent → 纯规则**，**数值完全一致**（算法与分流是确定性实现，不依赖模型）。
 - 评委机器若无法配 Key：保持默认即可，README 与答辩材料会明确标注“当前引擎”，不影响任何数值结论。
 - 本机联调（有网关）实测：`engine=react, tool_calls=6, model_calls=7, 10 步`；无网关：`engine=workflow, 11 步`，主方案数值相同。

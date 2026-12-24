@@ -55,7 +55,7 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
 
 | 维度 | 接入前（Day5 纯规则流水线） | 接入后（Day6 ReActAgent + WorkflowAgent） |
 | --- | --- | --- |
-| 编排方式 | 代码写死 9 步 | 模型自主选择工具顺序，可解释「为什么先算危险半径再算路径」 |
+| 编排方式 | 代码写死 11 步流水线 | 模型自主选择工具顺序，可解释「为什么先算危险半径再算路径」 |
 | 轨迹可信度 | 只有固定文案 | 模型思考（AFTER_MODEL_CALL）+ 工具真实出入参（AFTER_TOOL_CALL）双证据 |
 | 降级能力 | 无（崩了就是崩了） | 三级降级：ReAct → WorkflowAgent → 规则；失败轨迹整段丢弃不污染 UI |
 | 界面可见性 | 无 | 每步生态组件徽章 + 事件卡片「引擎 react · 工具调用 6 · 模型调用 7」 |
@@ -125,7 +125,7 @@ daemon loop，统一用 `run_coroutine_threadsafe` 提交（`runtime.py:31`）�
 - **WorkflowComponent 自定义节点范式**（`flow.py:44`）：节点内同步算算法 + 写回轨迹，条件边用 router 返回目标 id。
 - **官方 HITL Rail 接入验证**（`backend/tests/test_confirm_rail.py`）：证明 `ConfirmInterruptRail` 能注册到 core
   `ReActAgent`，并完成 interrupt / approve / reject 三种决策（3 passed），供想做「敏感工具执行前确认」的团队直接参考。
-- **本次踩到并规避的两个框架级坑**（已写入 `docs/decisions.md` 第 9 节，准备以 issue 反馈）：
+- **本次踩到并规避的两个框架级坑**（已写入 `docs/decisions.md` 第 9 节，已作为 agent-core #4005 反馈）：
   1. 非主线程调用 `Runner.run_agent` 需要自建事件循环；
   2. `Runner.resource_mgr` 是进程级单例，同名 workflow / 工具会命中上一次注册的实例（闭包串号），
      表现为「第二个事件只有 3 步轨迹」；建议框架在 `add_*` 时给出显式覆盖语义或实例作用域提示。

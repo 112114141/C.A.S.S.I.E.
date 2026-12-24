@@ -93,7 +93,7 @@ PORT=8000
 ```bash
 cd backend
 .venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-# 启动日志：[CASSIE] version=0.11.0-day11 engine=auto agents=2 tools=9
+# 启动日志：[CASSIE] version=0.11.0-day11 engine=auto agents=2 tools=10
 ```
 
 ### 4.6 访问前端

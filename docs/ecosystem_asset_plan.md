@@ -93,7 +93,7 @@ ecosystem/agent-groups/cassie-emergency-command-team/
 
 **用在项目里**：
 - `run_team.py` 复用 `backend/app/core`（`DecisionRun`），跑核心子集（perception→threat→routing→flow→risk→broadcast），输出与 `POST /api/events` 同构 JSON；场景 B 应为 `level=high`、主/备方案利用率与 `cassie-evacuation-router` 一致（对照测试断言）。
-- 答辩时作为「多 Agent 协作」演示形态，与 PPT 第 3 页四模块 19 Agent 一一对应；说明 DEMO orchestrator 的 9 步 = 该团核心子集协作协议的代码实现（一份协议，两种呈现：团队包 / 运行时）。
+- 答辩时作为「多 Agent 协作」演示形态，与 PPT 第 3 页四模块 19 Agent 一一对应；说明 DEMO orchestrator 的 11 步流水线 = 该团核心子集协作协议的代码实现（一份协议，两种呈现：团队包 / 运行时）。
 
 **校验（不写内部目录）**：用 `agent-group-creator/scripts/register_group.py <path> --validate-only` 做结构校验，要求 `RESULT: PASS`；**不执行注册**（避免写入 `~/.jiuwenswarm`）。
 

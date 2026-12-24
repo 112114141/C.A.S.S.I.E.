@@ -24,7 +24,7 @@ R0 = 8 m（基准半径）  s = severity（0–1）  v = development_speed  t = 
 影响比例 ratio = clamp(1 − d / R, 0, 1)    d = 节点到火源的距离
 ```
 
-- 受影响节点按 `ratio` 加权，暴露人数 = Σ 区域人数 × ratio（1F 场景：s=0.35 → R≈8.84 m，暴露 89 人）。
+- 受影响节点按 `ratio` 加权，暴露人数 = Σ 区域人数 × ratio（1F 场景：s=0.35 → R≈8.84 m，暴露 81.5 人）。
 - 该式与规格书 §6.1 一致；`t` 固定 5 分钟是为了演示可解释（答辩说明可配置）。
 
 ### 2.2 多源疏散路径（`core/graph.py`）
@@ -166,7 +166,7 @@ B 940 人 100%、再分配 7 次（静态 0.816）。峰值利用率 1.0 表示�
 
 | 能力 | 用法 | 证据 |
 | --- | --- | --- |
-| ReActAgent | 自主编排 6 个算法工具，回调采集思考与工具出入参 | 轨迹 7 步 component=`openjiuwen ReActAgent`；`tool_calls=6 / model_calls=7` |
+| ReActAgent | 自主编排 7 个算法工具，回调采集思考与工具出入参 | 轨迹 7 步 component=`openjiuwen ReActAgent`；`tool_calls=6 / model_calls=7` |
 | WorkflowAgent | 固定图 + 条件边（high → await_confirm，low → auto_dispatch） | 降级时 8 步 component=`openjiuwen WorkflowAgent` |
 | ToolCard / LocalFunction | 9 张卡，refresh 注册，参数宽松 schema | `agents/tools.py` |
 | Runner | `run_agent` / `run_workflow` / `resource_mgr`（含 remove 释放） | `agents/{cdm,flow}.py` |

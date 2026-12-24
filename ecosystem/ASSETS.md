@@ -6,7 +6,7 @@
 | 资产 | 类型 | 仓库路径 | 规范 / 官方校验 | 自测 | 用在项目里 | 发布状态 |
 | --- | --- | --- | --- | --- | --- | --- |
 | `cassie-evacuation-router` | Skill | `ecosystem/skills/cassie-evacuation-router/` | SKILL.md + CLI `skill.py` | **3 passed** | 独立分流算法 CLI；被专家团/工具包以同一口径对照 | 备稿（未发 Hub） |
-| `cassie-emergency-swarm` | SwarmSkill | `ecosystem/swarm-skill/cassie-emergency-swarm/` | SKILL.md + workflow.md + example_run.md | 文档完整 | 多 Agent 协作协议；与 orchestrator 9 步对应 | 备稿 |
+| `cassie-emergency-swarm` | SwarmSkill | `ecosystem/swarm-skill/cassie-emergency-swarm/` | SKILL.md + workflow.md + example_run.md | 文档完整 | 多 Agent 协作协议；与 orchestrator 11 步流水线对应 | 备稿 |
 | `cassie-emergency-command-team` | 专家团 agent_group | `ecosystem/agent-groups/cassie-emergency-command-team/` | 按 `agent-group-creator` package-spec（19 角色：CDM7/DSM4/PAS5/SMH3）；**官方 `register_group.py` 因宿主 WorkSwarm 缺 `jiuwenswarm.agents.swarm.agent_group` 未能执行**，仅本地结构校验 | **3 passed** | `run_team.py` 无 LLM 跑核心子集；19 角色 ↔ 运行时映射表 | 备稿 |
 | `cassie-emergency-toolkit` | 插件 plugin（7 Tool） | `ecosystem/plugins/cassie-emergency-toolkit/` | 官方 `validate_plugin.py`：**L0/L1/L2 全 PASS（7 tools 热加载）** | **4 passed** | `examples/run_toolkit.py` 串联；算法与 core/Skill 一致 | 备稿 |
 | `cassie-evacuation-expert` | 专家 agent_template | `ecosystem/experts/cassie-evacuation-expert/` | 官方 `validate_template.py`：**L0/L1/L2 全 PASS** | 校验通过 | 研判 persona（威胁评估/分级/GB 50016）；可被专家团复用 | 备稿 |

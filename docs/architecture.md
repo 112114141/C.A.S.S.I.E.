@@ -145,7 +145,7 @@ cassie-demo/
 | --- | --- | --- |
 | `ReActAgent` / `AgentCard` / `ReActAgentConfig` | `agents/cdm.py:48` | 主决策智能体（max_iterations=8，串行工具调用） |
 | `AgentCallbackEvent.AFTER_MODEL_CALL/AFTER_TOOL_CALL` | `agents/cdm.py:87` | 采集思考与工具出入参 → 轨迹 |
-| `ToolCard` / `LocalFunction` | `agents/tools.py:88` | 9 张工具卡（6 算法 + 3 分支骨架） |
+| `ToolCard` / `LocalFunction` | `agents/tools.py:88` | 10 张工具卡（7 算法 + 3 分支骨架） |
 | `Workflow` / `WorkflowCard` / `Start` / `End` / `WorkflowComponent` | `agents/flow.py:34` | 确定性编排图（含条件边） |
 | `WorkflowAgent` | `agents/flow.py:143` | 托管执行固定流程；失败回退 `Runner.run_workflow` |
 | `Runner.run_agent` / `resource_mgr` | `agents/cdm.py:58`、`flow.py:144` | 执行与资源注册（`refresh=True` + 唯一 id + 跑完释放） |
